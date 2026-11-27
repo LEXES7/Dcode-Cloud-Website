@@ -1,6 +1,6 @@
 import { OG_SIZE, OG_TYPE, ogImage } from "@/lib/og";
 
-export const alt = "Contact Dcode Cloud";
+export const alt = "Contact Dcode Labs";
 export const size = OG_SIZE;
 export const contentType = OG_TYPE;
 

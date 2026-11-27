@@ -14,7 +14,7 @@ import { StageDetail } from "@/sections/stage-detail";
 export const metadata = pageMeta({
   title: "How we work: custom software from discovery to production",
   description:
-    "How Dcode Cloud runs a custom software project in five stages: discovery, prototype, two-week build sprints, launch and ongoing support, with one team from first call to production.",
+    "How Dcode Labs runs a custom software project in five stages: discovery, prototype, two-week build sprints, launch and ongoing support, with one team from first call to production.",
   path: "/how-we-work",
 });
 

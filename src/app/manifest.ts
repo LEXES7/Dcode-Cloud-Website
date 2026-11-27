@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Dcode Cloud",
-    short_name: "Dcode Cloud",
+    name: "Dcode Labs",
+    short_name: "Dcode Labs",
     description: "Business software built and run in Sri Lanka: Payflow payroll, CRM, Procurement and custom builds.",
     start_url: "/",
     display: "browser",

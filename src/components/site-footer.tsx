@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { Logo } from "./site-header";
 import { ORG } from "@/lib/seo";
 import { products, site } from "@/lib/site";
 
@@ -46,12 +46,15 @@ export function SiteFooter() {
     <footer className="on-dark bg-graphite-950 text-graphite-200">
       <div className="container-x grid gap-14 pb-10 pt-20 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <Image src="/brand/logo-full-dark.png" alt="Dcode Cloud" width={201} height={40} className="h-10 w-auto" />
+          <Logo onDark className="h-9" />
           <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed">
             An IT company in Sri Lanka. We build and run our own ERP and SaaS products, and we build custom software, SaaS
             applications and websites for other companies.
           </p>
-          <a href={`mailto:${ORG.email}`} className="mt-6 inline-block text-[0.95rem] font-semibold text-white hover:text-signal-bright">
+          <a
+            href={`mailto:${ORG.email}`}
+            className="mt-6 inline-block text-[0.95rem] font-semibold text-white hover:text-signal-bright"
+          >
             {ORG.email}
           </a>
         </div>
@@ -76,7 +79,7 @@ export function SiteFooter() {
 
       <div className="container-x">
         <div className="flex flex-col gap-3 border-t border-graphite-800 py-7 text-[0.85rem] text-graphite-400 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Dcode Cloud. Built in Sri Lanka.</p>
+          <p>© {new Date().getFullYear()} Dcode Labs. Built in Sri Lanka.</p>
           <p className="mono text-[0.72rem] tracking-[0.08em]">Asia/Colombo · UTC+05:30</p>
         </div>
       </div>

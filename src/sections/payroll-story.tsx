@@ -36,7 +36,35 @@ function Check({ size = 14 }: { size?: number }) {
   );
 }
 
+/** Hover effects only for a real mouse, and only when motion is welcome. */
+const canHover = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches;
+
 function SceneLoad() {
+  const grid = useRef<HTMLUListElement>(null);
+  const [hover, setHover] = useState<number | null>(null);
+
+  // Dots swell as the pointer passes, like a dock.
+  const onMove = (e: React.PointerEvent) => {
+    if (!canHover() || !grid.current) return;
+    for (const li of Array.from(grid.current.children) as HTMLElement[]) {
+      const dot = li.firstElementChild as HTMLElement | null;
+      if (!dot) continue;
+      const r = li.getBoundingClientRect();
+      const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+      dot.style.transform = `scale(${1 + 0.55 * Math.max(0, 1 - d / 90)})`;
+    }
+  };
+  const onLeave = () => {
+    setHover(null);
+    if (!grid.current) return;
+    for (const li of Array.from(grid.current.children) as HTMLElement[]) {
+      const dot = li.firstElementChild as HTMLElement | null;
+      if (dot) dot.style.transform = "";
+    }
+  };
+
   return (
     <div className="grid h-full items-center gap-8 md:grid-cols-[auto_1fr]">
       <div data-anim>
@@ -46,24 +74,31 @@ function SceneLoad() {
         <p className="mt-2 text-[1rem] text-body">employees on this run</p>
         <p className="mono mt-4 text-[0.72rem] uppercase tracking-[0.12em] text-muted">Monthly · Asia/Colombo</p>
       </div>
-      <ul className="grid grid-cols-7 gap-2.5" aria-hidden="true">
+      <ul ref={grid} onPointerMove={onMove} onPointerLeave={onLeave} className="grid grid-cols-7 gap-2.5" aria-hidden="true">
         {Array.from({ length: 42 }, (_, i) => (
-          <li
-            key={i}
-            data-dot
-            className={`aspect-square rounded-full ${i === 41 ? "bg-signal" : "bg-graphite-900 dark:bg-graphite-200"}`}
-          />
+          <li key={i} data-dot className="relative aspect-square" onPointerEnter={() => canHover() && setHover(i)}>
+            <span
+              className={`block h-full w-full rounded-full transition-[transform,background-color] duration-150 ease-out ${
+                i === 41 ? "bg-signal" : hover === i ? "bg-signal-bright" : "bg-graphite-900 dark:bg-graphite-200"
+              }`}
+            />
+            {hover === i && (
+              <span className="mono pointer-events-none absolute bottom-[calc(100%+14px)] left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-md bg-ink px-2 py-1 text-[0.68rem] text-paper">
+                {i === 41 ? "EMP-0042 · N. Perera" : `EMP-${String(i + 1).padStart(4, "0")}`}
+              </span>
+            )}
+          </li>
         ))}
       </ul>
     </div>
   );
 }
 
-const SLIP: [string, number][] = [
-  ["Basic salary", 185000],
-  ["EPF employee · 8%", -14800],
-  ["APIT · Table 1", -2100],
-  ["Stamp duty", -25],
+const SLIP: [string, number, string][] = [
+  ["Basic salary", 185000, "From the employee's pay components for November"],
+  ["EPF employee · 8%", -14800, "8% of 185,000.00. The employer adds 12% on top"],
+  ["APIT · Table 1", -2100, "(185,000 − 150,000 relief) × 6%, from the IRD monthly table"],
+  ["Stamp duty", -25, "LKR 25 on payslips above the threshold"],
 ];
 
 function SceneCalculate() {
@@ -76,11 +111,23 @@ function SceneCalculate() {
         </div>
         <p className="mono text-[0.7rem] text-muted">1 of 42</p>
       </div>
-      <dl className="mt-6 space-y-3 text-[1rem]">
-        {SLIP.map(([label, amount]) => (
-          <div key={label} data-anim className="flex justify-between gap-4 border-b border-line pb-3">
-            <dt className="text-body">{label}</dt>
-            <dd className={`mono ${amount < 0 ? "text-signal" : "text-ink"}`}>{money(amount)}</dd>
+      <dl className="mt-5 text-[1rem]">
+        {SLIP.map(([label, amount, how]) => (
+          <div
+            key={label}
+            data-anim
+            tabIndex={0}
+            className="group -mx-3 border-b border-line px-3 py-3 outline-none transition-colors duration-200 hover:bg-paper-2 focus-visible:bg-paper-2 [&:first-child]:rounded-t-xl"
+          >
+            <div className="flex justify-between gap-4">
+              <dt className="text-body group-hover:text-ink group-focus-visible:text-ink">{label}</dt>
+              <dd className={`mono ${amount < 0 ? "text-signal" : "text-ink"}`}>{money(amount)}</dd>
+            </div>
+            <div className="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-out-strong group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-visible:grid-rows-[1fr] group-focus-visible:opacity-100 motion-reduce:transition-none">
+              <span className="overflow-hidden">
+                <span className="mono block pt-1.5 text-[0.75rem] text-muted">{how}</span>
+              </span>
+            </div>
           </div>
         ))}
       </dl>
@@ -177,16 +224,25 @@ function ScenePay() {
   return (
     <div className="mx-auto grid w-full max-w-[600px] gap-3">
       <div className="grid gap-3 sm:grid-cols-2">
-        <div data-anim className="rounded-2xl border border-line bg-card p-5">
+        <div
+          data-anim
+          className="rounded-2xl border border-line bg-card p-5 transition-transform duration-300 ease-out-strong hover:-translate-y-1 motion-reduce:transition-none"
+        >
           <p className="mono text-[0.68rem] uppercase tracking-[0.12em] text-muted">Bank file · SLIPS</p>
           <p className="mt-2 text-[1.35rem] font-semibold tracking-tight text-ink">42 transfers</p>
         </div>
-        <div data-anim className="rounded-2xl border border-line bg-card p-5">
+        <div
+          data-anim
+          className="rounded-2xl border border-line bg-card p-5 transition-transform duration-300 ease-out-strong hover:-translate-y-1 motion-reduce:transition-none"
+        >
           <p className="mono text-[0.68rem] uppercase tracking-[0.12em] text-muted">Email</p>
           <p className="mt-2 text-[1.35rem] font-semibold tracking-tight text-ink">42 payslips sent</p>
         </div>
       </div>
-      <div data-anim className="rounded-2xl border border-ink bg-card p-5">
+      <div
+        data-anim
+        className="rounded-2xl border border-ink bg-card p-5 transition-transform duration-300 ease-out-strong hover:-translate-y-1 motion-reduce:transition-none"
+      >
         <div className="flex items-center justify-between gap-3">
           <p className="mono text-[0.68rem] uppercase tracking-[0.12em] text-muted">Zoho Books · Journal · RUN-2026-11</p>
           <span data-balanced className="chip chip-live px-2">
@@ -255,7 +311,7 @@ export function PayrollStory() {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
         const tl = gsap.timeline({ defaults: { ease: "dc-out" } });
-        tl.from(q("[data-anim]"), { autoAlpha: 0, y: 14, duration: 0.6, stagger: 0.12 });
+        tl.from(q("[data-anim]"), { autoAlpha: 0, y: 14, duration: 0.6, stagger: 0.12, clearProps: "transform" });
         if (q("[data-dot]").length) {
           tl.from(
             q("[data-dot]"),
@@ -288,6 +344,22 @@ export function PayrollStory() {
 
   const next = () => setActive((a) => (a + 1) % STEPS.length);
 
+  // The card leans a little towards the pointer and a soft light follows it.
+  const card = useRef<HTMLDivElement>(null);
+  const onCardMove = (e: React.PointerEvent) => {
+    const el = card.current;
+    if (!el || !canHover()) return;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.transform = `perspective(1400px) rotateX(${(-y * 3).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg)`;
+    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    el.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
+  const onCardLeave = () => {
+    if (card.current) card.current.style.transform = "";
+  };
+
   return (
     <section
       ref={root}
@@ -309,8 +381,13 @@ export function PayrollStory() {
         </div>
 
         <div className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
-          <div className="flex h-full flex-col rounded-[28px] border border-line bg-paper-2 p-2 md:p-3">
-            <div className="flex flex-1 flex-col rounded-[22px] border border-line bg-card p-6 md:p-9">
+          <div
+            ref={card}
+            onPointerMove={onCardMove}
+            onPointerLeave={onCardLeave}
+            className="spot-host flex h-full flex-col rounded-[28px] border border-line bg-paper-2 p-2 transition-transform duration-300 ease-out will-change-transform md:p-3"
+          >
+            <div className="spot flex flex-1 flex-col rounded-[22px] border border-line p-6 md:p-9">
               {/* Run header: the seven states, filled up to this scene. */}
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>

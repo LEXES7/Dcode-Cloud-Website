@@ -1,5 +1,5 @@
 export const site = {
-  name: "Dcode Cloud",
+  name: "Dcode Labs",
   tagline: "IT Solutions | AI Powered | SaaS Product",
   // Where existing customers sign in. Point this at the production Payflow app.
   appUrl: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000/login",

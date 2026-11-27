@@ -11,13 +11,40 @@ import { TraceArrow } from "./trace-arrow";
 /** Height of the announcement strip; the fixed header sits below it at the top of the page. */
 const STRIP = 40;
 
-/** The wordmark, with a light-lettered version for dark mode. */
-export function Logo({ className = "" }: { className?: string }) {
+/**
+ * The logo: the mark plus "Dcode Labs" set in Geist. A stand-in until the
+ * Dcode Labs logo file exists (the old wordmark image still says "Dcode Cloud").
+ * `onDark` forces the light version, for always-dark surfaces like the footer.
+ */
+export function Logo({ className = "h-9", onDark = false }: { className?: string; onDark?: boolean }) {
   return (
-    <>
-      <Image src="/brand/logo-full.png" alt="Dcode Cloud" width={201} height={40} priority className={`${className} dark:hidden`} />
-      <Image src="/brand/logo-full-dark.png" alt="Dcode Cloud" width={201} height={40} priority className={`${className} hidden dark:block`} />
-    </>
+    <span className="flex items-center gap-2.5">
+      {onDark ? (
+        <Image src="/brand/logo-mark-dark.png" alt="" width={56} height={35} priority className={`${className} w-auto`} />
+      ) : (
+        <>
+          <Image
+            src="/brand/logo-mark.png"
+            alt=""
+            width={56}
+            height={35}
+            priority
+            className={`${className} w-auto dark:hidden`}
+          />
+          <Image
+            src="/brand/logo-mark-dark.png"
+            alt=""
+            width={56}
+            height={35}
+            priority
+            className={`${className} hidden w-auto dark:block`}
+          />
+        </>
+      )}
+      <span className={`whitespace-nowrap text-[1.4rem] font-semibold tracking-[-0.035em] ${onDark ? "text-white" : "text-ink"}`}>
+        Dcode <span className={onDark ? "text-signal-bright" : "text-signal"}>Labs</span>
+      </span>
+    </span>
   );
 }
 
@@ -28,7 +55,10 @@ export function AnnouncementBar() {
       <div className="container-x flex h-full items-center justify-center gap-3">
         <span className="hidden truncate md:inline">{announcement.text}</span>
         <span className="truncate md:hidden">{announcement.short}</span>
-        <Link href={announcement.cta.href} className="shrink-0 font-semibold text-white underline decoration-signal-bright underline-offset-4 hover:text-signal-bright">
+        <Link
+          href={announcement.cta.href}
+          className="shrink-0 font-semibold text-white underline decoration-signal-bright underline-offset-4 hover:text-signal-bright"
+        >
           {announcement.cta.label} →
         </Link>
       </div>
@@ -56,13 +86,19 @@ function MenuPanel({ item, onNavigate }: { item: Extract<NavItem, { kind: "menu"
         <ul className="grid gap-1 p-2 sm:grid-cols-2 md:col-span-8">
           {item.links.map((l) => (
             <li key={l.href + l.label}>
-              <Link href={l.href} onClick={onNavigate} className="group block rounded-xl px-4 py-3 transition-colors hover:bg-paper">
+              <Link
+                href={l.href}
+                onClick={onNavigate}
+                className="group block rounded-xl px-4 py-3 transition-colors hover:bg-paper"
+              >
                 <span className="flex items-center gap-2 text-[0.98rem] font-semibold text-ink group-hover:text-signal">
                   {l.label}
                   {l.tag && (
                     <span
                       className={`mono rounded-md px-1.5 py-0.5 text-[0.62rem] font-medium uppercase tracking-[0.08em] ${
-                        l.tag === "Live" ? "bg-green-soft text-green-ink" : "bg-signal-soft text-signal-deep dark:text-signal-bright"
+                        l.tag === "Live"
+                          ? "bg-green-soft text-green-ink"
+                          : "bg-signal-soft text-signal-deep dark:text-signal-bright"
                       }`}
                     >
                       {l.tag}
@@ -152,7 +188,7 @@ export function SiteHeader() {
             floating ? "h-[60px] pl-4 pr-2.5 md:pl-5" : "h-[72px] px-5 md:px-10"
           }`}
         >
-          <Link href="/" onClick={close} className="relative flex shrink-0 items-center" aria-label="Dcode Cloud home">
+          <Link href="/" onClick={close} className="relative flex shrink-0 items-center" aria-label="Dcode Labs home">
             <Logo className={`w-auto transition-[height] duration-500 ease-out-strong ${floating ? "h-8" : "h-9 md:h-10"}`} />
           </Link>
 
@@ -186,7 +222,14 @@ export function SiteHeader() {
                       aria-hidden="true"
                       className={`transition-transform duration-200 ${menu === item.label ? "rotate-180" : ""}`}
                     >
-                      <path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      <path
+                        d="M2 3.5l3 3 3-3"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
                     </svg>
                   </button>
                   {menu === item.label && <MenuPanel item={item} onNavigate={close} />}
@@ -197,7 +240,10 @@ export function SiteHeader() {
 
           <div className="hidden items-center gap-2 lg:flex">
             <ThemeToggle />
-            <a href={site.appUrl} className="rounded-full px-4 py-2 text-[0.95rem] font-medium text-body transition-colors duration-200 hover:text-ink">
+            <a
+              href={site.appUrl}
+              className="rounded-full px-4 py-2 text-[0.95rem] font-medium text-body transition-colors duration-200 hover:text-ink"
+            >
               Sign in
             </a>
             <Link href="/contact?interest=payflow" className="btn btn-primary btn-sm">
@@ -239,7 +285,12 @@ export function SiteHeader() {
           <nav aria-label="Mobile" className="flex flex-col px-5 pb-6 pt-2">
             {nav.map((item) =>
               item.kind === "link" ? (
-                <Link key={item.label} href={item.href} onClick={close} className="border-b border-line py-4 text-2xl font-semibold tracking-tight text-ink">
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={close}
+                  className="border-b border-line py-4 text-2xl font-semibold tracking-tight text-ink"
+                >
                   {item.label}
                 </Link>
               ) : (
@@ -248,7 +299,11 @@ export function SiteHeader() {
                   <ul className="mt-3 grid gap-1">
                     {item.links.map((l) => (
                       <li key={l.href + l.label}>
-                        <Link href={l.href} onClick={close} className="flex items-center gap-2 py-1.5 text-[1.1rem] font-semibold text-ink">
+                        <Link
+                          href={l.href}
+                          onClick={close}
+                          className="flex items-center gap-2 py-1.5 text-[1.1rem] font-semibold text-ink"
+                        >
                           {l.label}
                           {l.tag && <span className="mono text-[0.62rem] uppercase tracking-[0.08em] text-muted">{l.tag}</span>}
                         </Link>

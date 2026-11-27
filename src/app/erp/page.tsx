@@ -12,7 +12,7 @@ import { ClosingCta } from "@/sections/closing-cta";
 export const metadata = pageMeta({
   title: "ERP system for growing companies in Sri Lanka",
   description:
-    "Cloud ERP software from Dcode Cloud: payroll, sales and purchasing modules on one platform, with one sign-in, shared roles, an audit log and Zoho Books integration. Start with one module.",
+    "Cloud ERP software from Dcode Labs: payroll, sales and purchasing modules on one platform, with one sign-in, shared roles, an audit log and Zoho Books integration. Start with one module.",
   path: "/erp",
 });
 
@@ -257,7 +257,7 @@ export default function ErpPage() {
             isPartOf: { "@id": `${SITE_URL}/#website` },
             mainEntity: {
               "@type": "ItemList",
-              name: "Dcode Cloud ERP modules",
+              name: "Dcode Labs ERP modules",
               itemListElement: products.map((p, i) => ({
                 "@type": "ListItem",
                 position: i + 1,

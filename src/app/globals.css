@@ -370,6 +370,15 @@ p { text-wrap: pretty; }
 [data-theme="dark"] .ill [fill="#065f46" i] { fill: #6ee7b7; }
 
 /* ---------- homepage payroll story + works-with marquee ---------- */
+/* A soft light under the pointer on the story card (position set from JS). */
+.spot {
+  background:
+    radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), var(--spot, transparent), transparent 65%),
+    var(--color-card);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .spot-host:hover .spot { --spot: color-mix(in oklab, var(--color-signal-bright) 9%, transparent); }
+}
 @keyframes dc-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes dc-marquee { to { transform: translateX(-50%); } }
 .step-fill { transform-origin: left center; }

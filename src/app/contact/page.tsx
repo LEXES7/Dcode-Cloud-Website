@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 export const metadata = pageMeta({
   title: "Contact us for a demo or a custom project",
   description:
-    "Book a Payflow payroll demo, join early access for Dcode CRM or Procurement, or start a custom software or website project with Dcode Cloud in Sri Lanka.",
+    "Book a Payflow payroll demo, join early access for Dcode CRM or Procurement, or start a custom software or website project with Dcode Labs in Sri Lanka.",
   path: "/contact",
 });
 
@@ -76,7 +76,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
       <JsonLd
         data={graph(breadcrumbLd([{ name: "Contact", path: "/contact" }]), {
           "@type": "ContactPage",
-          name: "Contact Dcode Cloud",
+          name: "Contact Dcode Labs",
           url: abs("/contact"),
           about: { "@id": `${SITE_URL}/#organization` },
         })}

@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono"
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Dcode Cloud | ERP, SaaS and custom software company in Sri Lanka",
-    template: "%s · Dcode Cloud",
+    default: "Dcode Labs | ERP, SaaS and custom software company in Sri Lanka",
+    template: "%s · Dcode Labs",
   },
   description:
     "Sri Lankan IT company building ERP software for payroll, sales and purchasing, plus custom software, SaaS applications and websites for growing companies.",
