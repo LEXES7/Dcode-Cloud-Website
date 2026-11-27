@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { contactSchema, INTERESTS, type Interest } from "@/lib/contact";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
+import { ORG } from "@/lib/seo";
 import { TraceArrow } from "./trace-arrow";
 
 type Errors = Partial<Record<string, string>>;
@@ -213,7 +214,11 @@ export function ContactForm({ defaultInterest }: { defaultInterest: Interest }) 
       </div>
       {status === "failed" && (
         <p role="alert" className="rounded-xl bg-red-soft px-4 py-3 text-[0.9rem] text-red-deep">
-          The message didn&apos;t send. Check your connection and try again.
+          The message didn&apos;t send. Try again in a minute, or email us at{" "}
+          <a href={`mailto:${ORG.email}`} className="font-semibold underline underline-offset-4">
+            {ORG.email}
+          </a>
+          .
         </p>
       )}
     </form>

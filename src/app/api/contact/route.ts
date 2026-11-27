@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { contactSchema } from "@/lib/contact";
+import { sendContactEmail } from "@/lib/contact-email";
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -23,10 +24,23 @@ export async function POST(request: Request) {
   // Bots fill the hidden field. Answer as if it worked and drop it.
   if (parsed.data.website) return NextResponse.json({ ok: true });
 
-  // TODO: deliver the enquiry. The platform's notification module already has
-  // an SMTP channel (Brevo now, Amazon SES later); send it there, or create a
-  // lead in Dcode CRM once that ships. Personal details are not logged.
-  console.info("[contact] enquiry received", { interest: parsed.data.interest, hasCompany: Boolean(parsed.data.company) });
+  // Email the team inbox. Later this can also create a lead in Dcode CRM.
+  // Personal details are not logged.
+  const delivery = await sendContactEmail(parsed.data);
 
+  if (!delivery.ok) {
+    // Local development without Brevo keys: accept the form so the flow can be tested.
+    if (delivery.reason === "not-configured" && process.env.NODE_ENV !== "production") {
+      console.warn("[contact] BREVO_API_KEY or CONTACT_FROM_EMAIL not set; enquiry not sent (dev only)", {
+        interest: parsed.data.interest,
+      });
+      return NextResponse.json({ ok: true, delivered: false });
+    }
+    if (delivery.reason === "not-configured") console.error("[contact] email delivery is not configured");
+    // Never tell someone their message arrived when it didn't.
+    return NextResponse.json({ error: "Your message could not be sent." }, { status: 503 });
+  }
+
+  console.info("[contact] enquiry sent", { interest: parsed.data.interest, hasCompany: Boolean(parsed.data.company) });
   return NextResponse.json({ ok: true });
 }
