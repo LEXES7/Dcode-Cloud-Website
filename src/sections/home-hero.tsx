@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { ModuleStack } from "@/components/module-stack";
-import { ProductStory } from "@/components/product-story";
 import { TraceArrow } from "@/components/trace-arrow";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 
@@ -28,8 +27,7 @@ export function HomeHero() {
         gsap
           .timeline({ defaults: { ease: "dc-out" } })
           .from(q("[data-hero='eyebrow']"), { autoAlpha: 0, y: 10, duration: 0.7 }, 0)
-          .from(q("[data-hero='sub'], [data-hero='cta'] > *"), { autoAlpha: 0, y: 16, duration: 0.9, stagger: 0.07 }, 0.5)
-          .from(q("[data-hero='window']"), { autoAlpha: 0, y: 40, duration: 1.2 }, 0.7);
+          .from(q("[data-hero='sub'], [data-hero='cta'] > *"), { autoAlpha: 0, y: 16, duration: 0.9, stagger: 0.07 }, 0.5);
       });
       return () => mm.revert();
     },
@@ -61,12 +59,6 @@ export function HomeHero() {
               </Link>
             </div>
           </div>
-        </div>
-      </div>
-
-      <div data-hero="window" className="hero-pre container-x mt-16 lg:mt-20">
-        <div className="rounded-[28px] border border-line bg-paper-2 p-2 md:p-4">
-          <ProductStory slug="payflow" />
         </div>
       </div>
     </section>

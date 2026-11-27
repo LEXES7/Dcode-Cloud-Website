@@ -78,3 +78,41 @@ export const useCases: UseCase[] = [
     link: { label: "About CRM", href: "/products/crm" },
   },
 ];
+
+/** The homepage payroll story: one Payflow run told in five scenes. Example data only. */
+export const payrollStory = {
+  eyebrow: "Payflow, step by step",
+  title: "One payroll run, from draft to paid.",
+  steps: [
+    {
+      id: "load",
+      title: "Load",
+      status: "Draft",
+      body: "Employees, their pay components and the approvers are set up once and reused every month.",
+    },
+    {
+      id: "calculate",
+      title: "Calculate",
+      status: "Calculating",
+      body: "EPF 8% and 12%, ETF 3%, APIT from the IRD tables and stamp duty, worked out for everyone in the background.",
+    },
+    {
+      id: "approve",
+      title: "Approve",
+      status: "Approved",
+      body: "A second person approves the run. Whoever prepared it cannot approve it.",
+    },
+    {
+      id: "lock",
+      title: "Lock",
+      status: "Finalized",
+      body: "Finalized payslips are locked in the database. A correction goes into next month, with the reason recorded.",
+    },
+    {
+      id: "pay",
+      title: "Pay and post",
+      status: "Paid",
+      body: "One SLIPS bank file, payslips emailed, returns ready to file, and one balanced journal in Zoho Books.",
+    },
+  ],
+} as const;

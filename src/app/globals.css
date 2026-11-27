@@ -368,3 +368,15 @@ p { text-wrap: pretty; }
 [data-theme="dark"] .ill [fill="#ffedd5" i] { fill: #2a1810; }
 [data-theme="dark"] .ill [fill="#fed7aa" i] { fill: #5a2a12; }
 [data-theme="dark"] .ill [fill="#065f46" i] { fill: #6ee7b7; }
+
+/* ---------- homepage payroll story + works-with marquee ---------- */
+@keyframes dc-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes dc-marquee { to { transform: translateX(-50%); } }
+.step-fill { transform-origin: left center; }
+.marquee-track { animation: dc-marquee 45s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .marquee.marquee-mask { mask-image: none; }
+  .step-fill { animation: none !important; transform: scaleX(1); }
+}

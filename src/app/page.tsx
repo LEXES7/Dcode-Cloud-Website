@@ -3,6 +3,7 @@ import { pageMeta } from "@/lib/seo";
 import { BeforeAfter } from "@/sections/before-after";
 import { ClosingCta } from "@/sections/closing-cta";
 import { HomeHero } from "@/sections/home-hero";
+import { PayrollStory } from "@/sections/payroll-story";
 import { PlatformChecks } from "@/sections/platform-checks";
 import { ProductGrid } from "@/sections/product-grid";
 import { StatsBand } from "@/sections/stats-band";
@@ -22,6 +23,7 @@ export default function HomePage() {
     <>
       <HomeHero />
       <WorksWith />
+      <PayrollStory />
       <ProductGrid />
       <StatsBand />
       <BeforeAfter />
