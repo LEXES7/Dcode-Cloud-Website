@@ -8,8 +8,8 @@ import { STAGES } from "@/lib/process";
 function Bullet() {
   return (
     <span aria-hidden className="mt-[0.62em] flex shrink-0 items-center">
-      <span className="h-[2px] w-2.5 bg-red/60" />
-      <span className="h-1.5 w-1.5 rounded-full bg-red" />
+      <span className="h-[2px] w-2.5 bg-signal/60" />
+      <span className="h-1.5 w-1.5 rounded-full bg-signal" />
     </span>
   );
 }
@@ -17,9 +17,9 @@ function Bullet() {
 function DocIcon() {
   return (
     <svg aria-hidden width="18" height="22" viewBox="0 0 18 22" className="shrink-0">
-      <path d="M2 1.5h9l5 5v13a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-17a1 1 0 0 1 1-1Z" fill="#fff" stroke="#C9CEDB" />
-      <path d="M11 1.5v5h5" fill="none" stroke="#C9CEDB" />
-      <path d="M4.5 11h8M4.5 14h8M4.5 17h5" stroke="#C8102E" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M2 1.5h9l5 5v13a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-17a1 1 0 0 1 1-1Z" fill="#fff" stroke="#D1CEC7" />
+      <path d="M11 1.5v5h5" fill="none" stroke="#D1CEC7" />
+      <path d="M4.5 11h8M4.5 14h8M4.5 17h5" stroke="#C2410C" strokeWidth="1.4" strokeLinecap="round" />
     </svg>
   );
 }
@@ -64,7 +64,7 @@ export function StageDetail() {
             </p>
             <ol className="relative mt-8">
               <span aria-hidden className="absolute bottom-5 left-[7px] top-5 w-[2px] bg-line" />
-              <span data-index-fill aria-hidden className="absolute bottom-5 left-[7px] top-5 w-[2px] origin-top bg-red" />
+              <span data-index-fill aria-hidden className="absolute bottom-5 left-[7px] top-5 w-[2px] origin-top bg-signal" />
               {STAGES.map((s, i) => {
                 const on = i === active;
                 const past = i < active;
@@ -74,10 +74,10 @@ export function StageDetail() {
                       <span
                         aria-hidden
                         className={`absolute left-0 top-[1.3rem] h-4 w-4 rounded-full border-2 transition-[background-color,border-color,transform] duration-300 ease-out-strong ${
-                          on ? "scale-110 border-red bg-red" : past ? "border-red bg-card" : "border-line-2 bg-card"
+                          on ? "scale-110 border-signal bg-signal" : past ? "border-signal bg-card" : "border-line-2 bg-card"
                         }`}
                       />
-                      <span className="mono text-[0.72rem] text-red">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="mono text-[0.72rem] text-signal">{String(i + 1).padStart(2, "0")}</span>
                       <span
                         className={`text-[1.4rem] font-semibold tracking-tight transition-colors duration-200 ${
                           on ? "text-ink" : "text-faint group-hover:text-body"
@@ -103,7 +103,7 @@ export function StageDetail() {
               className="scroll-mt-28 border-t border-line py-14 first:border-t-0 first:pt-0 last:pb-0 md:py-16"
             >
               <Reveal>
-                <p data-reveal className="mono text-[0.72rem] uppercase tracking-[0.14em] text-red">
+                <p data-reveal className="mono text-[0.72rem] uppercase tracking-[0.14em] text-signal">
                   {String(i + 1).padStart(2, "0")} · {s.time}
                 </p>
                 <h2 data-split className="h-chapter mt-4">
@@ -137,7 +137,7 @@ export function StageDetail() {
                   </div>
                 </div>
                 <p data-reveal className="mt-8 flex flex-col gap-1.5 rounded-2xl border border-dashed border-line-2 px-5 py-4 text-[0.95rem] text-body sm:flex-row sm:gap-4">
-                  <span className="mono shrink-0 pt-[0.2em] text-[0.72rem] uppercase tracking-[0.14em] text-red">From you</span>
+                  <span className="mono shrink-0 pt-[0.2em] text-[0.72rem] uppercase tracking-[0.14em] text-signal">From you</span>
                   {s.you}
                 </p>
               </Reveal>

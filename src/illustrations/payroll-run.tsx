@@ -66,11 +66,11 @@ export function PayrollRun() {
       {/* State machine */}
       <div className="relative mt-7" aria-label="Run status: paid">
         <div className="absolute left-[7px] right-[7px] top-[6px] h-[2px] rounded-full bg-line" />
-        <div data-pr-progress className="absolute left-[7px] right-[7px] top-[6px] h-[2px] origin-left rounded-full bg-red" />
+        <div data-pr-progress className="absolute left-[7px] right-[7px] top-[6px] h-[2px] origin-left rounded-full bg-signal" />
         <ol className="relative flex justify-between">
           {RUN_STATES.map((s) => (
             <li key={s} data-pr-node className="is-done flex w-0 flex-col items-center">
-              <span className="pr-dot block h-[14px] w-[14px] shrink-0 rounded-full border-2 border-red bg-red transition-colors duration-200" />
+              <span className="pr-dot block h-[14px] w-[14px] shrink-0 rounded-full border-2 border-signal bg-signal transition-colors duration-200" />
               <span className="pr-label mono mt-2.5 hidden whitespace-nowrap text-[0.66rem] uppercase tracking-[0.08em] text-ink sm:block">
                 {s}
               </span>
@@ -87,7 +87,7 @@ export function PayrollRun() {
               <p className="mono whitespace-nowrap text-[0.66rem] uppercase tracking-[0.12em] text-muted">Payslip · EMP-0042</p>
               <p className="mt-0.5 text-[0.95rem] font-bold text-ink">N. Perera · Accountant</p>
             </div>
-            <span data-pr-lock className="mono inline-flex items-center gap-1.5 rounded-full bg-navy-900 px-2.5 py-1 text-[0.62rem] uppercase tracking-[0.1em] text-white">
+            <span data-pr-lock className="mono inline-flex items-center gap-1.5 rounded-full bg-graphite-900 px-2.5 py-1 text-[0.62rem] uppercase tracking-[0.1em] text-white">
               <Lock /> Locked
             </span>
           </div>
@@ -99,7 +99,7 @@ export function PayrollRun() {
             {DEDUCTIONS.map(([label, amount]) => (
               <div key={label} data-pr-row className="flex justify-between gap-3">
                 <dt className="text-body">{label}</dt>
-                <dd className="mono text-red">{money(amount)}</dd>
+                <dd className="mono text-signal">{money(amount)}</dd>
               </div>
             ))}
           </dl>
@@ -141,7 +141,7 @@ export function PayrollRun() {
             </li>
             {JOURNAL.map(([side, label, amount]) => (
               <li key={label} data-pr-jrow className="grid grid-cols-[1.6rem_1fr_auto] items-baseline gap-2">
-                <span className={`mono text-[0.68rem] ${side === "Dr" ? "text-navy-400" : "text-red"}`}>{side}</span>
+                <span className={`mono text-[0.68rem] ${side === "Dr" ? "text-graphite-400" : "text-signal"}`}>{side}</span>
                 <span className={`truncate text-body ${side === "Cr" ? "pl-3" : ""}`}>{label}</span>
                 <span className="mono text-ink">{money(amount)}</span>
               </li>
@@ -198,14 +198,14 @@ export function buildPayrollTimeline(root: HTMLElement) {
       const dot = n.querySelector<HTMLElement>(".pr-dot");
       const label = n.querySelector<HTMLElement>(".pr-label");
       if (dot) {
-        dot.style.backgroundColor = i < current ? "#C8102E" : i === current ? "#FFFFFF" : "#FFFFFF";
-        dot.style.borderColor = i <= current ? "#C8102E" : "#C9CEDB";
+        dot.style.backgroundColor = i < current ? "#C2410C" : i === current ? "#FFFFFF" : "#FFFFFF";
+        dot.style.borderColor = i <= current ? "#C2410C" : "#D1CEC7";
       }
-      if (label) label.style.color = i <= current ? "#14213D" : "#9AA1B4";
+      if (label) label.style.color = i <= current ? "#111317" : "#A1A1AA";
     });
     if (current === RUN_STATES.length - 1) {
       const last = nodes[current]?.querySelector<HTMLElement>(".pr-dot");
-      if (last) last.style.backgroundColor = "#C8102E";
+      if (last) last.style.backgroundColor = "#C2410C";
     }
     if (status) {
       status.textContent = RUN_STATES[current];

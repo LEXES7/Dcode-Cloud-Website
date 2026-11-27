@@ -84,7 +84,7 @@ export default function ServicesPage() {
                 <ul data-reveal className="mt-8 grid gap-3 sm:grid-cols-2">
                   {s.deliverables.map((d) => (
                     <li key={d} className="flex gap-3 rounded-xl border border-line bg-paper/60 px-4 py-3 text-[0.92rem] text-ink">
-                      <span className="mt-[0.5em] h-1.5 w-1.5 shrink-0 rounded-full bg-red" />
+                      <span className="mt-[0.5em] h-1.5 w-1.5 shrink-0 rounded-full bg-signal" />
                       {d}
                     </li>
                   ))}

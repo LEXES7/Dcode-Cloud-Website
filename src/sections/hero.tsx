@@ -87,8 +87,8 @@ export function Hero() {
           const bg = modBg(m);
           return gsap
             .timeline()
-            .to(bg, { fill: "#C8102E", duration: 0.12, ease: "none" })
-            .to(bg, { fill: () => getComputedStyle(bg).getPropertyValue("--mod-bg").trim() || "#1B2B4F", duration: 0.9, ease: "power2.out" })
+            .to(bg, { fill: "#C2410C", duration: 0.12, ease: "none" })
+            .to(bg, { fill: () => getComputedStyle(bg).getPropertyValue("--mod-bg").trim() || "#1D2026", duration: 0.9, ease: "power2.out" })
             .set(bg, { clearProps: "fill" });
         };
 
@@ -165,7 +165,7 @@ export function Hero() {
           <div data-hero="meta" className="hero-pre mt-14 max-w-[35rem] border-t border-line pt-5">
             <div className="flex items-baseline justify-between gap-4">
               <p className="mono text-[0.68rem] uppercase tracking-[0.16em] text-muted">ERP modules</p>
-              <Link href="/erp" className="mono text-[0.68rem] uppercase tracking-[0.12em] text-ink underline-offset-4 hover:text-red hover:underline">
+              <Link href="/erp" className="mono text-[0.68rem] uppercase tracking-[0.12em] text-ink underline-offset-4 hover:text-signal hover:underline">
                 How they fit together
               </Link>
             </div>
@@ -173,7 +173,7 @@ export function Hero() {
               {LINE.map((p, i) => (
                 <li key={p.name} className={i === 0 ? "pr-4" : "border-l border-line px-4"}>
                   <Link href={p.href} className="group block">
-                    <span className="block font-display text-[1.02rem] font-semibold tracking-tight text-ink transition-colors group-hover:text-red">
+                    <span className="block font-display text-[1.02rem] font-semibold tracking-tight text-ink transition-colors group-hover:text-signal">
                       {p.name}
                     </span>
                     <span className="mt-0.5 block text-[0.82rem] text-muted">{p.area}</span>

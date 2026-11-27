@@ -85,7 +85,7 @@ export default function HowWeWorkPage() {
                     href={`#${s.key}`}
                     className="mono inline-flex items-center gap-2 rounded-full border border-line-2 px-3 py-1.5 text-[0.75rem] text-ink transition-colors hover:border-ink"
                   >
-                    <span className="text-red">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="text-signal">{String(i + 1).padStart(2, "0")}</span>
                     {s.name}
                   </a>
                 </li>
@@ -143,7 +143,7 @@ export default function HowWeWorkPage() {
             </h2>
             <p data-reveal className="mt-6 text-body">
               Something else on your mind?{" "}
-              <Link href="/contact?interest=custom" className="font-semibold text-red hover:text-red-deep">
+              <Link href="/contact?interest=custom" className="font-semibold text-signal hover:text-signal-deep">
                 Ask us directly
               </Link>
               .

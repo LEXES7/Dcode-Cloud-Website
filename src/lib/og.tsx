@@ -33,14 +33,14 @@ const TRACE_2 = "M1200 500 H1060 Q1025 500 1025 465 V430";
 
 export async function ogImage({ eyebrow, title, note = "Built in Sri Lanka" }: { eyebrow: string; title: string; note?: string }) {
   const eyebrowText = eyebrow.toUpperCase();
-  const [logo, sora, manrope] = await Promise.all([
+  const [logo, display, text] = await Promise.all([
     asset("brand/logo-full.png"),
-    googleFont("Sora", 600, title),
-    googleFont("Manrope", 600, `${eyebrowText}dcode.cloud${note}`),
+    googleFont("Geist", 600, title),
+    googleFont("Geist", 500, `${eyebrowText}dcode.cloud${note}`),
   ]);
   const fonts = [
-    ...(sora ? [{ name: "Sora", data: sora, weight: 600 as const, style: "normal" as const }] : []),
-    ...(manrope ? [{ name: "Manrope", data: manrope, weight: 600 as const, style: "normal" as const }] : []),
+    ...(display ? [{ name: "Geist", data: display, weight: 600 as const, style: "normal" as const }] : []),
+    ...(text ? [{ name: "Geist", data: text, weight: 500 as const, style: "normal" as const }] : []),
   ];
 
   return new ImageResponse(
@@ -53,44 +53,44 @@ export async function ogImage({ eyebrow, title, note = "Built in Sri Lanka" }: {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "60px 72px",
-          background: "#F4F6FA",
+          background: "#F5F4F1",
           position: "relative",
-          fontFamily: manrope ? "Manrope" : "sans-serif",
+          fontFamily: text ? "Geist" : "sans-serif",
         }}
       >
         <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: "absolute", left: 0, top: 0 }}>
-          <path d={TRACE} stroke="#DCE2EF" strokeWidth="18" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          <path d={TRACE} stroke="#25376A" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="880" cy="335" r="14" fill="#C8102E" />
-          <path d={TRACE_2} stroke="#DCE2EF" strokeWidth="18" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          <path d={TRACE_2} stroke="#25376A" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="1025" cy="430" r="11" fill="#25376A" />
+          <path d={TRACE} stroke="#E7E5E0" strokeWidth="18" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <path d={TRACE} stroke="#2B2F37" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="880" cy="335" r="14" fill="#C2410C" />
+          <path d={TRACE_2} stroke="#E7E5E0" strokeWidth="18" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <path d={TRACE_2} stroke="#2B2F37" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="1025" cy="430" r="11" fill="#2B2F37" />
         </svg>
 
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={logo} width={290} height={58} alt="" />
 
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 740 }}>
-          <div style={{ display: "flex", alignItems: "center", fontSize: 22, letterSpacing: 3, color: "#C8102E" }}>
-            <div style={{ width: 34, height: 3, background: "#C8102E" }} />
-            <div style={{ width: 10, height: 10, borderRadius: 5, background: "#C8102E", marginRight: 16 }} />
+          <div style={{ display: "flex", alignItems: "center", fontSize: 22, letterSpacing: 3, color: "#C2410C" }}>
+            <div style={{ width: 34, height: 3, background: "#C2410C" }} />
+            <div style={{ width: 10, height: 10, borderRadius: 5, background: "#C2410C", marginRight: 16 }} />
             {eyebrowText}
           </div>
           <div
             style={{
               marginTop: 26,
-              fontFamily: sora ? "Sora" : "sans-serif",
+              fontFamily: display ? "Geist" : "sans-serif",
               fontSize: title.length > 56 ? 54 : 64,
               lineHeight: 1.08,
               letterSpacing: -1.5,
-              color: "#14213D",
+              color: "#111317",
             }}
           >
             {title}
           </div>
         </div>
 
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#646D82" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#6B6B73" }}>
           <div style={{ display: "flex" }}>dcode.cloud</div>
           <div style={{ display: "flex" }}>{note}</div>
         </div>

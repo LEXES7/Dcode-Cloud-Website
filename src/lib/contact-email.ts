@@ -38,10 +38,10 @@ function compose(input: ContactInput) {
   );
 
   const html = `<table cellpadding="4" style="font-family:sans-serif;font-size:14px;border-collapse:collapse">${rows
-    .map(([k, v]) => `<tr><td style="color:#646d82;padding-right:16px">${k}</td><td><strong>${escapeHtml(v)}</strong></td></tr>`)
+    .map(([k, v]) => `<tr><td style="color:#6b6b73;padding-right:16px">${k}</td><td><strong>${escapeHtml(v)}</strong></td></tr>`)
     .join("")}</table><p style="font-family:sans-serif;font-size:14px;white-space:pre-wrap;line-height:1.5">${escapeHtml(
     input.message,
-  )}</p><p style="font-family:sans-serif;font-size:12px;color:#646d82">Reply to this email to answer them directly.</p>`;
+  )}</p><p style="font-family:sans-serif;font-size:12px;color:#6b6b73">Reply to this email to answer them directly.</p>`;
 
   return { subject, text, html };
 }

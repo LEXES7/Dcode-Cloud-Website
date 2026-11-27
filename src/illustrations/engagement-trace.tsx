@@ -9,12 +9,12 @@ import { gsap } from "@/lib/gsap";
  * The markup is the finished state, so it reads correctly without motion.
  */
 
-const NAVY = "#14213D";
-const TRACE = "#25376A";
-const TRACK = "#DCE2EF";
-const RED = "#C8102E";
-const MUTED = "#646D82";
-const LINE = "#E1E4EC";
+const NAVY = "#111317";
+const TRACE = "#2B2F37";
+const TRACK = "#E7E5E0";
+const RED = "#C2410C";
+const MUTED = "#6B6B73";
+const LINE = "#E5E3DD";
 
 type StageKey = "discovery" | "prototype" | "build" | "launch" | "run";
 type TraceKey = "discovery" | "prototype" | "build" | "launch";
@@ -97,7 +97,7 @@ function Label({ b, n, name, note, fill = MUTED }: { b: Box; n: number; name: st
         <tspan fill={RED}>{String(n).padStart(2, "0")}</tspan> · {name.toUpperCase()}
       </text>
       {note && (
-        <text x={b.x + b.w - 16} y={b.y + 26} textAnchor="end" className="svg-mono" fontSize="9" letterSpacing="0.06em" fill="#9AA1B4">
+        <text x={b.x + b.w - 16} y={b.y + 26} textAnchor="end" className="svg-mono" fontSize="9" letterSpacing="0.06em" fill="#A1A1AA">
           {note.toUpperCase()}
         </text>
       )}
@@ -153,7 +153,7 @@ export function EngagementTrace({ layout = "wide" }: { layout?: "wide" | "tall" 
           Scope and estimate
         </text>
         {[150, 124, 92].map((w, i) => (
-          <rect key={w} data-eg-doc x={d.x + 16} y={d.y + 66 + i * 11} width={w} height="5" rx="2.5" fill={i === 2 ? "#F3C9D0" : LINE} />
+          <rect key={w} data-eg-doc x={d.x + 16} y={d.y + 66 + i * 11} width={w} height="5" rx="2.5" fill={i === 2 ? "#FED7AA" : LINE} />
         ))}
       </Card>
 
@@ -167,11 +167,11 @@ export function EngagementTrace({ layout = "wide" }: { layout?: "wide" | "tall" 
           const y = p.y + 40;
           return (
             <g key={i} data-eg-screen>
-              <rect x={x} y={y} width={sw} height="60" rx="6" fill="#F4F6FA" stroke="#C9CEDB" />
+              <rect x={x} y={y} width={sw} height="60" rx="6" fill="#F5F4F1" stroke="#D1CEC7" />
               <rect x={x} y={y} width={sw} height="9" rx="4" fill={TRACK} />
-              <rect x={x + 7} y={y + 16} width={sw * (i === 1 ? 0.56 : 0.7)} height="4" rx="2" fill="#C9CEDB" />
-              <rect x={x + 7} y={y + 24} width={sw * 0.44} height="4" rx="2" fill="#C9CEDB" />
-              <rect x={x + 7} y={y + 44} width="22" height="9" rx="4.5" fill={i === 2 ? RED : "#C9CEDB"} />
+              <rect x={x + 7} y={y + 16} width={sw * (i === 1 ? 0.56 : 0.7)} height="4" rx="2" fill="#D1CEC7" />
+              <rect x={x + 7} y={y + 24} width={sw * 0.44} height="4" rx="2" fill="#D1CEC7" />
+              <rect x={x + 7} y={y + 44} width="22" height="9" rx="4.5" fill={i === 2 ? RED : "#D1CEC7"} />
             </g>
           );
         })}
@@ -180,8 +180,8 @@ export function EngagementTrace({ layout = "wide" }: { layout?: "wide" | "tall" 
       {/* 03 Build: the sprint ring */}
       <g data-eg-chip="build">
         <rect x={bu.x} y={bu.y} width={bu.w} height={bu.h} rx="18" fill={NAVY} filter={`url(#${coreShadow})`} />
-        <Label b={bu} n={3} name="Build" fill="#8B94AB" />
-        <circle cx={cx} cy={cy} r={L.ring} fill="none" stroke="#1F3060" strokeWidth="7" />
+        <Label b={bu} n={3} name="Build" fill="#8E8E96" />
+        <circle cx={cx} cy={cy} r={L.ring} fill="none" stroke="#24272E" strokeWidth="7" />
         <circle
           data-eg-ring
           cx={cx}
@@ -193,7 +193,7 @@ export function EngagementTrace({ layout = "wide" }: { layout?: "wide" | "tall" 
           strokeLinecap="round"
           transform={`rotate(-90 ${cx} ${cy})`}
         />
-        <text x={cx} y={cy - 8} textAnchor="middle" className="svg-mono" fontSize="9.5" letterSpacing="0.12em" fill="#8B94AB">
+        <text x={cx} y={cy - 8} textAnchor="middle" className="svg-mono" fontSize="9.5" letterSpacing="0.12em" fill="#8E8E96">
           SPRINT
         </text>
         <text data-eg-sprint x={cx} y={cy + 21} textAnchor="middle" className="svg-display" fontSize="28" fontWeight="600" fill="#FFFFFF">
@@ -224,7 +224,7 @@ export function EngagementTrace({ layout = "wide" }: { layout?: "wide" | "tall" 
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
-              <text x={la.x + 37} y={y + 10.5} className="svg-sans" fontSize="12" fontWeight="600" fill="#3B4459">
+              <text x={la.x + 37} y={y + 10.5} className="svg-sans" fontSize="12" fontWeight="600" fill="#3F3F46">
                 {t}
               </text>
             </g>

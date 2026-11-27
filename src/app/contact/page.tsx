@@ -53,7 +53,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           </ol>
           <p data-rise className="hero-pre mt-12 border-t border-line pt-6 text-[0.95rem] text-body">
             Already using Payflow?{" "}
-            <a href={site.appUrl} className="font-semibold text-red hover:text-red-deep">
+            <a href={site.appUrl} className="font-semibold text-signal hover:text-signal-deep">
               Sign in
             </a>{" "}
             or choose &ldquo;Help with Payflow&rdquo; in the form.

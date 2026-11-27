@@ -9,7 +9,7 @@ import { TraceArrow } from "./trace-arrow";
 type Errors = Partial<Record<string, string>>;
 
 const input =
-  "h-12 w-full rounded-xl border border-line-2 bg-paper/50 px-4 text-[0.98rem] text-ink placeholder:text-faint transition-[border-color,box-shadow] duration-150 focus:border-ink focus:bg-card focus:outline-none focus:ring-4 focus:ring-navy-100 aria-[invalid=true]:border-red";
+  "h-12 w-full rounded-xl border border-line-2 bg-paper/50 px-4 text-[0.98rem] text-ink placeholder:text-faint transition-[border-color,box-shadow] duration-150 focus:border-ink focus:bg-card focus:outline-none focus:ring-4 focus:ring-graphite-100 aria-[invalid=true]:border-signal";
 
 function Field({
   id,
@@ -32,7 +32,7 @@ function Field({
       </label>
       {children}
       {error && (
-        <p id={`${id}-error`} className="text-[0.85rem] text-red">
+        <p id={`${id}-error`} className="text-[0.85rem] text-signal">
           {error}
         </p>
       )}
@@ -111,7 +111,7 @@ export function ContactForm({ defaultInterest }: { defaultInterest: Interest }) 
           data-done-text
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-8 text-[0.95rem] font-semibold text-red hover:text-red-deep"
+          className="mt-8 text-[0.95rem] font-semibold text-signal hover:text-signal-deep"
         >
           Send another message
         </button>
@@ -143,7 +143,7 @@ export function ContactForm({ defaultInterest }: { defaultInterest: Interest }) 
               <label
                 key={opt.value}
                 htmlFor={`interest-${opt.value}`}
-                className={`relative inline-flex h-10 cursor-pointer select-none items-center rounded-full border px-4 text-[0.88rem] font-semibold transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-navy-100 ${
+                className={`relative inline-flex h-10 cursor-pointer select-none items-center rounded-full border px-4 text-[0.88rem] font-semibold transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-graphite-100 ${
                   on ? "border-ink bg-ink text-paper" : "border-line-2 bg-card text-ink hover:border-ink"
                 }`}
               >
@@ -161,7 +161,7 @@ export function ContactForm({ defaultInterest }: { defaultInterest: Interest }) 
             );
           })}
         </div>
-        {errors.interest && <p className="mt-2 text-[0.85rem] text-red">{errors.interest}</p>}
+        {errors.interest && <p className="mt-2 text-[0.85rem] text-signal">{errors.interest}</p>}
       </fieldset>
 
       <div className="grid gap-6 sm:grid-cols-2">
@@ -213,7 +213,7 @@ export function ContactForm({ defaultInterest }: { defaultInterest: Interest }) 
         </button>
       </div>
       {status === "failed" && (
-        <p role="alert" className="rounded-xl bg-red-soft px-4 py-3 text-[0.9rem] text-red-deep">
+        <p role="alert" className="rounded-xl bg-signal-soft px-4 py-3 text-[0.9rem] text-signal-deep">
           The message didn&apos;t send. Try again in a minute, or email us at{" "}
           <a href={`mailto:${ORG.email}`} className="font-semibold underline underline-offset-4">
             {ORG.email}

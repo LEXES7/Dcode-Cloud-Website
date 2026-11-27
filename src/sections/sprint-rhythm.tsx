@@ -13,7 +13,7 @@ const NOTES = [
 ] as const;
 
 function RowLabel({ children }: { children: React.ReactNode }) {
-  return <p className="mono text-[0.68rem] uppercase tracking-[0.14em] text-navy-400 md:pt-[0.7rem]">{children}</p>;
+  return <p className="mono text-[0.68rem] uppercase tracking-[0.14em] text-graphite-400 md:pt-[0.7rem]">{children}</p>;
 }
 
 /** One two-week sprint as a calendar. A playhead scrubs through the days with scroll. */
@@ -48,7 +48,7 @@ export function SprintRhythm() {
   );
 
   return (
-    <section ref={root} className="on-dark relative overflow-hidden bg-navy-950 text-mist">
+    <section ref={root} className="on-dark relative overflow-hidden bg-graphite-950 text-mist">
       <div aria-hidden className="bg-dots-dark pointer-events-none absolute inset-0" />
       <div className="container-x relative py-24 md:py-32">
         <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
@@ -60,27 +60,27 @@ export function SprintRhythm() {
               Two weeks, the same rhythm every time.
             </h2>
           </div>
-          <p data-reveal className="text-[1.05rem] leading-relaxed text-navy-200 lg:col-span-5 lg:pb-2">
+          <p data-reveal className="text-[1.05rem] leading-relaxed text-graphite-200 lg:col-span-5 lg:pb-2">
             Each sprint ends with software you can click, not a status report. The rhythm stays the same from the first
             sprint to the last, so you always know when the next demo is.
           </p>
         </Reveal>
 
         <figure className="mt-14">
-          <div data-sr-chart className="relative rounded-[22px] border border-navy-800 bg-navy-900/70 p-5 md:p-8">
+          <div data-sr-chart className="relative rounded-[22px] border border-graphite-800 bg-graphite-900/70 p-5 md:p-8">
             {/* Calendar header */}
             <div className="grid md:grid-cols-[110px_minmax(0,1fr)] md:gap-x-6">
               <span className="hidden md:block" />
               <div>
                 <div className="grid grid-cols-10 gap-1">
-                  <p className="mono col-span-5 border-b border-navy-800 pb-2 text-[0.68rem] uppercase tracking-[0.14em] text-navy-400">Week 1</p>
-                  <p className="mono col-span-5 border-b border-navy-800 pb-2 text-[0.68rem] uppercase tracking-[0.14em] text-navy-400">Week 2</p>
+                  <p className="mono col-span-5 border-b border-graphite-800 pb-2 text-[0.68rem] uppercase tracking-[0.14em] text-graphite-400">Week 1</p>
+                  <p className="mono col-span-5 border-b border-graphite-800 pb-2 text-[0.68rem] uppercase tracking-[0.14em] text-graphite-400">Week 2</p>
                 </div>
                 <div className="mt-2 grid grid-cols-10 gap-1">
                   {DAYS.map((d, i) => (
-                    <p key={i} className="mono text-center text-[0.72rem] text-navy-200">
+                    <p key={i} className="mono text-center text-[0.72rem] text-graphite-200">
                       {d}
-                      <span className="block text-[0.6rem] text-navy-400">{i + 1}</span>
+                      <span className="block text-[0.6rem] text-graphite-400">{i + 1}</span>
                     </p>
                   ))}
                 </div>
@@ -94,7 +94,7 @@ export function SprintRhythm() {
                 <div className="grid h-10 grid-cols-10 items-center gap-1">
                   <span
                     data-sr-plan
-                    className="mono grid h-8 place-items-center rounded-lg bg-red-bright text-[0.62rem] uppercase tracking-[0.08em] text-white sm:text-[0.68rem]"
+                    className="mono grid h-8 place-items-center rounded-lg bg-signal-bright text-[0.62rem] uppercase tracking-[0.08em] text-white sm:text-[0.68rem]"
                     style={{ gridColumn: "1" }}
                   >
                     Plan
@@ -104,8 +104,8 @@ export function SprintRhythm() {
               <div className="grid gap-1.5 md:grid-cols-[110px_minmax(0,1fr)] md:gap-x-6">
                 <RowLabel>Build</RowLabel>
                 <div className="grid h-10 grid-cols-10 items-center gap-1">
-                  <div className="relative h-8 overflow-hidden rounded-lg border border-dashed border-navy-700 bg-navy-900" style={{ gridColumn: "2 / 10" }}>
-                    <div data-sr-build className="absolute inset-0 origin-left bg-[#2C4685]" />
+                  <div className="relative h-8 overflow-hidden rounded-lg border border-dashed border-graphite-700 bg-graphite-900" style={{ gridColumn: "2 / 10" }}>
+                    <div data-sr-build className="absolute inset-0 origin-left bg-[#3A3F4A]" />
                     <p className="mono relative flex h-full items-center px-3 text-[0.66rem] uppercase tracking-[0.1em] text-white sm:text-[0.7rem]">
                       Build · review · test
                     </p>
@@ -127,7 +127,7 @@ export function SprintRhythm() {
                 <div className="grid h-10 grid-cols-10 items-center gap-1">
                   <span
                     data-sr-demo
-                    className="mono grid h-8 place-items-center rounded-lg bg-white text-[0.62rem] uppercase tracking-[0.08em] text-navy-900 sm:text-[0.68rem]"
+                    className="mono grid h-8 place-items-center rounded-lg bg-white text-[0.62rem] uppercase tracking-[0.08em] text-graphite-900 sm:text-[0.68rem]"
                     style={{ gridColumn: "10" }}
                   >
                     Demo
@@ -138,8 +138,8 @@ export function SprintRhythm() {
               {/* Playhead over the day columns */}
               <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 right-0 md:left-[134px]">
                 <div data-sr-head className="absolute inset-y-[-8px] w-0" style={{ left: "100%" }}>
-                  <span className="absolute inset-y-0 -left-px w-[2px] rounded-full bg-red-bright/80" />
-                  <span className="absolute -left-[5px] -top-1 h-2.5 w-2.5 rounded-full bg-red-bright" />
+                  <span className="absolute inset-y-0 -left-px w-[2px] rounded-full bg-signal-bright/80" />
+                  <span className="absolute -left-[5px] -top-1 h-2.5 w-2.5 rounded-full bg-signal-bright" />
                 </div>
               </div>
             </div>
@@ -152,10 +152,10 @@ export function SprintRhythm() {
 
         <ol className="mt-8 grid gap-4 md:grid-cols-3">
           {NOTES.map(([when, title, body]) => (
-            <li key={title} data-sr-note className="rounded-2xl border border-navy-800 bg-navy-900/50 p-6">
-              <p className="mono text-[0.7rem] uppercase tracking-[0.14em] text-red-bright">{when}</p>
+            <li key={title} data-sr-note className="rounded-2xl border border-graphite-800 bg-graphite-900/50 p-6">
+              <p className="mono text-[0.7rem] uppercase tracking-[0.14em] text-signal-bright">{when}</p>
               <p className="mt-3 text-[1.2rem] font-semibold tracking-tight text-white">{title}</p>
-              <p className="mt-2 text-[0.95rem] leading-relaxed text-navy-200">{body}</p>
+              <p className="mt-2 text-[0.95rem] leading-relaxed text-graphite-200">{body}</p>
             </li>
           ))}
         </ol>

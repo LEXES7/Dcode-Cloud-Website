@@ -29,13 +29,13 @@ function DealCard({ deal, mover = false }: { deal: Deal; mover?: boolean }) {
     <div
       {...(mover ? { "data-crm-mover": "" } : { "data-crm-card": "" })}
       className={`relative z-10 rounded-xl border bg-card p-2.5 text-left shadow-[0_6px_16px_-10px_rgba(20,33,61,0.35)] ${
-        mover ? "border-red" : "border-line"
+        mover ? "border-signal" : "border-line"
       }`}
     >
       <p className="text-[0.76rem] font-bold leading-tight text-ink [overflow-wrap:anywhere]">{deal.name}</p>
       <div className="mt-1.5 flex items-center justify-between gap-1">
         <span className="mono text-[0.68rem] text-body">LKR {short(deal.amount)}</span>
-        <span className="grid h-5 w-5 place-items-center rounded-full bg-navy-100 text-[0.55rem] font-bold text-navy-700">
+        <span className="grid h-5 w-5 place-items-center rounded-full bg-graphite-100 text-[0.55rem] font-bold text-graphite-700">
           {deal.owner}
         </span>
       </div>
@@ -103,13 +103,13 @@ export function CrmPipeline() {
             ))}
           </ul>
         </div>
-        <div className="flex flex-col justify-between rounded-2xl bg-navy-900 p-4 text-mist">
-          <p className="mono text-[0.64rem] uppercase tracking-[0.12em] text-navy-200">Won this quarter</p>
+        <div className="flex flex-col justify-between rounded-2xl bg-graphite-900 p-4 text-mist">
+          <p className="mono text-[0.64rem] uppercase tracking-[0.12em] text-graphite-200">Won this quarter</p>
           <p className="mt-2 font-display text-[1.6rem] font-semibold leading-none tracking-tight text-white">
-            <span className="mono align-top text-[0.7rem] font-normal text-navy-200">LKR </span>
+            <span className="mono align-top text-[0.7rem] font-normal text-graphite-200">LKR </span>
             <span data-crm-won className="num">{money(4150000, 0)}</span>
           </p>
-          <p data-crm-toast className="mt-3 text-[0.74rem] text-navy-200">
+          <p data-crm-toast className="mt-3 text-[0.74rem] text-graphite-200">
             <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#34D399] align-middle" />
             Deal won · written to the audit log
           </p>

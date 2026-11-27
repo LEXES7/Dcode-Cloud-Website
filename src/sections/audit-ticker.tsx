@@ -20,14 +20,14 @@ function Row() {
     <ul className="flex shrink-0 items-center gap-10 pr-10" aria-hidden>
       {EVENTS.map((e) => (
         <li key={e.t} className="mono flex shrink-0 items-center gap-3 text-[0.8rem]">
-          <span className="text-navy-400">{e.t}</span>
+          <span className="text-graphite-400">{e.t}</span>
           <span
             className={`h-1.5 w-1.5 rounded-full ${
-              e.tone === "red" ? "bg-red-bright" : e.tone === "green" ? "bg-[#34D399]" : "bg-navy-400"
+              e.tone === "red" ? "bg-signal-bright" : e.tone === "green" ? "bg-[#34D399]" : "bg-graphite-400"
             }`}
           />
           <span className="text-white">{e.action}</span>
-          <span className="text-navy-200">{e.detail}</span>
+          <span className="text-graphite-200">{e.detail}</span>
         </li>
       ))}
     </ul>
@@ -61,12 +61,12 @@ export function AuditTicker() {
   );
 
   return (
-    <div ref={root} className="on-dark relative bg-navy-950">
+    <div ref={root} className="on-dark relative bg-graphite-950">
       <div className="container-x flex flex-col gap-3 py-5 md:flex-row md:items-center md:gap-8">
-        <p className="mono flex shrink-0 items-center gap-2 text-[0.72rem] uppercase tracking-[0.14em] text-navy-200">
+        <p className="mono flex shrink-0 items-center gap-2 text-[0.72rem] uppercase tracking-[0.14em] text-graphite-200">
           <span className="relative flex h-2 w-2">
-            <span className="absolute inset-0 animate-ping rounded-full bg-red-bright opacity-60 motion-reduce:hidden" />
-            <span className="relative h-2 w-2 rounded-full bg-red-bright" />
+            <span className="absolute inset-0 animate-ping rounded-full bg-signal-bright opacity-60 motion-reduce:hidden" />
+            <span className="relative h-2 w-2 rounded-full bg-signal-bright" />
           </span>
           Audit log · append-only
         </p>

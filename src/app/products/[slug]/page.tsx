@@ -110,7 +110,7 @@ export default async function ProductPage({ params }: Props) {
             {p.groups.map((g, gi) => (
               <Reveal key={g.title} className="bg-card p-8 md:p-10" start="top 88%">
                 <div data-reveal className="flex items-center gap-3">
-                  <span className="mono grid h-8 w-8 place-items-center rounded-full bg-navy-900 text-[0.72rem] text-white">
+                  <span className="mono grid h-8 w-8 place-items-center rounded-full bg-graphite-900 text-[0.72rem] text-white">
                     {String(gi + 1).padStart(2, "0")}
                   </span>
                   <h3 className="text-[1.35rem] font-semibold tracking-tight">{g.title}</h3>
@@ -119,8 +119,8 @@ export default async function ProductPage({ params }: Props) {
                   {g.items.map((it) => (
                     <li key={it} className="flex gap-3.5 text-[0.98rem] text-body">
                       <svg className="mt-[0.5em] shrink-0" width="18" height="8" viewBox="0 0 18 8" aria-hidden="true">
-                        <line x1="1" y1="4" x2="11" y2="4" stroke="#C8102E" strokeWidth="1.75" strokeLinecap="round" />
-                        <circle cx="14" cy="4" r="3" fill="#C8102E" />
+                        <line x1="1" y1="4" x2="11" y2="4" stroke="#C2410C" strokeWidth="1.75" strokeLinecap="round" />
+                        <circle cx="14" cy="4" r="3" fill="#C2410C" />
                       </svg>
                       {it}
                     </li>
@@ -132,7 +132,7 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="on-dark relative overflow-hidden bg-navy-950 py-20 text-mist md:py-24">
+      <section className="on-dark relative overflow-hidden bg-graphite-950 py-20 text-mist md:py-24">
         <div aria-hidden className="bg-dots-dark absolute inset-0" />
         <div className="container-x relative grid gap-10 lg:grid-cols-12 lg:items-center">
           <Reveal className="lg:col-span-5">
@@ -142,7 +142,7 @@ export default async function ProductPage({ params }: Props) {
             <h2 data-split className="h-chapter mt-5 text-white">
               Built on the Dcode platform.
             </h2>
-            <p data-reveal className="mt-5 text-navy-200">
+            <p data-reveal className="mt-5 text-graphite-200">
               {short} shares its core with every other Dcode product, so security, sign-in and audit work the same way
               everywhere.
             </p>
@@ -154,8 +154,8 @@ export default async function ProductPage({ params }: Props) {
           </Reveal>
           <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
             {PLATFORM.map((item) => (
-              <li key={item} className="flex items-center gap-3 rounded-2xl border border-navy-800 bg-navy-900/70 px-5 py-4 text-[0.95rem] text-white">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-red-bright" />
+              <li key={item} className="flex items-center gap-3 rounded-2xl border border-graphite-800 bg-graphite-900/70 px-5 py-4 text-[0.95rem] text-white">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-signal-bright" />
                 {item}
               </li>
             ))}
