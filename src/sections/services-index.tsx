@@ -93,7 +93,7 @@ export function ServicesIndex() {
                 >
                   <span
                     aria-hidden
-                    className={`absolute -left-1 top-[2.65rem] hidden h-[2px] origin-left bg-red transition-[transform,opacity] duration-300 ease-out-strong lg:block md:top-[3.2rem] ${
+                    className={`absolute -left-1 top-[2.65rem] hidden h-[2px] origin-left bg-signal transition-[transform,opacity] duration-300 ease-out-strong lg:block md:top-[3.2rem] ${
                       on ? "w-5 scale-x-100 opacity-100" : "w-5 scale-x-0 opacity-0"
                     }`}
                   />

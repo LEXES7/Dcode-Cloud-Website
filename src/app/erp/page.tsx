@@ -12,7 +12,7 @@ import { ClosingCta } from "@/sections/closing-cta";
 export const metadata = pageMeta({
   title: "ERP system for growing companies in Sri Lanka",
   description:
-    "Cloud ERP software from Dcode Cloud: payroll, sales and purchasing modules on one platform, with one sign-in, shared roles, an audit log and Zoho Books integration. Start with one module.",
+    "Cloud ERP software from Dcode Labs: payroll, sales and purchasing modules on one platform, with one sign-in, shared roles, an audit log and Zoho Books integration. Start with one module.",
   path: "/erp",
 });
 
@@ -126,8 +126,8 @@ export default function ErpPage() {
                   {p.bullets.map((b) => (
                     <li key={b} className="flex gap-3 text-[0.95rem] text-body">
                       <svg className="mt-[0.5em] shrink-0" width="18" height="8" viewBox="0 0 18 8" aria-hidden="true">
-                        <line x1="1" y1="4" x2="12" y2="4" stroke="var(--color-red)" strokeWidth="1.6" strokeLinecap="round" />
-                        <circle cx="14" cy="4" r="2.6" fill="var(--color-red)" />
+                        <line x1="1" y1="4" x2="12" y2="4" stroke="var(--color-signal)" strokeWidth="1.6" strokeLinecap="round" />
+                        <circle cx="14" cy="4" r="2.6" fill="var(--color-signal)" />
                       </svg>
                       {b}
                     </li>
@@ -196,7 +196,7 @@ export default function ErpPage() {
           <ol className="mt-14 grid gap-4 md:grid-cols-3">
             {STEPS.map(([title, body], i) => (
               <li key={title} className="board relative flex flex-col p-7">
-                <span className="mono text-[0.75rem] text-red">{String(i + 1).padStart(2, "0")}</span>
+                <span className="mono text-[0.75rem] text-signal">{String(i + 1).padStart(2, "0")}</span>
                 <p className="mt-5 text-[1.25rem] font-semibold tracking-tight text-ink">{title}</p>
                 <p className="mt-2 text-[0.95rem] leading-relaxed text-body">{body}</p>
               </li>
@@ -216,7 +216,7 @@ export default function ErpPage() {
             </h2>
             <p data-reveal className="mt-6 text-body">
               Something else on your mind?{" "}
-              <Link href="/contact?interest=erp" className="font-semibold text-red hover:text-red-deep">
+              <Link href="/contact?interest=erp" className="font-semibold text-signal hover:text-signal-deep">
                 Ask us directly
               </Link>
               .
@@ -257,7 +257,7 @@ export default function ErpPage() {
             isPartOf: { "@id": `${SITE_URL}/#website` },
             mainEntity: {
               "@type": "ItemList",
-              name: "Dcode Cloud ERP modules",
+              name: "Dcode Labs ERP modules",
               itemListElement: products.map((p, i) => ({
                 "@type": "ListItem",
                 position: i + 1,

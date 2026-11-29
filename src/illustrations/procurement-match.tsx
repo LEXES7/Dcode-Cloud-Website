@@ -106,13 +106,13 @@ export function ProcurementMatch() {
             <span className="h-1.5 w-1.5 rounded-full bg-green" /> Approved by R. Fernando
           </p>
         </div>
-        <div data-pm-pay className="flex flex-col justify-between rounded-2xl bg-navy-900 p-4">
-          <p className="mono text-[0.64rem] uppercase tracking-[0.12em] text-navy-200">Ready to pay</p>
+        <div data-pm-pay className="flex flex-col justify-between rounded-2xl bg-graphite-900 p-4">
+          <p className="mono text-[0.64rem] uppercase tracking-[0.12em] text-graphite-200">Ready to pay</p>
           <p className="mt-2 font-display text-[1.5rem] font-semibold leading-none tracking-tight text-white">
-            <span className="mono align-top text-[0.7rem] font-normal text-navy-200">LKR </span>
+            <span className="mono align-top text-[0.7rem] font-normal text-graphite-200">LKR </span>
             {money(308000)}
           </p>
-          <p className="mt-2 text-[0.72rem] text-navy-200">Synced to Zoho Books as a bill</p>
+          <p className="mt-2 text-[0.72rem] text-graphite-200">Synced to Zoho Books as a bill</p>
         </div>
       </div>
     </div>

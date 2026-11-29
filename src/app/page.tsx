@@ -1,17 +1,17 @@
 import { ScrollSort } from "@/components/scroll-sort";
 import { pageMeta } from "@/lib/seo";
-import { AuditTicker } from "@/sections/audit-ticker";
+import { BeforeAfter } from "@/sections/before-after";
 import { ClosingCta } from "@/sections/closing-cta";
-import { Hero } from "@/sections/hero";
+import { HomeHero } from "@/sections/home-hero";
+import { PayrollStory } from "@/sections/payroll-story";
 import { PlatformChecks } from "@/sections/platform-checks";
-import { Process } from "@/sections/process";
-import { ProductsShowcase } from "@/sections/products-showcase";
-import { ServicesIndex } from "@/sections/services-index";
-import { SriLanka } from "@/sections/sri-lanka";
+import { ProductGrid } from "@/sections/product-grid";
+import { StatsBand } from "@/sections/stats-band";
 import { TwoWays } from "@/sections/two-ways";
+import { WorksWith } from "@/sections/works-with";
 
 export const metadata = pageMeta({
-  title: "Dcode Cloud | ERP, SaaS and custom software company in Sri Lanka",
+  title: "Dcode Labs | ERP, SaaS and custom software company in Sri Lanka",
   description:
     "Sri Lankan IT company building ERP software for payroll, sales and purchasing, plus custom software, SaaS applications and websites for growing companies.",
   path: "/",
@@ -21,17 +21,15 @@ export const metadata = pageMeta({
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <AuditTicker />
+      <HomeHero />
+      <WorksWith />
+      <PayrollStory />
+      <ProductGrid />
+      <StatsBand />
+      <BeforeAfter />
       <TwoWays />
-      <ProductsShowcase />
       <PlatformChecks />
-      <ServicesIndex />
-      <SriLanka />
-      <Process />
-      <div className="pt-24 md:pt-32">
-        <ClosingCta />
-      </div>
+      <ClosingCta />
       <ScrollSort />
     </>
   );

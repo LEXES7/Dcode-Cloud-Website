@@ -1,0 +1,82 @@
+import { INTERESTS, type ContactInput } from "./contact";
+import { ORG } from "./seo";
+
+/**
+ * Sends a contact enquiry to the team inbox through Brevo's transactional
+ * email API (the same provider the platform's notification module uses).
+ * Server-only: reads the API key from the environment.
+ *
+ *   BREVO_API_KEY        Brevo API key (required)
+ *   CONTACT_FROM_EMAIL   a sender verified in Brevo, e.g. website@dcode.cloud (required)
+ *   CONTACT_TO_EMAIL     inbox that receives enquiries (default: ORG.email)
+ */
+
+const BREVO_URL = "https://api.brevo.com/v3/smtp/email";
+
+export type DeliveryResult = { ok: true } | { ok: false; reason: "not-configured" | "provider-error" };
+
+const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ").trim();
+
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+function compose(input: ContactInput) {
+  const interest = INTERESTS.find((i) => i.value === input.interest)?.label ?? input.interest;
+  const who = input.company ? `${input.name} (${input.company})` : input.name;
+  const subject = oneLine(`Website enquiry: ${interest} from ${who}`).slice(0, 200);
+
+  const rows: [string, string][] = [
+    ["Topic", interest],
+    ["Name", input.name],
+    ["Company", input.company || "-"],
+    ["Email", input.email],
+    ["Phone", input.phone || "-"],
+  ];
+
+  const text = [...rows.map(([k, v]) => `${k}: ${v}`), "", input.message, "", "Reply to this email to answer them directly."].join(
+    "\n",
+  );
+
+  const html = `<table cellpadding="4" style="font-family:sans-serif;font-size:14px;border-collapse:collapse">${rows
+    .map(([k, v]) => `<tr><td style="color:#6b6b73;padding-right:16px">${k}</td><td><strong>${escapeHtml(v)}</strong></td></tr>`)
+    .join("")}</table><p style="font-family:sans-serif;font-size:14px;white-space:pre-wrap;line-height:1.5">${escapeHtml(
+    input.message,
+  )}</p><p style="font-family:sans-serif;font-size:12px;color:#6b6b73">Reply to this email to answer them directly.</p>`;
+
+  return { subject, text, html };
+}
+
+export async function sendContactEmail(input: ContactInput): Promise<DeliveryResult> {
+  const apiKey = process.env.BREVO_API_KEY;
+  const from = process.env.CONTACT_FROM_EMAIL;
+  const to = process.env.CONTACT_TO_EMAIL || ORG.email;
+  if (!apiKey || !from) return { ok: false, reason: "not-configured" };
+
+  const { subject, text, html } = compose(input);
+
+  try {
+    const res = await fetch(BREVO_URL, {
+      method: "POST",
+      headers: { "api-key": apiKey, "content-type": "application/json", accept: "application/json" },
+      body: JSON.stringify({
+        sender: { name: `${ORG.name} website`, email: from },
+        to: [{ email: to }],
+        replyTo: { email: input.email, name: oneLine(input.name) },
+        subject,
+        textContent: text,
+        htmlContent: html,
+        tags: ["website-contact", input.interest],
+      }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) {
+      // Status only: the response body can echo the enquirer's details.
+      console.error("[contact] Brevo rejected the email", { status: res.status });
+      return { ok: false, reason: "provider-error" };
+    }
+    return { ok: true };
+  } catch (err) {
+    console.error("[contact] Brevo request failed", { error: err instanceof Error ? err.name : "unknown" });
+    return { ok: false, reason: "provider-error" };
+  }
+}

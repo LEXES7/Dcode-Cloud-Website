@@ -70,17 +70,17 @@ export function ErpRack() {
       <div aria-hidden className="bg-dots absolute inset-0 opacity-40" />
       <div className="relative">
         {/* The platform every module shares */}
-        <div className="rounded-2xl bg-navy-900 p-4 text-mist ring-1 ring-navy-800 md:p-5">
+        <div className="rounded-2xl bg-graphite-900 p-4 text-mist ring-1 ring-graphite-800 md:p-5">
           <div data-rack-head className="flex items-baseline justify-between gap-3">
-            <p className="mono text-[0.68rem] uppercase tracking-[0.14em] text-navy-200">Dcode platform</p>
-            <p className="mono hidden text-[0.68rem] uppercase tracking-[0.1em] text-navy-400 sm:block">Shared by every module</p>
+            <p className="mono text-[0.68rem] uppercase tracking-[0.14em] text-graphite-200">Dcode platform</p>
+            <p className="mono hidden text-[0.68rem] uppercase tracking-[0.1em] text-graphite-400 sm:block">Shared by every module</p>
           </div>
           <ul className="mt-4 flex flex-wrap gap-1.5">
             {SHARED.map((s) => (
               <li
                 key={s}
                 data-rack-shared
-                className="rounded-md border border-navy-700 bg-navy-850 px-2.5 py-1 text-[0.8rem] font-medium text-mist"
+                className="rounded-md border border-graphite-700 bg-graphite-850 px-2.5 py-1 text-[0.8rem] font-medium text-mist"
               >
                 {s}
               </li>
@@ -93,10 +93,10 @@ export function ErpRack() {
           <div className="relative">
             {/* Runs from the platform down to the middle of the last module */}
             <div aria-hidden className="absolute -left-[21px] -top-5 bottom-[37px] w-[2px] md:-left-[25px]">
-              <div data-rack-bus className="absolute inset-0 rounded-full bg-navy-700 dark:bg-navy-400" />
+              <div data-rack-bus className="absolute inset-0 rounded-full bg-graphite-700 dark:bg-graphite-400" />
               <span
                 data-rack-packet
-                className="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-red opacity-0 ring-[3px] ring-card"
+                className="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal opacity-0 ring-[3px] ring-card"
               />
             </div>
             <ol className="space-y-2.5">
@@ -105,12 +105,12 @@ export function ErpRack() {
                   <span
                     aria-hidden
                     data-rack-stub
-                    className="absolute -left-[21px] top-1/2 h-[2px] w-[21px] bg-navy-700 md:-left-[25px] md:w-[25px] dark:bg-navy-400"
+                    className="absolute -left-[21px] top-1/2 h-[2px] w-[21px] bg-graphite-700 md:-left-[25px] md:w-[25px] dark:bg-graphite-400"
                   />
                   <span
                     aria-hidden
                     data-rack-term
-                    className="absolute -left-[25px] top-1/2 -mt-[5px] h-[10px] w-[10px] rounded-full bg-navy-700 ring-4 ring-card md:-left-[29px] dark:bg-navy-400"
+                    className="absolute -left-[25px] top-1/2 -mt-[5px] h-[10px] w-[10px] rounded-full bg-graphite-700 ring-4 ring-card md:-left-[29px] dark:bg-graphite-400"
                   />
                   <Link
                     href={m.href}
@@ -124,11 +124,11 @@ export function ErpRack() {
                     {/* Two fixed lines per row, so the bus always ends on the last terminal */}
                     <span className="mono flex items-baseline justify-between gap-3 whitespace-nowrap text-[0.62rem] uppercase tracking-[0.06em] text-muted sm:text-[0.66rem] sm:tracking-[0.12em]">
                       <span>
-                        <span className="text-red">{m.n}</span> · {m.area}
+                        <span className="text-signal">{m.n}</span> · {m.area}
                       </span>
                       <span>{m.state}</span>
                     </span>
-                    <span className="mt-1 block font-display text-[1.08rem] font-semibold tracking-tight text-ink transition-colors group-hover:text-red">
+                    <span className="mt-1 block font-display text-[1.08rem] font-semibold tracking-tight text-ink transition-colors group-hover:text-signal">
                       {m.name}
                     </span>
                   </Link>
@@ -139,7 +139,7 @@ export function ErpRack() {
 
           {/* Where the money ends up */}
           <div data-rack-out className="mt-5 flex items-center gap-3 border-t border-line pt-4">
-            <svg width="22" height="10" viewBox="0 0 22 10" aria-hidden="true" className="shrink-0 text-red">
+            <svg width="22" height="10" viewBox="0 0 22 10" aria-hidden="true" className="shrink-0 text-signal">
               <line x1="1" y1="5" x2="15" y2="5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               <circle cx="17" cy="5" r="3.5" fill="currentColor" />
             </svg>

@@ -92,7 +92,7 @@ export function SriLanka() {
                 <span data-fig-num className="num text-[clamp(4rem,10vw,8.5rem)]">
                   {f.value}
                 </span>
-                {!f.prefix && <span className="mt-[0.15em] text-[clamp(1.6rem,3.6vw,3rem)] text-red">{f.unit}</span>}
+                {!f.prefix && <span className="mt-[0.15em] text-[clamp(1.6rem,3.6vw,3rem)] text-signal">{f.unit}</span>}
               </dd>
               <dd className="order-3 mt-1 text-[0.9rem] text-muted">{f.note}</dd>
             </div>
@@ -125,7 +125,7 @@ export function SriLanka() {
                 }`}
               >
                 <span
-                  className={`relative z-10 grid h-6 w-6 shrink-0 place-items-center rounded-full ${v.current ? "bg-red" : "border-2 border-line-2 bg-paper"}`}
+                  className={`relative z-10 grid h-6 w-6 shrink-0 place-items-center rounded-full ${v.current ? "bg-signal" : "border-2 border-line-2 bg-paper"}`}
                 >
                   {v.current && <span className="h-2 w-2 rounded-full bg-white" />}
                 </span>

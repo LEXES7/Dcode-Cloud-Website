@@ -102,8 +102,8 @@ export function ProductsShowcase() {
                     {p.bullets.map((b) => (
                       <li key={b} className="flex gap-3.5 text-[0.98rem] text-ink">
                         <svg className="mt-[0.45em] shrink-0" width="18" height="8" viewBox="0 0 18 8" aria-hidden="true">
-                          <line x1="1" y1="4" x2="11" y2="4" stroke="#C8102E" strokeWidth="1.75" strokeLinecap="round" />
-                          <circle cx="14" cy="4" r="3" fill="#C8102E" />
+                          <line x1="1" y1="4" x2="11" y2="4" stroke="#C2410C" strokeWidth="1.75" strokeLinecap="round" />
+                          <circle cx="14" cy="4" r="3" fill="#C2410C" />
                         </svg>
                         {b}
                       </li>
@@ -115,7 +115,7 @@ export function ProductsShowcase() {
                       <TraceArrow />
                     </Link>
                     {p.status === "building" && (
-                      <Link href={p.cta.href} className="text-[0.95rem] font-semibold text-red hover:text-red-deep">
+                      <Link href={p.cta.href} className="text-[0.95rem] font-semibold text-signal hover:text-signal-deep">
                         Join early access
                       </Link>
                     )}

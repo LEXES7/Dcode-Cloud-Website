@@ -4,38 +4,37 @@
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 /* ---------------------------------------------------------------------------
-   Dcode Cloud website tokens.
-   Taken from the Dcode Cloud Design System used by Payflow:
-   red #C8102E = action, navy #14213D = structure, cool neutrals.
+   Dcode website tokens: the "Graphite & Signal" palette (2026-11 redesign).
+   signal #C2410C = action, graphite #111317 = structure, warm neutrals.
    Layout concept: a circuit board. Products are chips, the platform is the
    core, and everything is joined by traces that end in round terminals,
    the same mark the logo uses.
 --------------------------------------------------------------------------- */
 @theme {
-  --color-paper: #f4f6fa;
-  --color-paper-2: #eaeef5;
+  --color-paper: #f5f4f1;
+  --color-paper-2: #eceae5;
   --color-card: #ffffff;
-  --color-ink: #14213d;
-  --color-body: #3b4459;
-  --color-muted: #646d82;
-  --color-faint: #9aa1b4;
-  --color-line: #e1e4ec;
-  --color-line-2: #c9cedb;
+  --color-ink: #111317;
+  --color-body: #3f3f46;
+  --color-muted: #6b6b73;
+  --color-faint: #a1a1aa;
+  --color-line: #e5e3dd;
+  --color-line-2: #d1cec7;
 
-  --color-red: #c8102e;
-  --color-red-deep: #a50f26;
-  --color-red-bright: #e2374f;
-  --color-red-soft: #fbe3e7;
+  --color-signal: #c2410c;
+  --color-signal-deep: #9a3412;
+  --color-signal-bright: #f97316;
+  --color-signal-soft: #ffedd5;
 
-  --color-navy-950: #0c1428;
-  --color-navy-900: #14213d;
-  --color-navy-850: #172647;
-  --color-navy-800: #1b2b4f;
-  --color-navy-700: #25376a;
-  --color-navy-400: #5f76a8;
-  --color-navy-200: #b8c3db;
-  --color-navy-100: #dce2ef;
-  --color-mist: #c6cddc;
+  --color-graphite-950: #0a0b0d;
+  --color-graphite-900: #111317;
+  --color-graphite-850: #17191e;
+  --color-graphite-800: #1d2026;
+  --color-graphite-700: #2b2f37;
+  --color-graphite-400: #71717a;
+  --color-graphite-200: #c4c4c8;
+  --color-graphite-100: #e7e5e0;
+  --color-mist: #d4d4d8;
 
   --color-green: #0e9f6e;
   --color-green-soft: #def7ec;
@@ -49,9 +48,9 @@
 }
 
 @theme inline {
-  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 @layer base {
@@ -85,9 +84,9 @@ h1, h2, h3, h4 {
   text-wrap: balance;
 }
 p { text-wrap: pretty; }
-::selection { background: var(--color-red); color: #fff; }
+::selection { background: var(--color-signal); color: #fff; }
 :focus-visible {
-  outline: 2px solid var(--color-red);
+  outline: 2px solid var(--color-signal);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -152,14 +151,14 @@ p { text-wrap: pretty; }
   height: 7px;
   flex: none;
   background:
-    radial-gradient(circle at calc(100% - 3.5px) 50%, var(--color-red) 3.4px, transparent 3.9px),
-    linear-gradient(var(--color-red), var(--color-red)) left center / calc(100% - 6px) 2px no-repeat;
+    radial-gradient(circle at calc(100% - 3.5px) 50%, var(--color-signal) 3.4px, transparent 3.9px),
+    linear-gradient(var(--color-signal), var(--color-signal)) left center / calc(100% - 6px) 2px no-repeat;
 }
-.on-dark .eyebrow { color: var(--color-navy-200); }
+.on-dark .eyebrow { color: var(--color-graphite-200); }
 .on-dark .eyebrow::before {
   background:
-    radial-gradient(circle at calc(100% - 3.5px) 50%, var(--color-red-bright) 3.4px, transparent 3.9px),
-    linear-gradient(var(--color-red-bright), var(--color-red-bright)) left center / calc(100% - 6px) 2px no-repeat;
+    radial-gradient(circle at calc(100% - 3.5px) 50%, var(--color-signal-bright) 3.4px, transparent 3.9px),
+    linear-gradient(var(--color-signal-bright), var(--color-signal-bright)) left center / calc(100% - 6px) 2px no-repeat;
 }
 
 /* ---------- buttons ---------- */
@@ -183,11 +182,11 @@ p { text-wrap: pretty; }
   -webkit-tap-highlight-color: transparent;
 }
 .btn:active { transform: scale(0.97); }
-.btn-primary { background: var(--color-red); color: #fff; }
-.btn-primary:hover { background: var(--color-red-deep); }
+.btn-primary { background: var(--color-signal); color: #fff; }
+.btn-primary:hover { background: var(--color-signal-deep); }
 .btn-ghost { border: 1.5px solid var(--color-line-2); color: var(--color-ink); background: transparent; }
 .btn-ghost:hover { border-color: var(--color-ink); }
-.on-dark .btn-ghost { border-color: rgba(198, 205, 220, 0.35); color: #fff; }
+.on-dark .btn-ghost { border-color: rgba(212, 212, 216, 0.35); color: #fff; }
 .on-dark .btn-ghost:hover { border-color: #fff; }
 .btn-sm { height: 42px; padding-inline: 18px; font-size: 0.9rem; gap: 10px; }
 
@@ -220,21 +219,21 @@ p { text-wrap: pretty; }
   border: 1px solid var(--color-line);
   border-radius: 22px;
   box-shadow:
-    0 1px 0 rgba(20, 33, 61, 0.03),
-    0 30px 60px -32px rgba(20, 33, 61, 0.22);
+    0 1px 0 rgba(17, 19, 23, 0.03),
+    0 30px 60px -32px rgba(17, 19, 23, 0.22);
 }
 .bg-dots {
-  background-image: radial-gradient(circle at 1px 1px, rgba(20, 33, 61, 0.14) 1px, transparent 0);
+  background-image: radial-gradient(circle at 1px 1px, rgba(17, 19, 23, 0.14) 1px, transparent 0);
   background-size: 22px 22px;
 }
 .bg-dots-dark {
-  background-image: radial-gradient(circle at 1px 1px, rgba(184, 195, 219, 0.12) 1px, transparent 0);
+  background-image: radial-gradient(circle at 1px 1px, rgba(196, 196, 200, 0.12) 1px, transparent 0);
   background-size: 22px 22px;
 }
 .bg-grid-dark {
   background-image:
-    linear-gradient(rgba(95, 118, 168, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(95, 118, 168, 0.12) 1px, transparent 1px);
+    linear-gradient(rgba(113, 113, 122, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(113, 113, 122, 0.12) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 
@@ -298,28 +297,28 @@ p { text-wrap: pretty; }
    SVG art is drawn with literal colours (GSAP animates them). Anything with
    class "ill" sits on a light card in light mode; in dark mode the same
    attributes are remapped here, so one drawing serves both themes. */
-:root { --mod-bg: #1b2b4f; }
+:root { --mod-bg: #1d2026; }
 .ill [data-mod-bg] { fill: var(--mod-bg); }
 
 /* ---------- dark theme ---------- */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-paper: #0a0f1c;
-  --color-paper-2: #0f1626;
-  --color-card: #111a2d;
-  --color-ink: #eef1f7;
-  --color-body: #b9c1d3;
-  --color-muted: #8b94ab;
-  --color-faint: #5e6982;
-  --color-line: #1f2a44;
-  --color-line-2: #2e3b5a;
-  --color-red-soft: #2a1420;
-  --color-navy-100: #1c2843;
+  --color-paper: #0b0c0e;
+  --color-paper-2: #111215;
+  --color-card: #16181c;
+  --color-ink: #f2f1ee;
+  --color-body: #c1c0bc;
+  --color-muted: #8e8e96;
+  --color-faint: #63636b;
+  --color-line: #26282d;
+  --color-line-2: #34373e;
+  --color-signal-soft: #2a1810;
+  --color-graphite-100: #1f2126;
   --color-green-soft: #0f2a22;
   --color-green-ink: #6ee7b7;
   --color-amber-soft: #2d2010;
   --color-amber-ink: #fcd34d;
-  --mod-bg: #2a3d6a;
+  --mod-bg: #2b2f37;
 }
 
 /* No transitions while the theme flips, so the page changes in one frame. */
@@ -329,43 +328,64 @@ p { text-wrap: pretty; }
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 30px 60px -32px rgba(0, 0, 0, 0.7);
 }
 [data-theme="dark"] .bg-dots {
-  background-image: radial-gradient(circle at 1px 1px, rgba(184, 195, 219, 0.11) 1px, transparent 0);
+  background-image: radial-gradient(circle at 1px 1px, rgba(196, 196, 200, 0.11) 1px, transparent 0);
 }
 /* Navy bands sit just above the page in dark mode; a hairline keeps the edge. */
 [data-theme="dark"] section.on-dark, [data-theme="dark"] footer.on-dark {
-  box-shadow: inset 0 1px 0 rgba(184, 195, 219, 0.08), inset 0 -1px 0 rgba(184, 195, 219, 0.06);
+  box-shadow: inset 0 1px 0 rgba(196, 196, 200, 0.08), inset 0 -1px 0 rgba(196, 196, 200, 0.06);
 }
 [data-theme="dark"] ::selection { color: #fff; }
 
 /* Surfaces */
 [data-theme="dark"] .ill :not(text, tspan)[fill="#ffffff" i],
-[data-theme="dark"] .ill :not(text, tspan)[fill="#fff" i] { fill: #111a2d; }
-[data-theme="dark"] .ill circle[stroke="#ffffff" i] { stroke: #111a2d; }
-[data-theme="dark"] .ill [fill="#f4f6fa" i], [data-theme="dark"] .ill [fill="#eaeef5" i] { fill: #0e1627; }
-[data-theme="dark"] .ill :not(text, tspan)[fill="#14213d" i] { fill: #1e2f57; }
-[data-theme="dark"] .ill [stroke="#1f3060" i] { stroke: #2f4374; }
+[data-theme="dark"] .ill :not(text, tspan)[fill="#fff" i] { fill: #16181c; }
+[data-theme="dark"] .ill circle[stroke="#ffffff" i] { stroke: #16181c; }
+[data-theme="dark"] .ill [fill="#f5f4f1" i], [data-theme="dark"] .ill [fill="#eceae5" i] { fill: #121317; }
+[data-theme="dark"] .ill :not(text, tspan)[fill="#111317" i] { fill: #23262c; }
+[data-theme="dark"] .ill [stroke="#24272e" i] { stroke: #3a3f4a; }
 
 /* Lines and traces */
-[data-theme="dark"] .ill [stroke="#e1e4ec" i] { stroke: #26324f; }
-[data-theme="dark"] .ill [fill="#e1e4ec" i] { fill: #26324f; }
-[data-theme="dark"] .ill [stroke="#dce2ef" i] { stroke: #1c2843; }
-[data-theme="dark"] .ill [fill="#dce2ef" i] { fill: #1c2843; }
-[data-theme="dark"] .ill [stroke="#c9cedb" i] { stroke: #33415f; }
-[data-theme="dark"] .ill [fill="#c9cedb" i] { fill: #33415f; }
-[data-theme="dark"] .ill :not(text, tspan)[stroke="#b8c3db" i] { stroke: #3a4a70; }
-[data-theme="dark"] .ill :not(text, tspan)[fill="#b8c3db" i] { fill: #3a4a70; }
-[data-theme="dark"] .ill [stroke="#25376a" i] { stroke: #5a74b0; }
-[data-theme="dark"] .ill [fill="#25376a" i] { fill: #5a74b0; }
-[data-theme="dark"] .ill [stroke="#9aa1b4" i] { stroke: #4a5675; }
+[data-theme="dark"] .ill [stroke="#e5e3dd" i] { stroke: #2a2d33; }
+[data-theme="dark"] .ill [fill="#e5e3dd" i] { fill: #2a2d33; }
+[data-theme="dark"] .ill [stroke="#e7e5e0" i] { stroke: #1f2126; }
+[data-theme="dark"] .ill [fill="#e7e5e0" i] { fill: #1f2126; }
+[data-theme="dark"] .ill [stroke="#d1cec7" i] { stroke: #3a3d44; }
+[data-theme="dark"] .ill [fill="#d1cec7" i] { fill: #3a3d44; }
+[data-theme="dark"] .ill :not(text, tspan)[stroke="#c4c4c8" i] { stroke: #42454d; }
+[data-theme="dark"] .ill :not(text, tspan)[fill="#c4c4c8" i] { fill: #42454d; }
+[data-theme="dark"] .ill [stroke="#2b2f37" i] { stroke: #7a7f8a; }
+[data-theme="dark"] .ill [fill="#2b2f37" i] { fill: #7a7f8a; }
+[data-theme="dark"] .ill [stroke="#a1a1aa" i] { stroke: #52555d; }
 
 /* Text */
-[data-theme="dark"] .ill text[fill="#14213d" i], [data-theme="dark"] .ill tspan[fill="#14213d" i] { fill: #eef1f7; }
-[data-theme="dark"] .ill text[fill="#3b4459" i] { fill: #b9c1d3; }
-[data-theme="dark"] .ill text[fill="#646d82" i] { fill: #8b94ab; }
-[data-theme="dark"] .ill text[fill="#9aa1b4" i] { fill: #6b7690; }
+[data-theme="dark"] .ill text[fill="#111317" i], [data-theme="dark"] .ill tspan[fill="#111317" i] { fill: #f2f1ee; }
+[data-theme="dark"] .ill text[fill="#3f3f46" i] { fill: #c1c0bc; }
+[data-theme="dark"] .ill text[fill="#6b6b73" i] { fill: #8e8e96; }
+[data-theme="dark"] .ill text[fill="#a1a1aa" i] { fill: #71747c; }
 
 /* Status tints */
 [data-theme="dark"] .ill [fill="#def7ec" i] { fill: #0f2a22; }
-[data-theme="dark"] .ill [fill="#fbe3e7" i] { fill: #2a1420; }
-[data-theme="dark"] .ill [fill="#f3c9d0" i] { fill: #5a2030; }
+[data-theme="dark"] .ill [fill="#ffedd5" i] { fill: #2a1810; }
+[data-theme="dark"] .ill [fill="#fed7aa" i] { fill: #5a2a12; }
 [data-theme="dark"] .ill [fill="#065f46" i] { fill: #6ee7b7; }
+
+/* ---------- homepage payroll story + works-with marquee ---------- */
+/* A soft light under the pointer on the story card (position set from JS). */
+.spot {
+  background:
+    radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), var(--spot, transparent), transparent 65%),
+    var(--color-card);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .spot-host:hover .spot { --spot: color-mix(in oklab, var(--color-signal-bright) 9%, transparent); }
+}
+@keyframes dc-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes dc-marquee { to { transform: translateX(-50%); } }
+.step-fill { transform-origin: left center; }
+.marquee-track { animation: dc-marquee 45s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .marquee.marquee-mask { mask-image: none; }
+  .step-fill { animation: none !important; transform: scaleX(1); }
+}

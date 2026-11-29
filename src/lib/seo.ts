@@ -12,8 +12,8 @@ export const SITE_URL = (
 export const abs = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
 
 export const ORG = {
-  name: "Dcode Cloud",
-  legalName: "Dcode Cloud",
+  name: "Dcode Labs",
+  legalName: "Dcode Labs",
   email: "hello@dcode.cloud",
   supportEmail: "support@dcode.cloud",
   country: "LK",
@@ -91,7 +91,7 @@ export const organizationLd = (): Ld => ({
     "Web development",
     "Software integrations",
   ],
-  logo: { "@type": "ImageObject", url: abs("/brand/logo-full.png"), width: 1745, height: 348 },
+  logo: { "@type": "ImageObject", url: abs("/brand/logo-mark.png"), width: 559, height: 348 },
   email: ORG.email,
   address: { "@type": "PostalAddress", addressCountry: ORG.country },
   areaServed: [{ "@type": "Country", name: "Sri Lanka" }],

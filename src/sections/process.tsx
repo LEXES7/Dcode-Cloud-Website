@@ -61,15 +61,15 @@ export function Process({ more = true }: { more?: boolean }) {
           <div
             data-rail-fill
             aria-hidden
-            className="absolute bottom-2 left-[9px] top-2 w-[2px] origin-top bg-red lg:bottom-auto lg:left-2 lg:right-2 lg:top-[9px] lg:h-[2px] lg:w-auto lg:origin-left"
+            className="absolute bottom-2 left-[9px] top-2 w-[2px] origin-top bg-signal lg:bottom-auto lg:left-2 lg:right-2 lg:top-[9px] lg:h-[2px] lg:w-auto lg:origin-left"
           />
           {STAGES.map((s, i) => (
             <li key={s.name} data-step className="relative pl-10 lg:pl-0 lg:pt-12">
               <span
                 data-node
-                className="absolute left-0 top-0.5 block h-5 w-5 rounded-full border-[3px] border-red bg-red ring-[6px] ring-card lg:top-0"
+                className="absolute left-0 top-0.5 block h-5 w-5 rounded-full border-[3px] border-signal bg-signal ring-[6px] ring-card lg:top-0"
               />
-              <p data-step-text className="mono text-[0.72rem] uppercase tracking-[0.14em] text-red">
+              <p data-step-text className="mono text-[0.72rem] uppercase tracking-[0.14em] text-signal">
                 {String(i + 1).padStart(2, "0")} · {s.time}
               </p>
               <h3 data-step-text className="mt-3 text-[1.6rem] font-semibold tracking-tight">

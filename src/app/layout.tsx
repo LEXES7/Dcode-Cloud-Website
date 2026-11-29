@@ -1,22 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Manrope, Sora } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { JsonLd } from "@/components/json-ld";
-import { SiteHeader } from "@/components/site-header";
+import { AnnouncementBar, SiteHeader } from "@/components/site-header";
 import { graph, ORG, organizationLd, SITE_URL, websiteLd } from "@/lib/seo";
 import "./globals.css";
 
-// Dcode Cloud Design System type: Sora for display, Manrope for text,
-// JetBrains Mono for data and labels.
-const sora = Sora({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-sora", display: "swap" });
-const manrope = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-manrope", display: "swap" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jetbrains", display: "swap" });
+// Graphite & Signal type: Geist for display and text, Geist Mono for data and labels.
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Dcode Cloud | ERP, SaaS and custom software company in Sri Lanka",
-    template: "%s · Dcode Cloud",
+    default: "Dcode Labs | ERP, SaaS and custom software company in Sri Lanka",
+    template: "%s · Dcode Labs",
   },
   description:
     "Sri Lankan IT company building ERP software for payroll, sales and purchasing, plus custom software, SaaS applications and websites for growing companies.",
@@ -44,8 +42,8 @@ const THEME_SCRIPT = `(function(){var e=document.documentElement;e.classList.add
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f6fa" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0f1c" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f4f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0c0e" },
   ],
   viewportFit: "cover",
 };
@@ -55,7 +53,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${sora.variable} ${manrope.variable} ${jetbrains.variable}`}
+      className={`${geist.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -67,6 +65,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#main" className="skip-link">
           Skip to content
         </a>
+        <AnnouncementBar />
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />

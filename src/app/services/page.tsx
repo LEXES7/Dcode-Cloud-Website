@@ -13,7 +13,7 @@ import { Process } from "@/sections/process";
 export const metadata = pageMeta({
   title: "Custom software, ERP and SaaS application development in Sri Lanka",
   description:
-    "Dcode Cloud is an IT company in Sri Lanka building custom software, ERP modules, SaaS applications, websites, integrations and AI features, with the engineering that runs our own platform.",
+    "Dcode Labs is an IT company in Sri Lanka building custom software, ERP modules, SaaS applications, websites, integrations and AI features, with the engineering that runs our own platform.",
   path: "/services",
 });
 
@@ -84,7 +84,7 @@ export default function ServicesPage() {
                 <ul data-reveal className="mt-8 grid gap-3 sm:grid-cols-2">
                   {s.deliverables.map((d) => (
                     <li key={d} className="flex gap-3 rounded-xl border border-line bg-paper/60 px-4 py-3 text-[0.92rem] text-ink">
-                      <span className="mt-[0.5em] h-1.5 w-1.5 shrink-0 rounded-full bg-red" />
+                      <span className="mt-[0.5em] h-1.5 w-1.5 shrink-0 rounded-full bg-signal" />
                       {d}
                     </li>
                   ))}
@@ -131,7 +131,7 @@ export default function ServicesPage() {
           breadcrumbLd([{ name: "Services", path: "/services" }]),
           {
             "@type": "ItemList",
-            name: "Dcode Cloud custom services",
+            name: "Dcode Labs custom services",
             itemListElement: services.map((s, i) => ({
               "@type": "ListItem",
               position: i + 1,

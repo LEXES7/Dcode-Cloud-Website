@@ -1,17 +1,54 @@
 export const site = {
-  name: "Dcode Cloud",
+  name: "Dcode Labs",
   tagline: "IT Solutions | AI Powered | SaaS Product",
   // Where existing customers sign in. Point this at the production Payflow app.
   appUrl: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000/login",
 };
 
-export const nav = [
-  { href: "/#products", label: "Products" },
-  { href: "/erp", label: "ERP" },
-  { href: "/#platform", label: "Platform" },
-  { href: "/services", label: "Services" },
-  { href: "/how-we-work", label: "How we work" },
-] as const;
+export type MenuLink = { href: string; label: string; note?: string; tag?: string };
+export type NavItem =
+  | { kind: "link"; href: string; label: string }
+  | { kind: "menu"; label: string; intro: { title: string; body: string; href: string; cta: string }; links: MenuLink[] };
+
+/** Header navigation: two dropdown menus, then plain links. */
+export const nav: NavItem[] = [
+  {
+    kind: "menu",
+    label: "Products",
+    intro: {
+      title: "An ERP you start one module at a time",
+      body: "Payroll today. Sales and purchasing join the same sign-in, roles and audit log.",
+      href: "/erp",
+      cta: "See the ERP",
+    },
+    links: [
+      { href: "/products/payflow", label: "Payflow", note: "Payroll with EPF, ETF and APIT", tag: "Live" },
+      { href: "/products/crm", label: "CRM", note: "A sales pipeline managers can trust", tag: "Early access" },
+      { href: "/products/procurement", label: "Procurement", note: "Purchase orders that match before payment", tag: "Early access" },
+      { href: "/services#software", label: "Custom modules", note: "Your process, on the same platform" },
+    ],
+  },
+  {
+    kind: "menu",
+    label: "Services",
+    intro: {
+      title: "Have us build it",
+      body: "Software, SaaS and websites from the team that runs a multi-tenant platform in production.",
+      href: "/services",
+      cta: "All services",
+    },
+    links: [
+      { href: "/services#software", label: "Custom software and ERP", note: "Internal systems, portals, workflows" },
+      { href: "/services#saas", label: "SaaS applications", note: "Multi-tenant, billing, roles" },
+      { href: "/services#websites", label: "Websites", note: "Fast, animated, easy to edit" },
+      { href: "/services#integrations", label: "Integrations", note: "Zoho, banks, payment gateways" },
+      { href: "/services#ai", label: "AI features", note: "Extraction, assistants, search" },
+      { href: "/how-we-work", label: "How we work", note: "Five stages, demos every two weeks" },
+    ],
+  },
+  { kind: "link", href: "/#platform", label: "Platform" },
+  { kind: "link", href: "/how-we-work", label: "How we work" },
+];
 
 export type ProductSlug = "payflow" | "crm" | "procurement";
 

@@ -1,81 +1,85 @@
-import Image from "next/image";
 import Link from "next/link";
+import { Logo } from "./site-header";
+import { ORG } from "@/lib/seo";
 import { products, site } from "@/lib/site";
 
-const company = [
-  { href: "/services", label: "Custom services" },
-  { href: "/#platform", label: "The platform" },
-  { href: "/how-we-work", label: "How we work" },
-  { href: "/contact", label: "Contact" },
+const columns: { title: string; links: { href: string; label: string }[] }[] = [
+  {
+    title: "Products",
+    links: [
+      { href: "/erp", label: "ERP system" },
+      ...products.map((p) => ({ href: `/products/${p.slug}`, label: p.name.replace("Dcode ", "") })),
+      { href: "/services#software", label: "Custom modules" },
+    ],
+  },
+  {
+    title: "Platform",
+    links: [
+      { href: "/#platform", label: "Six security checks" },
+      { href: "/erp", label: "Zoho Books integration" },
+      { href: "/products/payflow", label: "Sri Lankan compliance" },
+    ],
+  },
+  {
+    title: "Services",
+    links: [
+      { href: "/services#software", label: "Custom software and ERP" },
+      { href: "/services#saas", label: "SaaS applications" },
+      { href: "/services#websites", label: "Websites" },
+      { href: "/services#integrations", label: "Integrations" },
+      { href: "/services#ai", label: "AI features" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { href: "/how-we-work", label: "How we work" },
+      { href: "/contact", label: "Contact" },
+      { href: site.appUrl, label: "Sign in to Payflow" },
+      { href: "/contact?interest=support", label: "Get support" },
+    ],
+  },
 ];
 
 export function SiteFooter() {
   return (
-    <footer className="on-dark relative overflow-hidden bg-navy-950 text-mist">
-      <div aria-hidden className="bg-dots-dark absolute inset-0 opacity-60" />
-      <div className="container-x relative grid gap-14 pb-10 pt-20 md:grid-cols-12">
-        <div className="md:col-span-5">
-          <Image src="/brand/logo-full-dark.png" alt="Dcode Cloud" width={201} height={40} className="h-10 w-auto" />
-          <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-navy-200">
-            An IT company in Sri Lanka. We build and run our own ERP and SaaS products, and we build custom
-            software, SaaS applications and websites for other companies.
+    <footer className="on-dark bg-graphite-950 text-graphite-200">
+      <div className="container-x grid gap-14 pb-10 pt-20 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <Logo onDark className="h-9" />
+          <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed">
+            An IT company in Sri Lanka. We build and run our own ERP and SaaS products, and we build custom software, SaaS
+            applications and websites for other companies.
           </p>
-          <p className="mono mt-6 text-[0.7rem] uppercase tracking-[0.16em] text-navy-400">{site.tagline}</p>
+          <a
+            href={`mailto:${ORG.email}`}
+            className="mt-6 inline-block text-[0.95rem] font-semibold text-white hover:text-signal-bright"
+          >
+            {ORG.email}
+          </a>
         </div>
 
-        <div className="grid grid-cols-2 gap-10 md:col-span-7 md:grid-cols-3">
-          <div>
-            <h2 className="mono text-[0.7rem] font-medium uppercase tracking-[0.16em] text-navy-400">Products</h2>
-            <ul className="mt-5 space-y-3">
-              <li>
-                <Link href="/erp" className="text-[0.95rem] text-mist transition-colors hover:text-white">
-                  ERP system
-                  <span className="ml-2 text-[0.8rem] text-navy-400">All modules</span>
-                </Link>
-              </li>
-              {products.map((p) => (
-                <li key={p.slug}>
-                  <Link href={`/products/${p.slug}`} className="text-[0.95rem] text-mist transition-colors hover:text-white">
-                    {p.name.replace("Dcode ", "")}
-                    <span className="ml-2 text-[0.8rem] text-navy-400">{p.area}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2 className="mono text-[0.7rem] font-medium uppercase tracking-[0.16em] text-navy-400">Company</h2>
-            <ul className="mt-5 space-y-3">
-              {company.map((c) => (
-                <li key={c.href}>
-                  <Link href={c.href} className="text-[0.95rem] text-mist transition-colors hover:text-white">
-                    {c.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="col-span-2 md:col-span-1">
-            <h2 className="mono text-[0.7rem] font-medium uppercase tracking-[0.16em] text-navy-400">Customers</h2>
-            <ul className="mt-5 space-y-3">
-              <li>
-                <a href={site.appUrl} className="text-[0.95rem] text-mist transition-colors hover:text-white">
-                  Sign in to Payflow
-                </a>
-              </li>
-              <li>
-                <Link href="/contact?interest=support" className="text-[0.95rem] text-mist transition-colors hover:text-white">
-                  Get support
-                </Link>
-              </li>
-            </ul>
-          </div>
+        <div className="grid grid-cols-2 gap-10 sm:grid-cols-4 lg:col-span-8">
+          {columns.map((col) => (
+            <div key={col.title}>
+              <h2 className="text-[0.9rem] font-semibold text-white">{col.title}</h2>
+              <ul className="mt-5 space-y-3">
+                {col.links.map((l) => (
+                  <li key={l.label}>
+                    <Link href={l.href} className="text-[0.92rem] text-graphite-200 transition-colors hover:text-white">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
 
-      <div className="container-x relative">
-        <div className="flex flex-col gap-3 border-t border-navy-800 py-7 text-[0.85rem] text-navy-400 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Dcode Cloud. Built in Sri Lanka.</p>
+      <div className="container-x">
+        <div className="flex flex-col gap-3 border-t border-graphite-800 py-7 text-[0.85rem] text-graphite-400 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Dcode Labs. Built in Sri Lanka.</p>
           <p className="mono text-[0.72rem] tracking-[0.08em]">Asia/Colombo · UTC+05:30</p>
         </div>
       </div>
