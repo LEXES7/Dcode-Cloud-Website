@@ -40,7 +40,7 @@ export function HomeHero() {
         <ModuleStack className="absolute inset-0 h-full w-full" />
         <div className="container-x relative flex min-h-[820px] flex-col justify-end pb-4 pt-[360px] lg:min-h-[max(760px,min(900px,calc(100svh-40px)))] lg:pt-[140px]">
           <p data-hero="eyebrow" className="hero-pre eyebrow">
-            ERP and SaaS · Built in Sri Lanka
+            ERP and SaaS
           </p>
           <h1 className="hero-pre mt-7 text-[clamp(3rem,6.6vw,6.25rem)] font-semibold leading-[0.95] tracking-[-0.05em]">
             <span className="block">Start with payroll.</span> <span className="block text-faint">Grow into an ERP.</span>

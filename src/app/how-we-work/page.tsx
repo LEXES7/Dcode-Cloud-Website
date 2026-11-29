@@ -10,11 +10,12 @@ import { breadcrumbLd, faqLd, graph, pageMeta } from "@/lib/seo";
 import { ClosingCta } from "@/sections/closing-cta";
 import { SprintRhythm } from "@/sections/sprint-rhythm";
 import { StageDetail } from "@/sections/stage-detail";
+import { PROCESS_FAQ } from "@/lib/faq";
 
 export const metadata = pageMeta({
-  title: "How we work: custom software from discovery to production",
+  title: "How we work: custom software, step by step",
   description:
-    "How Dcode Labs runs a custom software project in five stages: discovery, prototype, two-week build sprints, launch and ongoing support, with one team from first call to production.",
+    "How we run a custom software project: discovery, a clickable prototype, two-week sprints, launch and support, with one team from first call to production.",
   path: "/how-we-work",
 });
 
@@ -24,32 +25,7 @@ const ASKS = [
   ["An hour every two weeks", "For the sprint demo. It is the fastest way to catch what we misunderstood, while it is still cheap to change."],
 ] as const;
 
-const FAQ = [
-  {
-    q: "How long does a custom software project take?",
-    a: "Discovery and the prototype take two to four weeks together. Build length depends on scope, and the discovery estimate sets it out sprint by sprint before you commit to building.",
-  },
-  {
-    q: "How do you price custom work?",
-    a: "After discovery you get a written scope and an estimate for the build, broken down by sprint, so you know the cost before you commit to it.",
-  },
-  {
-    q: "Can you work with the systems we already use?",
-    a: "Yes. We connect to tools like Zoho Books and Zoho CRM, and to other systems through their APIs. Discovery lists every integration and every set of data that needs to move.",
-  },
-  {
-    q: "What happens after launch?",
-    a: "The same engineers keep running it: monitoring, tested backups, security updates and changes as your business moves. There is no handover to a separate support team.",
-  },
-  {
-    q: "Should we build custom software or use one of your products?",
-    a: "If Payflow, CRM or Procurement covers what you need, a product is usually the faster start. When your process is unusual, we build on the same platform, and the two can share one sign-in.",
-  },
-  {
-    q: "Do you work with teams outside Sri Lanka?",
-    a: "We are based in Sri Lanka and work on Sri Lanka time (UTC+05:30). The process is the same for teams elsewhere: video calls, a shared preview link and a demo every two weeks.",
-  },
-];
+const FAQ = PROCESS_FAQ;
 
 export default function HowWeWorkPage() {
   return (

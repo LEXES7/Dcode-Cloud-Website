@@ -85,7 +85,7 @@ export function PayrollRun() {
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="mono whitespace-nowrap text-[0.66rem] uppercase tracking-[0.12em] text-muted">Payslip · EMP-0042</p>
-              <p className="mt-0.5 text-[0.95rem] font-bold text-ink">N. Perera · Accountant</p>
+              <p className="mt-0.5 text-[0.95rem] font-bold text-ink">Accountant</p>
             </div>
             <span data-pr-lock className="mono inline-flex items-center gap-1.5 rounded-full bg-graphite-900 px-2.5 py-1 text-[0.62rem] uppercase tracking-[0.1em] text-white">
               <Lock /> Locked
@@ -169,7 +169,7 @@ export function PayrollRun() {
 
       <div className="mt-4 flex flex-wrap gap-2 text-[0.78rem]">
         <span data-pr-chip className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1.5 font-semibold text-ink">
-          <Check /> Approved by K. Silva
+          <Check /> Approved by a second person
         </span>
         <span data-pr-chip className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1.5 font-semibold text-ink">
           <Check /> Bank file · SLIPS · 42 transfers

@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
+import { AssistantLauncher } from "@/components/assistant/launcher";
 import { JsonLd } from "@/components/json-ld";
+import { SmoothScroll } from "@/components/smooth-scroll";
 import { AnnouncementBar, SiteHeader } from "@/components/site-header";
 import { graph, ORG, organizationLd, SITE_URL, websiteLd } from "@/lib/seo";
 import "./globals.css";
@@ -36,6 +38,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   openGraph: { type: "website", siteName: ORG.name, locale: ORG.locale, url: "/" },
   twitter: { card: "summary_large_image" },
+  // Google Search Console's HTML-tag verification code, if you verify that way instead of by DNS.
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
 };
 
 const THEME_SCRIPT = `(function(){var e=document.documentElement;e.classList.add("js");var d=false;try{var t=localStorage.getItem("theme");d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches}catch(_){}e.dataset.theme=d?"dark":"light"})()`;
@@ -70,6 +74,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main">{children}</main>
         <SiteFooter />
         <JsonLd data={graph(organizationLd(), websiteLd())} />
+        <SmoothScroll />
+        <AssistantLauncher />
       </body>
     </html>
   );
