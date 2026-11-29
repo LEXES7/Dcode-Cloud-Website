@@ -3,49 +3,8 @@
 import { useRef } from "react";
 import { Reveal } from "@/components/reveal";
 import { gsap, PLAY_ONCE, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { ALSO, CHECKS } from "@/lib/platform";
 
-// The request lifecycle from the platform architecture, in plain words.
-const CHECKS = [
-  {
-    title: "Who are you?",
-    body: "A short-lived sign-in token is verified on every call. Sessions renew quietly, and a stolen refresh token is caught the moment it is reused.",
-    tech: "JWT · 10 min · rotating refresh",
-  },
-  {
-    title: "Which company?",
-    body: "The company comes from the signed token, never from the browser. Switching companies issues a new token.",
-    tech: "org_id from the token only",
-  },
-  {
-    title: "Are you allowed?",
-    body: "Roles per product. A payroll approver can approve runs. An employee sees only their own payslips.",
-    tech: "@RequirePermission",
-  },
-  {
-    title: "Database fence",
-    body: "PostgreSQL row-level security. Even a query with a missing filter cannot read another company's rows.",
-    tech: "RLS · FORCE · WITH CHECK",
-  },
-  {
-    title: "Scoped query",
-    body: "The application filters by company as well, so there are two independent locks on the same door.",
-    tech: "tenant filter on every repository",
-  },
-  {
-    title: "Recorded",
-    body: "Sensitive actions go to an append-only audit log. Nobody, including us, can edit an entry after it is written.",
-    tech: "audit_logs · no UPDATE grant",
-  },
-];
-
-const ALSO = [
-  "One sign-in across products",
-  "Email and in-app notifications",
-  "Encrypted file storage",
-  "Background jobs with retries",
-  "Zoho Books and Zoho CRM connectors",
-  "Daily backups with tested restores",
-];
 
 export function PlatformChecks() {
   const root = useRef<HTMLElement>(null);
@@ -175,7 +134,6 @@ export function PlatformChecks() {
               <span className="mono text-[0.72rem] text-signal-bright">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-3 text-[1.15rem] font-semibold tracking-tight text-white">{c.title}</h3>
               <p className="mt-2.5 text-[0.88rem] leading-relaxed text-graphite-200">{c.body}</p>
-              <p className="mono mt-auto pt-5 text-[0.68rem] leading-snug text-graphite-400">{c.tech}</p>
             </li>
           ))}
         </ol>

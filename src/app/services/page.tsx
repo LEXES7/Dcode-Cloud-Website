@@ -11,9 +11,9 @@ import { ClosingCta } from "@/sections/closing-cta";
 import { Process } from "@/sections/process";
 
 export const metadata = pageMeta({
-  title: "Custom software, ERP and SaaS application development in Sri Lanka",
+  title: "Software development company in Sri Lanka",
   description:
-    "Dcode Labs is an IT company in Sri Lanka building custom software, ERP modules, SaaS applications, websites, integrations and AI features, with the engineering that runs our own platform.",
+    "IT company in Sri Lanka building custom software, ERP modules, SaaS applications, websites, integrations and AI features for growing companies.",
   path: "/services",
 });
 

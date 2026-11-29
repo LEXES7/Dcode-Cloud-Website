@@ -1,8 +1,16 @@
 import { NextResponse } from "next/server";
+import { allow, clientIp, sameSite } from "@/lib/assistant/guard";
 import { contactSchema } from "@/lib/contact";
 import { sendContactEmail } from "@/lib/contact-email";
 
 export async function POST(request: Request) {
+  // Only this site's own form, and only a few enquiries per visitor per hour,
+  // so nobody can script it to flood the team's inboxes or use up the email quota.
+  if (!sameSite(request)) return NextResponse.json({ error: "This form can only be sent from the website." }, { status: 403 });
+  if (!allow(`contact:${clientIp(request)}`, 5, 60 * 60_000)) {
+    return NextResponse.json({ error: "Too many messages from this connection. Please try again later or email us." }, { status: 429 });
+  }
+
   let body: unknown;
   try {
     body = await request.json();

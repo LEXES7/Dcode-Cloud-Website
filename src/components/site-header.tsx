@@ -277,6 +277,7 @@ export function SiteHeader() {
 
         <div
           id="mobile-menu"
+          data-lenis-prevent
           className={`absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-96px)] overflow-y-auto rounded-[20px] border border-line bg-paper shadow-[0_24px_48px_-24px_rgba(10,11,13,0.5)] transition-[opacity,transform] duration-200 ease-out-strong lg:hidden ${
             open ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
           }`}

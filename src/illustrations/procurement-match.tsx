@@ -103,7 +103,7 @@ export function ProcurementMatch() {
             <span className="mono">+500.00 × 6 = 3,000.00</span> is above the 2% tolerance. Sent to the finance manager.
           </p>
           <p data-pm-approved className="mt-2.5 inline-flex items-center gap-2 rounded-full bg-card px-3 py-1 text-[0.74rem] font-semibold text-ink">
-            <span className="h-1.5 w-1.5 rounded-full bg-green" /> Approved by R. Fernando
+            <span className="h-1.5 w-1.5 rounded-full bg-green" /> Approved by the finance manager
           </p>
         </div>
         <div data-pm-pay className="flex flex-col justify-between rounded-2xl bg-graphite-900 p-4">

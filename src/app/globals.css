@@ -61,7 +61,7 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+  html:not(.lenis) { scroll-behavior: smooth; }
 }
 body {
   font-family: var(--font-sans);
@@ -379,8 +379,110 @@ p { text-wrap: pretty; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .spot-host:hover .spot { --spot: color-mix(in oklab, var(--color-signal-bright) 9%, transparent); }
 }
+/* ---------- stage spotlight (closing section) ---------- */
+/* Golden light on the page's own background. Light theme: a soft warm dimming outside
+   the pool. Dark theme: a deeper, but not black, shade. */
+.stage {
+  --stage-shade: rgba(46, 32, 14, 0.09);
+  --stage-pool-1: rgba(255, 204, 102, 0.36);
+  --stage-pool-2: rgba(255, 188, 76, 0.2);
+  --stage-pool-rim: rgba(232, 140, 28, 0.14);
+  --stage-beam-1: rgba(255, 198, 86, 0.46);
+  --stage-beam-2: rgba(255, 190, 80, 0.18);
+  --stage-beam-3: rgba(255, 190, 80, 0.06);
+  --stage-blend: multiply;
+  --stage-lens: rgba(255, 244, 210, 1);
+}
+[data-theme="dark"] .stage {
+  --stage-shade: rgba(4, 5, 7, 0.55);
+  --stage-pool-1: rgba(255, 210, 120, 0.3);
+  --stage-pool-2: rgba(255, 190, 86, 0.15);
+  --stage-pool-rim: rgba(249, 140, 30, 0.12);
+  --stage-beam-1: rgba(255, 206, 110, 0.4);
+  --stage-beam-2: rgba(255, 192, 88, 0.14);
+  --stage-beam-3: rgba(255, 192, 88, 0.04);
+  --stage-blend: screen;
+  --stage-lens: rgba(255, 246, 220, 1);
+}
+/* Hidden until the script has measured the stage; without it the section looks as it always did. */
+.stage-pool, .stage-dark, .stage-beam-wrap, .stage-dust, .stage-lamp {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 70ms linear;
+}
+/* The pool of light on the wall: golden, brightest in the middle, with an amber rim. */
+.stage-pool {
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse var(--rx, 300px) var(--ry, 260px) at var(--sx, 50%) var(--sy, 50%),
+    var(--stage-pool-1) 0%,
+    var(--stage-pool-2) 42%,
+    var(--stage-pool-rim) 70%,
+    transparent 86%
+  );
+}
+/* Soft shade outside the pool, text included. */
+.stage-dark {
+  inset: 0;
+  z-index: 20;
+  background: var(--stage-shade);
+  -webkit-mask-image: radial-gradient(ellipse var(--rx, 300px) var(--ry, 260px) at var(--sx, 50%) var(--sy, 50%), transparent 0%, transparent 58%, rgba(0, 0, 0, 0.55) 76%, #000 92%);
+  mask-image: radial-gradient(ellipse var(--rx, 300px) var(--ry, 260px) at var(--sx, 50%) var(--sy, 50%), transparent 0%, transparent 58%, rgba(0, 0, 0, 0.55) 76%, #000 92%);
+}
+/* The beam: a golden cone from the lamp, brightest near the source, soft at its sides. */
+.stage-beam-wrap { left: 50%; top: 0; z-index: 21; mix-blend-mode: var(--stage-blend); }
+.stage-beam {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 50% 0;
+  will-change: transform;
+  clip-path: polygon(48.8% 0, 51.2% 0, 100% 100%, 0 100%);
+  background: linear-gradient(to bottom, var(--stage-beam-1), var(--stage-beam-2) 45%, var(--stage-beam-3) 72%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 34%, #000 66%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 34%, #000 66%, transparent);
+}
+.stage-dust { inset: 0; width: 100%; height: 100%; z-index: 22; }
+/* The lamp housing at the top edge, with a hot golden lens when it's on. */
+.stage-lamp {
+  left: 50%;
+  top: -8px;
+  z-index: 23;
+  width: 48px;
+  height: 26px;
+  transform-origin: 50% 0;
+  border-radius: 0 0 16px 16px;
+  background: linear-gradient(#2b2e34, #121418);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+.stage-lamp::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: 84px;
+  height: 40px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--stage-lens), rgba(255, 200, 90, 0.55) 40%, rgba(240, 150, 30, 0.16) 70%, transparent);
+  opacity: 0;
+  transition: opacity 70ms linear;
+}
+.stage[data-stage="ready"] .stage-dark,
+.stage[data-stage="ready"] .stage-lamp { opacity: 1; }
+/* Lamp off (before it flickers on): the whole stage is in shade. */
+.stage[data-stage="ready"]:not([data-power="on"]) .stage-dark { -webkit-mask-image: none; mask-image: none; }
+.stage[data-power="on"] .stage-pool,
+.stage[data-power="on"] .stage-beam-wrap,
+.stage[data-power="on"] .stage-dust,
+.stage[data-power="on"] .stage-lamp::after { opacity: 1; }
+/* Buttons stay in front of the shade, always readable. */
+.stage [data-stage-front] { position: relative; z-index: 30; }
 @keyframes dc-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes dc-marquee { to { transform: translateX(-50%); } }
+@keyframes dc-fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .step-fill { transform-origin: left center; }
 .marquee-track { animation: dc-marquee 45s linear infinite; }
 .marquee:hover .marquee-track { animation-play-state: paused; }

@@ -55,19 +55,19 @@ export function pageMeta({
 // Search titles lead with what people type: the job, then the country.
 export const PRODUCT_SEO: Record<Product["slug"], { title: string; description: string }> = {
   payflow: {
-    title: "Payflow: payroll software for Sri Lanka with EPF, ETF and APIT",
+    title: "Payflow: payroll software for Sri Lanka",
     description:
-      "Monthly payroll for Sri Lankan companies: EPF, ETF and APIT worked out for you, approvals before anyone is paid, locked payslips and a journal posted to Zoho Books.",
+      "Payroll for Sri Lankan companies: EPF, ETF and APIT worked out for you, approval before anyone is paid, locked payslips and a journal in Zoho Books.",
   },
   crm: {
-    title: "Dcode CRM: sales pipeline software for Sri Lankan teams",
+    title: "Dcode CRM: sales pipeline for Sri Lankan teams",
     description:
-      "A sales CRM built on the Dcode platform: weighted pipeline, stage gates your managers set, and one sign-in with Payflow and Procurement. In development, early access open.",
+      "A sales CRM on the Dcode platform: a weighted pipeline, stage gates your managers set, and one sign-in with Payflow. In development, early access open.",
   },
   procurement: {
-    title: "Dcode Procurement: purchase orders with three-way matching",
+    title: "Procurement software with three-way matching",
     description:
-      "Purchase requests, approvals and purchase orders that match against goods received and the supplier invoice before anyone pays. In development, early access open.",
+      "Requests, approvals and purchase orders matched against goods received and the supplier invoice before anyone pays. In development, early access open.",
   },
 };
 
