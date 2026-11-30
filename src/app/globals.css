@@ -254,6 +254,7 @@ p { text-wrap: pretty; }
   color: var(--color-muted);
   background: var(--color-card);
 }
+@media (max-width: 767px) { .chip { font-size: 0.7rem; } }
 .chip-live { color: var(--color-green-ink); border-color: color-mix(in oklab, var(--color-green) 38%, var(--color-line)); }
 .chip-build { color: var(--color-amber-ink); border-color: color-mix(in oklab, var(--color-amber) 38%, var(--color-line)); }
 .chip-dot::before { content: ""; width: 6px; height: 6px; border-radius: 1.5px; background: currentColor; }

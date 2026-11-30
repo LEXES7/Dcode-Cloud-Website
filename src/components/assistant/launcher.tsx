@@ -23,10 +23,11 @@ export function AssistantLauncher() {
             setOpen(true);
           }}
           aria-haspopup="dialog"
-          className="fixed bottom-[max(16px,env(safe-area-inset-bottom))] right-4 z-[60] flex h-14 items-center gap-3 rounded-full border border-graphite-800 bg-graphite-950 py-2 pl-2 pr-5 text-white shadow-[0_18px_40px_-16px_rgba(10,11,13,0.7)] transition-transform duration-200 hover:-translate-y-0.5 md:right-6"
+          aria-label="Ask Dcode"
+          className="fixed bottom-[max(16px,env(safe-area-inset-bottom))] right-4 z-40 flex h-14 items-center gap-3 rounded-full border border-graphite-800 bg-graphite-950 p-2 text-white md:pr-5 shadow-[0_18px_40px_-16px_rgba(10,11,13,0.7)] transition-transform duration-200 hover:-translate-y-0.5 md:right-6"
         >
-          <PixelWave mode="idle" cell={4} swing={2.2} className="h-10 w-10 rounded-full" />
-          <span className="text-[0.92rem] font-semibold">Ask Dcode</span>
+          <PixelWave mode="idle" cell={4} swing={2.2} animateOnTouch={false} className="h-10 w-10 rounded-full" />
+          <span className="hidden text-[0.92rem] font-semibold md:inline">Ask Dcode</span>
         </button>
       )}
     </>

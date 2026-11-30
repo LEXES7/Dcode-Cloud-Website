@@ -49,6 +49,7 @@ export function PixelWave({
   levelRef,
   cell = 8,
   swing = 1,
+  animateOnTouch = true,
   className,
 }: {
   mode?: WaveMode;
@@ -57,6 +58,8 @@ export function PixelWave({
   cell?: number;
   /** How far the strands swing; raise it for small sizes so they don't merge into one band. */
   swing?: number;
+  /** false: draw one still frame on touch devices instead of animating (saves battery). */
+  animateOnTouch?: boolean;
   className?: string;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
@@ -76,7 +79,9 @@ export function PixelWave({
     const g = glow.current!;
     const ctx = c.getContext("2d")!;
     const gctx = g.getContext("2d")!;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced =
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      (!animateOnTouch && window.matchMedia("(pointer: coarse)").matches);
 
     // Current (eased) look, moving toward LOOKS[mode] every frame.
     const start = LOOKS[modeRef.current];
@@ -215,7 +220,7 @@ export function PixelWave({
       io.disconnect();
       redraw.current = () => {};
     };
-  }, [cell, swing, levelRef]);
+  }, [cell, swing, animateOnTouch, levelRef]);
 
   return (
     <div ref={wrap} role="img" aria-label={LABELS[mode]} className={`relative overflow-hidden ${className ?? ""}`}>

@@ -52,7 +52,7 @@ export default async function ProductPage({ params }: Props) {
         <div className="container-x relative grid items-start gap-12 lg:grid-cols-12 lg:gap-12">
           <PageHeroMotion className="lg:sticky lg:top-28 lg:col-span-5">
             <nav aria-label="Breadcrumb" data-rise className="hero-pre mono text-[0.75rem] uppercase tracking-[0.12em] text-muted">
-              <Link href="/#products" className="hover:text-ink">
+              <Link href="/#products" className="-my-3 inline-block py-3 hover:text-ink">
                 Products
               </Link>
               <span className="mx-2 text-faint">/</span>

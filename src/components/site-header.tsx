@@ -57,7 +57,7 @@ export function AnnouncementBar() {
         <span className="truncate md:hidden">{announcement.short}</span>
         <Link
           href={announcement.cta.href}
-          className="shrink-0 font-semibold text-white underline decoration-signal-bright underline-offset-4 hover:text-signal-bright"
+          className="inline-flex h-10 shrink-0 items-center font-semibold text-white underline decoration-signal-bright underline-offset-4 hover:text-signal-bright"
         >
           {announcement.cta.label} →
         </Link>
@@ -179,7 +179,7 @@ export function SiteHeader() {
         onMouseLeave={() => setMenu(null)}
         className={`relative mx-auto border transition-[max-width,border-radius,background-color,border-color,box-shadow] duration-500 ease-out-strong ${
           floating
-            ? "max-w-[1180px] rounded-[20px] border-line bg-paper/85 shadow-[0_18px_40px_-24px_rgba(10,11,13,0.45)] backdrop-blur-xl backdrop-saturate-150"
+            ? "max-w-[1180px] rounded-[20px] border-line bg-paper/[0.97] shadow-[0_18px_40px_-24px_rgba(10,11,13,0.45)] md:bg-paper/85 md:backdrop-blur-xl md:backdrop-saturate-150"
             : "max-w-[1320px] rounded-none border-transparent bg-transparent"
         }`}
       >
@@ -306,7 +306,7 @@ export function SiteHeader() {
                           className="flex items-center gap-2 py-1.5 text-[1.1rem] font-semibold text-ink"
                         >
                           {l.label}
-                          {l.tag && <span className="mono text-[0.62rem] uppercase tracking-[0.08em] text-muted">{l.tag}</span>}
+                          {l.tag && <span className="mono text-[0.62rem] uppercase tracking-[0.08em] text-muted max-md:text-[0.7rem]">{l.tag}</span>}
                         </Link>
                       </li>
                     ))}

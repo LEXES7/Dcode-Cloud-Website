@@ -53,7 +53,7 @@ export function SiteFooter() {
           </p>
           <a
             href={`mailto:${ORG.email}`}
-            className="mt-6 inline-block text-[0.95rem] font-semibold text-white hover:text-signal-bright"
+            className="mt-6 inline-block text-[0.95rem] font-semibold text-white hover:text-signal-bright max-md:py-2.5"
           >
             {ORG.email}
           </a>
@@ -63,10 +63,10 @@ export function SiteFooter() {
           {columns.map((col) => (
             <div key={col.title}>
               <h2 className="text-[0.9rem] font-semibold text-white">{col.title}</h2>
-              <ul className="mt-5 space-y-3">
+              <ul className="mt-5 space-y-3 max-md:mt-3 max-md:space-y-0">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    <Link href={l.href} className="text-[0.92rem] text-graphite-200 transition-colors hover:text-white">
+                    <Link href={l.href} className="text-[0.92rem] text-graphite-200 transition-colors hover:text-white max-md:inline-block max-md:py-[11px]">
                       {l.label}
                     </Link>
                   </li>
@@ -78,7 +78,7 @@ export function SiteFooter() {
       </div>
 
       <div className="container-x">
-        <div className="flex flex-col gap-3 border-t border-graphite-800 py-7 text-[0.85rem] text-graphite-400 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-graphite-800 py-7 text-[0.85rem] text-graphite-400 max-md:pb-24 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Dcode Labs.</p>
           <p className="mono text-[0.72rem] tracking-[0.08em]">Asia/Colombo · UTC+05:30</p>
         </div>
