@@ -53,18 +53,25 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           </ol>
           <p data-rise className="hero-pre mt-12 border-t border-line pt-6 text-[0.95rem] text-body">
             Already using Payflow?{" "}
-            <a href={site.appUrl} className="font-semibold text-signal hover:text-signal-deep">
-              Sign in
-            </a>{" "}
-            or choose &ldquo;Help with Payflow&rdquo; in the form.
+            {site.appUrl && (
+              <>
+                <a href={site.appUrl} className="font-semibold text-signal hover:text-signal-deep">
+                  Sign in
+                </a>{" "}
+                or choose
+              </>
+            )}
+            {!site.appUrl && "Choose"} &ldquo;Help with Payflow&rdquo; in the form.
           </p>
-          <p data-rise className="hero-pre mt-4 text-[0.95rem] text-body">
-            Prefer email? Write to{" "}
-            <a href={`mailto:${ORG.email}`} className="font-semibold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">
-              {ORG.email}
-            </a>
-            .
-          </p>
+          {ORG.email && (
+            <p data-rise className="hero-pre mt-4 text-[0.95rem] text-body">
+              Prefer email? Write to{" "}
+              <a href={`mailto:${ORG.email}`} className="font-semibold text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">
+                {ORG.email}
+              </a>
+              .
+            </p>
+          )}
         </PageHeroMotion>
 
         <div className="lg:col-span-7">

@@ -214,11 +214,18 @@ export function ContactForm({ defaultInterest }: { defaultInterest: Interest }) 
       </div>
       {status === "failed" && (
         <p role="alert" className="rounded-xl bg-signal-soft px-4 py-3 text-[0.9rem] text-signal-deep">
-          The message didn&apos;t send. Try again in a minute, or email us at{" "}
-          <a href={`mailto:${ORG.email}`} className="font-semibold underline underline-offset-4">
-            {ORG.email}
-          </a>
-          .
+          The message didn&apos;t send. Try again in a minute
+          {ORG.email ? (
+            <>
+              , or email us at{" "}
+              <a href={`mailto:${ORG.email}`} className="font-semibold underline underline-offset-4">
+                {ORG.email}
+              </a>
+              .
+            </>
+          ) : (
+            "."
+          )}
         </p>
       )}
     </form>

@@ -57,7 +57,7 @@ export function AnnouncementBar() {
         <span className="truncate md:hidden">{announcement.short}</span>
         <Link
           href={announcement.cta.href}
-          className="shrink-0 font-semibold text-white underline decoration-signal-bright underline-offset-4 hover:text-signal-bright"
+          className="inline-flex h-10 shrink-0 items-center font-semibold text-white underline decoration-signal-bright underline-offset-4 hover:text-signal-bright"
         >
           {announcement.cta.label} →
         </Link>
@@ -161,8 +161,11 @@ export function SiteHeader() {
     setMenu(null);
   };
   const scrolled = scrollY > 8;
-  // At the top of the page the bar sits flat; once you scroll it lifts into a rounded, floating bar.
-  const floating = scrolled || open || menu !== null;
+  // At the top of the page the bar sits flat; once you scroll (or open the phone menu) it lifts into a
+  // rounded, floating bar. Opening a desktop dropdown must not change the bar's size, so at the top it
+  // only gets a solid background behind the open menu.
+  const floating = scrolled || open;
+  const solid = !floating && menu !== null;
 
   return (
     <header
@@ -179,8 +182,10 @@ export function SiteHeader() {
         onMouseLeave={() => setMenu(null)}
         className={`relative mx-auto border transition-[max-width,border-radius,background-color,border-color,box-shadow] duration-500 ease-out-strong ${
           floating
-            ? "max-w-[1180px] rounded-[20px] border-line bg-paper/85 shadow-[0_18px_40px_-24px_rgba(10,11,13,0.45)] backdrop-blur-xl backdrop-saturate-150"
-            : "max-w-[1320px] rounded-none border-transparent bg-transparent"
+            ? "max-w-[1180px] rounded-[20px] border-line bg-paper/[0.97] shadow-[0_18px_40px_-24px_rgba(10,11,13,0.45)] md:bg-paper/85 md:backdrop-blur-xl md:backdrop-saturate-150"
+            : solid
+              ? "max-w-[1320px] rounded-none border-transparent border-b-line bg-paper"
+              : "max-w-[1320px] rounded-none border-transparent bg-transparent"
         }`}
       >
         <div
@@ -240,12 +245,14 @@ export function SiteHeader() {
 
           <div className="hidden items-center gap-2 lg:flex">
             <ThemeToggle />
-            <a
-              href={site.appUrl}
-              className="rounded-full px-4 py-2 text-[0.95rem] font-medium text-body transition-colors duration-200 hover:text-ink"
-            >
-              Sign in
-            </a>
+            {site.appUrl && (
+              <a
+                href={site.appUrl}
+                className="rounded-full px-4 py-2 text-[0.95rem] font-medium text-body transition-colors duration-200 hover:text-ink"
+              >
+                Sign in
+              </a>
+            )}
             <Link href="/contact?interest=payflow" className="btn btn-primary btn-sm">
               Book a demo <TraceArrow />
             </Link>
@@ -277,6 +284,7 @@ export function SiteHeader() {
 
         <div
           id="mobile-menu"
+          data-lenis-prevent
           className={`absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-96px)] overflow-y-auto rounded-[20px] border border-line bg-paper shadow-[0_24px_48px_-24px_rgba(10,11,13,0.5)] transition-[opacity,transform] duration-200 ease-out-strong lg:hidden ${
             open ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
           }`}
@@ -305,7 +313,7 @@ export function SiteHeader() {
                           className="flex items-center gap-2 py-1.5 text-[1.1rem] font-semibold text-ink"
                         >
                           {l.label}
-                          {l.tag && <span className="mono text-[0.62rem] uppercase tracking-[0.08em] text-muted">{l.tag}</span>}
+                          {l.tag && <span className="mono text-[0.62rem] uppercase tracking-[0.08em] text-muted max-md:text-[0.7rem]">{l.tag}</span>}
                         </Link>
                       </li>
                     ))}
@@ -317,9 +325,11 @@ export function SiteHeader() {
               <Link href="/contact?interest=payflow" onClick={close} className="btn btn-primary">
                 Book a demo <TraceArrow />
               </Link>
-              <a href={site.appUrl} className="btn btn-ghost">
-                Sign in
-              </a>
+              {site.appUrl && (
+                <a href={site.appUrl} className="btn btn-ghost">
+                  Sign in
+                </a>
+              )}
             </div>
           </nav>
         </div>

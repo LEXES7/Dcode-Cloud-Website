@@ -2,8 +2,12 @@ import type { MetadataRoute } from "next";
 import { abs } from "@/lib/seo";
 import { products } from "@/lib/site";
 
+// When the content last really changed. Bump it when you edit pages, so search engines
+// trust the date (a "now" that changes on every crawl teaches them to ignore it).
+const UPDATED = new Date("2026-11-30");
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  const now = UPDATED;
   return [
     { url: abs("/"), lastModified: now, changeFrequency: "monthly", priority: 1 },
     ...products.map((p) => ({

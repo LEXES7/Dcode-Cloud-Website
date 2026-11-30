@@ -3,7 +3,7 @@ import { pageMeta } from "@/lib/seo";
 import { BeforeAfter } from "@/sections/before-after";
 import { ClosingCta } from "@/sections/closing-cta";
 import { HomeHero } from "@/sections/home-hero";
-import { PayrollStory } from "@/sections/payroll-story";
+import { PayrollRun3D } from "@/sections/payroll-run-3d";
 import { PlatformChecks } from "@/sections/platform-checks";
 import { ProductGrid } from "@/sections/product-grid";
 import { StatsBand } from "@/sections/stats-band";
@@ -11,7 +11,7 @@ import { TwoWays } from "@/sections/two-ways";
 import { WorksWith } from "@/sections/works-with";
 
 export const metadata = pageMeta({
-  title: "Dcode Labs | ERP, SaaS and custom software company in Sri Lanka",
+  title: "Dcode Labs | ERP and custom software company in Sri Lanka",
   description:
     "Sri Lankan IT company building ERP software for payroll, sales and purchasing, plus custom software, SaaS applications and websites for growing companies.",
   path: "/",
@@ -23,7 +23,7 @@ export default function HomePage() {
     <>
       <HomeHero />
       <WorksWith />
-      <PayrollStory />
+      <PayrollRun3D />
       <ProductGrid />
       <StatsBand />
       <BeforeAfter />

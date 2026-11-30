@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import type { Product } from "./site";
 
 /**
- * The public address of the site. Set NEXT_PUBLIC_SITE_URL per environment;
- * production builds fall back to dcode.cloud, everything else to localhost.
+ * The public address of the site. Set NEXT_PUBLIC_SITE_URL per environment.
+ * Without it, Vercel builds use the project's own production address, and
+ * everything else uses localhost. (We don't own dcode.cloud: never default to it.)
  */
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.NODE_ENV === "production" ? "https://dcode.cloud" : "http://localhost:3100")
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3100")
 ).replace(/\/$/, "");
 
 export const abs = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
@@ -14,8 +16,9 @@ export const abs = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
 export const ORG = {
   name: "Dcode Labs",
   legalName: "Dcode Labs",
-  email: "hello@dcode.cloud",
-  supportEmail: "support@dcode.cloud",
+  // Shown on the site only when set (e.g. hello@dcodelabz.com once that domain and its email exist).
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
+  supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   country: "LK",
   locale: "en_LK",
   description:
@@ -55,19 +58,19 @@ export function pageMeta({
 // Search titles lead with what people type: the job, then the country.
 export const PRODUCT_SEO: Record<Product["slug"], { title: string; description: string }> = {
   payflow: {
-    title: "Payflow: payroll software for Sri Lanka with EPF, ETF and APIT",
+    title: "Payflow: payroll software for Sri Lanka",
     description:
-      "Monthly payroll for Sri Lankan companies: EPF, ETF and APIT worked out for you, approvals before anyone is paid, locked payslips and a journal posted to Zoho Books.",
+      "Payroll for Sri Lankan companies: EPF, ETF and APIT worked out for you, approval before anyone is paid, locked payslips and a journal in Zoho Books.",
   },
   crm: {
-    title: "Dcode CRM: sales pipeline software for Sri Lankan teams",
+    title: "Dcode CRM: sales pipeline for Sri Lankan teams",
     description:
-      "A sales CRM built on the Dcode platform: weighted pipeline, stage gates your managers set, and one sign-in with Payflow and Procurement. In development, early access open.",
+      "A sales CRM on the Dcode platform: a weighted pipeline, stage gates your managers set, and one sign-in with Payflow. In development, early access open.",
   },
   procurement: {
-    title: "Dcode Procurement: purchase orders with three-way matching",
+    title: "Procurement software with three-way matching",
     description:
-      "Purchase requests, approvals and purchase orders that match against goods received and the supplier invoice before anyone pays. In development, early access open.",
+      "Requests, approvals and purchase orders matched against goods received and the supplier invoice before anyone pays. In development, early access open.",
   },
 };
 
@@ -92,13 +95,17 @@ export const organizationLd = (): Ld => ({
     "Software integrations",
   ],
   logo: { "@type": "ImageObject", url: abs("/brand/logo-mark.png"), width: 559, height: 348 },
-  email: ORG.email,
+  ...(ORG.email ? { email: ORG.email } : {}),
   address: { "@type": "PostalAddress", addressCountry: ORG.country },
   areaServed: [{ "@type": "Country", name: "Sri Lanka" }],
-  contactPoint: [
-    { "@type": "ContactPoint", contactType: "sales", email: ORG.email, availableLanguage: ["en"] },
-    { "@type": "ContactPoint", contactType: "customer support", email: ORG.supportEmail, availableLanguage: ["en"] },
-  ],
+  ...(ORG.email
+    ? {
+        contactPoint: [
+          { "@type": "ContactPoint", contactType: "sales", email: ORG.email, availableLanguage: ["en"] },
+          { "@type": "ContactPoint", contactType: "customer support", email: ORG.supportEmail, availableLanguage: ["en"] },
+        ],
+      }
+    : {}),
 });
 
 export const websiteLd = (): Ld => ({

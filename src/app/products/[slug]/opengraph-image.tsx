@@ -11,7 +11,7 @@ export function generateStaticParams() {
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const p = getProduct((await params).slug);
-  if (!p) return ogImage({ eyebrow: "Dcode Labs", title: "Business software built and run in Sri Lanka." });
+  if (!p) return ogImage({ eyebrow: "Dcode Labs", title: "Business software we build and run." });
   return ogImage({
     eyebrow: `${p.name} · ${p.area}`,
     title: p.headline,
