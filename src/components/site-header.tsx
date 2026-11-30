@@ -161,8 +161,11 @@ export function SiteHeader() {
     setMenu(null);
   };
   const scrolled = scrollY > 8;
-  // At the top of the page the bar sits flat; once you scroll it lifts into a rounded, floating bar.
-  const floating = scrolled || open || menu !== null;
+  // At the top of the page the bar sits flat; once you scroll (or open the phone menu) it lifts into a
+  // rounded, floating bar. Opening a desktop dropdown must not change the bar's size, so at the top it
+  // only gets a solid background behind the open menu.
+  const floating = scrolled || open;
+  const solid = !floating && menu !== null;
 
   return (
     <header
@@ -180,7 +183,9 @@ export function SiteHeader() {
         className={`relative mx-auto border transition-[max-width,border-radius,background-color,border-color,box-shadow] duration-500 ease-out-strong ${
           floating
             ? "max-w-[1180px] rounded-[20px] border-line bg-paper/[0.97] shadow-[0_18px_40px_-24px_rgba(10,11,13,0.45)] md:bg-paper/85 md:backdrop-blur-xl md:backdrop-saturate-150"
-            : "max-w-[1320px] rounded-none border-transparent bg-transparent"
+            : solid
+              ? "max-w-[1320px] rounded-none border-transparent border-b-line bg-paper"
+              : "max-w-[1320px] rounded-none border-transparent bg-transparent"
         }`}
       >
         <div
