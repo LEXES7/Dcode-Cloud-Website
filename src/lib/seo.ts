@@ -67,6 +67,11 @@ export const PRODUCT_SEO: Record<Product["slug"], { title: string; description: 
     description:
       "A sales CRM on the Dcode platform: a weighted pipeline, stage gates your managers set, and one sign-in with Payflow. In development, early access open.",
   },
+  pos: {
+    title: "POS systems built for your business",
+    description:
+      "Point of sale systems built to order for shops, restaurants, supermarkets and pharmacies: checkout, stock, every outlet in one place, and Zoho Books.",
+  },
   procurement: {
     title: "Procurement software with three-way matching",
     description:

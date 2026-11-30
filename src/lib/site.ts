@@ -26,6 +26,7 @@ export const nav: NavItem[] = [
       { href: "/products/payflow", label: "Payflow", note: "Payroll with EPF, ETF and APIT", tag: "Live" },
       { href: "/products/crm", label: "CRM", note: "A sales pipeline managers can trust", tag: "Early access" },
       { href: "/products/procurement", label: "Procurement", note: "Purchase orders that match before payment", tag: "Early access" },
+      { href: "/products/pos", label: "POS", note: "Point of sale for shops, restaurants and pharmacies", tag: "Built to order" },
       { href: "/services#software", label: "Custom modules", note: "Your process, on the same platform" },
     ],
   },
@@ -51,13 +52,14 @@ export const nav: NavItem[] = [
   { kind: "link", href: "/how-we-work", label: "How we work" },
 ];
 
-export type ProductSlug = "payflow" | "crm" | "procurement";
+export type ProductSlug = "payflow" | "crm" | "procurement" | "pos";
 
 export type Product = {
   slug: ProductSlug;
   name: string;
   area: string;
-  status: "live" | "building";
+  /** live: in use today. building: in development. order: built or set up for each client. */
+  status: "live" | "building" | "order";
   statusLabel: string;
   headline: string;
   summary: string;
@@ -229,7 +231,59 @@ export const products: Product[] = [
       },
     ],
   },
+  {
+    slug: "pos",
+    name: "Dcode POS",
+    area: "Point of sale",
+    status: "order",
+    statusLabel: "Built to order",
+    headline: "A point of sale set up around how your business sells.",
+    summary:
+      "Checkout, stock and every outlet in one system, built for your shop, restaurant, supermarket or pharmacy, with sales posted to Zoho Books.",
+    bullets: [
+      "Checkout with receipts and card, cash or QR payments",
+      "Stock that updates with every sale",
+      "Every outlet in one dashboard",
+    ],
+    cta: { label: "Talk to us about a POS", href: "/contact?interest=pos" },
+    groups: [
+      {
+        title: "Sell",
+        items: [
+          "Fast checkout at the counter",
+          "Printed or emailed receipts",
+          "Cash, card and QR payments",
+        ],
+      },
+      {
+        title: "Keep stock right",
+        items: [
+          "Stock levels update with every sale",
+          "Low-stock alerts before you run out",
+        ],
+      },
+      {
+        title: "Run every outlet",
+        items: [
+          "Every shop or branch in one dashboard",
+          "Sales and stock for each outlet in one place",
+        ],
+      },
+      {
+        title: "Built around your business",
+        items: [
+          "Set up for retail shops, restaurants and cafés, supermarkets and pharmacies",
+          "Features built around how you work, as part of the project",
+          "Sales post to Zoho Books",
+          "Shares sign-in and roles with Payflow and the other Dcode modules",
+        ],
+      },
+    ],
+  },
 ];
+
+/** The chip colour for a product status: green when live, amber in development, neutral when built to order. */
+export const statusChip = (status: Product["status"]) => (status === "live" ? "chip-live" : status === "building" ? "chip-build" : "");
 
 export function getProduct(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);

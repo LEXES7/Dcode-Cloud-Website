@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: abs(`/products/${p.slug}`),
       lastModified: now,
       changeFrequency: "monthly" as const,
-      priority: p.status === "live" ? 0.9 : 0.7,
+      priority: p.status === "live" ? 0.9 : p.status === "order" ? 0.8 : 0.7,
     })),
     { url: abs("/erp"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: abs("/services"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },

@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { buildCrmTimeline, CrmPipeline } from "@/illustrations/crm-pipeline";
 import { buildPayrollTimeline, PayrollRun } from "@/illustrations/payroll-run";
+import { buildPosTimeline, PosCheckout } from "@/illustrations/pos-checkout";
 import { buildProcurementTimeline, ProcurementMatch } from "@/illustrations/procurement-match";
 import { gsap, PLAY_ONCE, MOTION_OK, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import type { ProductSlug } from "@/lib/site";
@@ -14,6 +15,7 @@ export const PRODUCT_ART: Record<
   payflow: { Illustration: PayrollRun, build: buildPayrollTimeline, speed: 1.35 },
   crm: { Illustration: CrmPipeline, build: buildCrmTimeline, speed: 1 },
   procurement: { Illustration: ProcurementMatch, build: buildProcurementTimeline, speed: 1 },
+  pos: { Illustration: PosCheckout, build: buildPosTimeline, speed: 1 },
 };
 
 /** Plays a product's workflow once it scrolls into view, with a replay control. */

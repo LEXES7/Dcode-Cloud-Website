@@ -7,7 +7,7 @@ import { ProductStory } from "@/components/product-story";
 import { Reveal } from "@/components/reveal";
 import { TraceArrow } from "@/components/trace-arrow";
 import { breadcrumbLd, graph, pageMeta, PRODUCT_SEO, softwareLd } from "@/lib/seo";
-import { getProduct, products, site } from "@/lib/site";
+import { getProduct, products, site, statusChip } from "@/lib/site";
 import { ClosingCta } from "@/sections/closing-cta";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -62,7 +62,7 @@ export default async function ProductPage({ params }: Props) {
               <span className="mono text-[0.75rem] uppercase tracking-[0.14em] text-ink">{p.name}</span>
               <span className="h-px w-6 bg-line-2" />
               <span className="text-[0.85rem] text-muted">{p.area}</span>
-              <span className={`chip chip-dot ${p.status === "live" ? "chip-live" : "chip-build"}`}>{p.statusLabel}</span>
+              <span className={`chip chip-dot ${statusChip(p.status)}`}>{p.statusLabel}</span>
             </div>
             <h1 className="hero-pre h-display mt-6 text-[clamp(2.4rem,4.4vw,4rem)] leading-[1.02]">{p.headline}</h1>
             <p data-rise className="hero-pre lede mt-7">
@@ -79,6 +79,15 @@ export default async function ProductPage({ params }: Props) {
                       Sign in
                     </a>
                   )}
+                </>
+              ) : p.status === "order" ? (
+                <>
+                  <Link href={p.cta.href} className="btn btn-primary">
+                    {p.cta.label} <TraceArrow />
+                  </Link>
+                  <Link href="/how-we-work" className="btn btn-ghost">
+                    How we work
+                  </Link>
                 </>
               ) : (
                 <>
@@ -102,10 +111,14 @@ export default async function ProductPage({ params }: Props) {
         <div className="container-x">
           <Reveal className="max-w-3xl">
             <p data-reveal className="eyebrow">
-              {p.status === "live" ? "What's included" : "What we're building"}
+              {p.status === "live" ? "What's included" : p.status === "order" ? "What we build" : "What we're building"}
             </p>
             <h2 data-split className="h-section mt-6">
-              {p.status === "live" ? `Everything ${short} does today.` : `What ${short} will do at launch.`}
+              {p.status === "live"
+                ? `Everything ${short} does today.`
+                : p.status === "order"
+                  ? `What we can build into your ${short}.`
+                  : `What ${short} will do at launch.`}
             </h2>
           </Reveal>
           <div className="mt-14 grid gap-px overflow-hidden rounded-[22px] border border-line bg-line md:grid-cols-2">
@@ -168,13 +181,13 @@ export default async function ProductPage({ params }: Props) {
       <section className="py-24 md:py-28">
         <div className="container-x">
           <p className="eyebrow">Also on the platform</p>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {others.map((o) => (
               <Link key={o.slug} href={`/products/${o.slug}`} className="board group flex flex-col p-8 transition-transform duration-200 active:scale-[0.99] md:p-10">
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="mono text-[0.72rem] uppercase tracking-[0.14em] text-ink">{o.name}</span>
                   <span className="text-[0.85rem] text-muted">{o.area}</span>
-                  <span className={`chip chip-dot ${o.status === "live" ? "chip-live" : "chip-build"}`}>{o.statusLabel}</span>
+                  <span className={`chip chip-dot ${statusChip(o.status)}`}>{o.statusLabel}</span>
                 </div>
                 <h3 className="mt-5 text-[1.5rem] font-semibold tracking-tight">{o.headline}</h3>
                 <span className="link-trace mt-8">

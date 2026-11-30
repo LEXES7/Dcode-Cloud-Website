@@ -98,7 +98,9 @@ function MenuPanel({ item, onNavigate }: { item: Extract<NavItem, { kind: "menu"
                       className={`mono rounded-md px-1.5 py-0.5 text-[0.62rem] font-medium uppercase tracking-[0.08em] ${
                         l.tag === "Live"
                           ? "bg-green-soft text-green-ink"
-                          : "bg-signal-soft text-signal-deep dark:text-signal-bright"
+                          : l.tag === "Built to order"
+                            ? "border border-line-2 text-body"
+                            : "bg-signal-soft text-signal-deep dark:text-signal-bright"
                       }`}
                     >
                       {l.tag}
