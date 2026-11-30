@@ -15,7 +15,7 @@ export function ClosingCta() {
             Tell us what you need built or fixed.
           </h2>
           <p data-reveal className="lede mt-8 max-w-[38rem]">
-            A Payflow demo for your payroll team, early access to CRM or Procurement, or a custom system or website. One
+            A Payflow demo for your payroll team, early access to CRM or Procurement, a POS for your shop or restaurant, or a custom system or website. One
             half-hour conversation is enough to tell you whether we are the right fit.
           </p>
         </div>

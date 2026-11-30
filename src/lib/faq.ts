@@ -48,7 +48,7 @@ export const PROCESS_FAQ: Faq[] = [
   },
   {
     q: "Should we build custom software or use one of your products?",
-    a: "If Payflow, CRM or Procurement covers what you need, a product is usually the faster start. When your process is unusual, we build on the same platform, and the two can share one sign-in.",
+    a: "If Payflow, CRM, Procurement or a Dcode POS covers what you need, a product is usually the faster start. When your process is unusual, we build on the same platform, and the two can share one sign-in.",
   },
   {
     q: "Do you work with teams outside Sri Lanka?",

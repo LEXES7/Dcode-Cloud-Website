@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 export const metadata = pageMeta({
   title: "Contact us for a demo or a custom project",
   description:
-    "Book a Payflow payroll demo, join early access for Dcode CRM or Procurement, or start a custom software or website project with Dcode Labs in Sri Lanka.",
+    "Book a Payflow demo, get a POS system built, join early access for CRM or Procurement, or start a custom software or website project with Dcode Labs.",
   path: "/contact",
 });
 

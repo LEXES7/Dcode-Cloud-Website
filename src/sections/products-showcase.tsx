@@ -6,6 +6,7 @@ import { Reveal } from "@/components/reveal";
 import { TraceArrow } from "@/components/trace-arrow";
 import { buildCrmTimeline, CrmPipeline } from "@/illustrations/crm-pipeline";
 import { buildPayrollTimeline, PayrollRun } from "@/illustrations/payroll-run";
+import { buildPosTimeline, PosCheckout } from "@/illustrations/pos-checkout";
 import { buildProcurementTimeline, ProcurementMatch } from "@/illustrations/procurement-match";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { products, type ProductSlug } from "@/lib/site";
@@ -14,6 +15,7 @@ const ART: Record<ProductSlug, { Illustration: () => React.JSX.Element; build: (
   payflow: { Illustration: PayrollRun, build: buildPayrollTimeline },
   crm: { Illustration: CrmPipeline, build: buildCrmTimeline },
   procurement: { Illustration: ProcurementMatch, build: buildProcurementTimeline },
+  pos: { Illustration: PosCheckout, build: buildPosTimeline },
 };
 
 export function ProductsShowcase() {
