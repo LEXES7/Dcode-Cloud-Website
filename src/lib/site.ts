@@ -1,8 +1,9 @@
 export const site = {
   name: "Dcode Labs",
   tagline: "IT Solutions | AI Powered | SaaS Product",
-  // Where existing customers sign in. Point this at the production Payflow app.
-  appUrl: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000/login",
+  // Where existing customers sign in (the Payflow app). Empty = every "Sign in" link is hidden,
+  // which is the case until the app has a public address.
+  appUrl: process.env.NEXT_PUBLIC_APP_URL || "",
 };
 
 export type MenuLink = { href: string; label: string; note?: string; tag?: string };

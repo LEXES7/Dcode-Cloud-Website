@@ -234,7 +234,7 @@ export function AssistantPanel({ open, onClose }: { open: boolean; onClose: () =
       ]);
     } catch {
       setForm("open");
-      setNotice("Your details couldn't be sent. Please try again, or email hello@dcode.cloud.");
+      setNotice("Your details couldn't be sent. Please try again in a minute, or use the contact page.");
     }
   };
 

@@ -21,7 +21,7 @@ function knowledge(): string {
   parts.push(`# ${ORG.name}
 ${ORG.description}
 - Based in Sri Lanka, working on Asia/Colombo time (UTC+05:30). Teams outside Sri Lanka are welcome.
-- Contact: ${ORG.email}. Enquiries are read by the team, then a half-hour call, then a demo or a written proposal.
+- Contact: ${ORG.email ? `${ORG.email}, or ` : ""}the contact form at /contact. Enquiries are read by the team, then a half-hour call, then a demo or a written proposal.
 - Two ways to work with us: use our products (Payflow, CRM, Procurement, custom modules), or have us build software, SaaS applications, websites, integrations and AI features.
 - Current news: ${announcement.text}`);
 

@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import type { Product } from "./site";
 
 /**
- * The public address of the site. Set NEXT_PUBLIC_SITE_URL per environment;
- * production builds fall back to dcode.cloud, everything else to localhost.
+ * The public address of the site. Set NEXT_PUBLIC_SITE_URL per environment.
+ * Without it, Vercel builds use the project's own production address, and
+ * everything else uses localhost. (We don't own dcode.cloud: never default to it.)
  */
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.NODE_ENV === "production" ? "https://dcode.cloud" : "http://localhost:3100")
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3100")
 ).replace(/\/$/, "");
 
 export const abs = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
@@ -14,8 +16,9 @@ export const abs = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;
 export const ORG = {
   name: "Dcode Labs",
   legalName: "Dcode Labs",
-  email: "hello@dcode.cloud",
-  supportEmail: "support@dcode.cloud",
+  // Shown on the site only when set (e.g. hello@dcodelabz.com once that domain and its email exist).
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
+  supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   country: "LK",
   locale: "en_LK",
   description:
@@ -92,13 +95,17 @@ export const organizationLd = (): Ld => ({
     "Software integrations",
   ],
   logo: { "@type": "ImageObject", url: abs("/brand/logo-mark.png"), width: 559, height: 348 },
-  email: ORG.email,
+  ...(ORG.email ? { email: ORG.email } : {}),
   address: { "@type": "PostalAddress", addressCountry: ORG.country },
   areaServed: [{ "@type": "Country", name: "Sri Lanka" }],
-  contactPoint: [
-    { "@type": "ContactPoint", contactType: "sales", email: ORG.email, availableLanguage: ["en"] },
-    { "@type": "ContactPoint", contactType: "customer support", email: ORG.supportEmail, availableLanguage: ["en"] },
-  ],
+  ...(ORG.email
+    ? {
+        contactPoint: [
+          { "@type": "ContactPoint", contactType: "sales", email: ORG.email, availableLanguage: ["en"] },
+          { "@type": "ContactPoint", contactType: "customer support", email: ORG.supportEmail, availableLanguage: ["en"] },
+        ],
+      }
+    : {}),
 });
 
 export const websiteLd = (): Ld => ({

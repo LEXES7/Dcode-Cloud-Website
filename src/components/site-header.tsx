@@ -240,12 +240,14 @@ export function SiteHeader() {
 
           <div className="hidden items-center gap-2 lg:flex">
             <ThemeToggle />
-            <a
-              href={site.appUrl}
-              className="rounded-full px-4 py-2 text-[0.95rem] font-medium text-body transition-colors duration-200 hover:text-ink"
-            >
-              Sign in
-            </a>
+            {site.appUrl && (
+              <a
+                href={site.appUrl}
+                className="rounded-full px-4 py-2 text-[0.95rem] font-medium text-body transition-colors duration-200 hover:text-ink"
+              >
+                Sign in
+              </a>
+            )}
             <Link href="/contact?interest=payflow" className="btn btn-primary btn-sm">
               Book a demo <TraceArrow />
             </Link>
@@ -318,9 +320,11 @@ export function SiteHeader() {
               <Link href="/contact?interest=payflow" onClick={close} className="btn btn-primary">
                 Book a demo <TraceArrow />
               </Link>
-              <a href={site.appUrl} className="btn btn-ghost">
-                Sign in
-              </a>
+              {site.appUrl && (
+                <a href={site.appUrl} className="btn btn-ghost">
+                  Sign in
+                </a>
+              )}
             </div>
           </nav>
         </div>

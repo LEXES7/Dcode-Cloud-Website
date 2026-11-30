@@ -7,8 +7,9 @@ import { ORG } from "./seo";
  * Server-only: reads the API key from the environment.
  *
  *   BREVO_API_KEY        Brevo API key (required)
- *   CONTACT_FROM_EMAIL   a sender verified in Brevo, e.g. website@dcode.cloud (required)
- *   CONTACT_TO_EMAIL     inbox(es) that receive enquiries, comma-separated for the whole team (default: ORG.email)
+ *   CONTACT_FROM_EMAIL   a sender verified in Brevo, on a domain we own (required)
+ *   CONTACT_TO_EMAIL     inbox(es) that receive enquiries, comma-separated for the whole team (required;
+ *                        there is deliberately no fallback, so leads never go to an unintended address)
  */
 
 const BREVO_URL = "https://api.brevo.com/v3/smtp/email";
@@ -64,11 +65,11 @@ function compose(input: ContactInput, ctx?: EnquiryContext) {
 export async function sendContactEmail(input: ContactInput, ctx?: EnquiryContext): Promise<DeliveryResult> {
   const apiKey = process.env.BREVO_API_KEY;
   const from = process.env.CONTACT_FROM_EMAIL;
-  const to = (process.env.CONTACT_TO_EMAIL || ORG.email)
+  const to = (process.env.CONTACT_TO_EMAIL || "")
     .split(",")
     .map((e) => e.trim())
     .filter(Boolean);
-  if (!apiKey || !from) return { ok: false, reason: "not-configured" };
+  if (!apiKey || !from || to.length === 0) return { ok: false, reason: "not-configured" };
 
   const { subject, text, html } = compose(input, ctx);
 

@@ -74,9 +74,11 @@ export default async function ProductPage({ params }: Props) {
                   <Link href={`/contact?interest=${p.slug}`} className="btn btn-primary">
                     Book a demo <TraceArrow />
                   </Link>
-                  <a href={site.appUrl} className="btn btn-ghost">
-                    Sign in
-                  </a>
+                  {site.appUrl && (
+                    <a href={site.appUrl} className="btn btn-ghost">
+                      Sign in
+                    </a>
+                  )}
                 </>
               ) : (
                 <>

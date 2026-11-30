@@ -35,7 +35,7 @@ const columns: { title: string; links: { href: string; label: string }[] }[] = [
     links: [
       { href: "/how-we-work", label: "How we work" },
       { href: "/contact", label: "Contact" },
-      { href: site.appUrl, label: "Sign in to Payflow" },
+      ...(site.appUrl ? [{ href: site.appUrl, label: "Sign in to Payflow" }] : []),
       { href: "/contact?interest=support", label: "Get support" },
     ],
   },
@@ -51,12 +51,14 @@ export function SiteFooter() {
             An IT company in Sri Lanka. We build and run our own ERP and SaaS products, and we build custom software, SaaS
             applications and websites for other companies.
           </p>
-          <a
-            href={`mailto:${ORG.email}`}
-            className="mt-6 inline-block text-[0.95rem] font-semibold text-white hover:text-signal-bright max-md:py-2.5"
-          >
-            {ORG.email}
-          </a>
+          {ORG.email && (
+            <a
+              href={`mailto:${ORG.email}`}
+              className="mt-6 inline-block text-[0.95rem] font-semibold text-white hover:text-signal-bright max-md:py-2.5"
+            >
+              {ORG.email}
+            </a>
+          )}
         </div>
 
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-4 lg:col-span-8">

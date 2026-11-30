@@ -44,7 +44,7 @@ export async function ogImage({
   const [logo, display, text] = await Promise.all([
     asset("brand/logo-mark.png"),
     googleFont("Geist", 600, `${title}Dcode Labs`),
-    googleFont("Geist", 500, `${eyebrowText}dcode.cloud${note}`),
+    googleFont("Geist", 500, `${eyebrowText}Dcode Labs${note}`),
   ]);
   const fonts = [
     ...(display ? [{ name: "Geist", data: display, weight: 600 as const, style: "normal" as const }] : []),
@@ -114,7 +114,7 @@ export async function ogImage({
       </div>
 
       <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#6B6B73" }}>
-        <div style={{ display: "flex" }}>dcode.cloud</div>
+        <div style={{ display: "flex" }}>Dcode Labs</div>
         {note ? <div style={{ display: "flex" }}>{note}</div> : null}
       </div>
     </div>,
