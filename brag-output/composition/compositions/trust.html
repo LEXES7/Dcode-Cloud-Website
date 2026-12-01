@@ -1,0 +1,70 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; font-weight: 100 900; src: url("assets/fonts/geist-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Geist Mono"; font-weight: 100 900; src: url("assets/fonts/geist-mono-latin.woff2") format("woff2"); }
+    #tr-root { position: absolute; inset: 0; font-family: "Geist", sans-serif; }
+    #tr-band {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(900px 600px at 85% 110%, rgba(194, 65, 12, 0.22), transparent 70%),
+        #111317;
+    }
+    #tr-grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.5;
+      background-image:
+        linear-gradient(to right, #1d2026 1px, transparent 1px),
+        linear-gradient(to bottom, #1d2026 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+    #tr-head { position: absolute; left: 150px; top: 170px; width: 1500px; font-size: 96px; font-weight: 600; letter-spacing: -0.05em; line-height: 1.02; color: #ffffff; }
+    .tr-l { overflow: hidden; padding-bottom: 6px; }
+    .tr-l span { display: inline-block; white-space: nowrap; }
+    #tr-l2 span { color: #71717a; }
+    #tr-stats { position: absolute; left: 150px; right: 150px; top: 560px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px; }
+    .stat { border-top: 1px solid #2b2f37; padding-top: 32px; position: relative; }
+    .stat-line { position: absolute; left: 0; top: -1px; height: 2px; width: 100%; background: #f97316; transform-origin: left center; }
+    .stat-v { font-size: 150px; font-weight: 600; letter-spacing: -0.06em; line-height: 0.9; color: #ffffff; font-variant-numeric: tabular-nums; }
+    .stat-v small { font-size: 62px; letter-spacing: -0.02em; color: #f97316; margin-left: 8px; }
+    .stat-k { margin-top: 26px; font-size: 29px; line-height: 1.4; color: #c4c4c8; width: 340px; }
+  </style>
+  <div id="tr-root" data-composition-id="trust" data-width="1920" data-height="1080">
+    <div id="tr-band"><div id="tr-grid"></div></div>
+    <div id="tr-head">
+      <div class="tr-l" id="tr-l1"><span>Built to be trusted with payroll.</span></div>
+      <div class="tr-l" id="tr-l2"><span>Engineered like it matters.</span></div>
+    </div>
+    <div id="tr-stats">
+      <div class="stat" id="stat-1"><div class="stat-line"></div><div class="stat-v"><span class="n" data-to="6">6</span></div><div class="stat-k">checks on every request before it reaches your data</div></div>
+      <div class="stat" id="stat-2"><div class="stat-line"></div><div class="stat-v"><span class="n" data-to="7">7</span></div><div class="stat-k">tracked steps from draft to paid, with a separate approver</div></div>
+      <div class="stat" id="stat-3"><div class="stat-line"></div><div class="stat-v"><span class="n" data-to="0">0</span></div><div class="stat-k">audit log entries anyone can edit, including us</div></div>
+      <div class="stat" id="stat-4"><div class="stat-line"></div><div class="stat-v"><span class="n" data-to="2">2</span><small>wk</small></div><div class="stat-k">between working demos on every custom build</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // beat-locked: the graphite band wipes up and settles on the 36.55 s strong beat (local 0.25).
+    tl.fromTo("#tr-band", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "expo.inOut" }, 0.0);
+    tl.fromTo("#tr-l1 span", { yPercent: 115 }, { yPercent: 0, duration: 0.9, ease: "expo.out" }, 0.45);
+    tl.fromTo("#tr-l2 span", { yPercent: 115 }, { yPercent: 0, duration: 0.9, ease: "expo.out" }, 0.75);
+
+    // Stats land with the narration: "six checks" ~37.7 s, "nobody... can edit" ~40.9 s. Each held to the end.
+    [["#stat-1", 1.35, 6], ["#stat-2", 2.5, 7], ["#stat-3", 4.55, 0], ["#stat-4", 5.45, 2]].forEach(([sel, t, to]) => {
+      tl.fromTo(sel, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, t);
+      const card = document.querySelector(sel);
+      tl.fromTo(card.querySelector(".stat-line"), { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "expo.inOut" }, t);
+      if (to > 0) {
+        const c = { v: 0 };
+        const el = card.querySelector(".n");
+        tl.fromTo(c, { v: 0 }, { v: to, duration: 0.6, ease: "power2.out", onUpdate: () => (el.textContent = Math.round(c.v)) }, t);
+      }
+    });
+
+    // Exit: the band lifts away to reveal the paper again.
+    tl.to(["#tr-head", "#tr-stats"], { opacity: 0, y: -30, duration: 0.3, ease: "power2.in" }, 7.35);
+    tl.to("#tr-band", { clipPath: "inset(0% 0% 100% 0%)", duration: 0.5, ease: "expo.inOut" }, 7.4);
+    window.__timelines["trust"] = tl;
+  </script>
+</template>

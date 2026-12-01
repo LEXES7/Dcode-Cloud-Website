@@ -1,0 +1,225 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; font-weight: 100 900; src: url("assets/fonts/geist-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Geist Mono"; font-weight: 100 900; src: url("assets/fonts/geist-mono-latin.woff2") format("woff2"); }
+    #pf-root { position: absolute; inset: 0; font-family: "Geist", sans-serif; color: #111317; }
+    .mono { font-family: "Geist Mono", monospace; font-variant-numeric: tabular-nums; }
+    #pf-win {
+      position: absolute;
+      left: 160px;
+      top: 92px;
+      width: 1600px;
+      height: 896px;
+      border-radius: 32px;
+      background: #ffffff;
+      border: 1px solid #e5e3dd;
+      box-shadow: 0 50px 100px -50px rgba(17, 19, 23, 0.45);
+      overflow: hidden;
+    }
+    #pf-top { height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 36px; border-bottom: 1px solid #e5e3dd; background: #fbfaf8; }
+    #pf-brand { display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+    #pf-brand i { width: 34px; height: 34px; border-radius: 10px; background: #111317; position: relative; }
+    #pf-brand i::after { content: ""; position: absolute; left: 12px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: #f97316; }
+    #pf-role { display: flex; align-items: center; gap: 12px; font-size: 20px; color: #3f3f46; }
+    #pf-role b { height: 36px; padding: 0 14px; border-radius: 10px; background: #f5f4f1; border: 1px solid #e5e3dd; display: flex; align-items: center; font-weight: 600; color: #111317; }
+    #pf-head { padding: 34px 48px 0; display: flex; justify-content: space-between; align-items: flex-start; }
+    #pf-meta { font-size: 19px; letter-spacing: 0.12em; text-transform: uppercase; color: #6b6b73; }
+    #pf-title { margin-top: 10px; font-size: 50px; font-weight: 600; letter-spacing: -0.035em; }
+    #pf-state { position: relative; height: 46px; min-width: 210px; }
+    .st { position: absolute; right: 0; top: 0; height: 46px; padding: 0 18px; border-radius: 12px; display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid; white-space: nowrap; opacity: 0; }
+    .st::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: currentColor; }
+    .st.amber { color: #92400e; border-color: #f3d19e; background: #fcefd9; }
+    .st.green { color: #065f46; border-color: #a7e3cc; background: #def7ec; }
+    .st.grey { color: #3f3f46; border-color: #d1cec7; background: #f5f4f1; }
+
+    #pf-steps { position: relative; margin: 46px 48px 0; height: 84px; }
+    #pf-rail { position: absolute; left: 14px; right: 14px; top: 13px; height: 3px; background: #e5e3dd; }
+    #pf-fill { position: absolute; left: 14px; top: 13px; height: 3px; width: 0; background: #c2410c; }
+    #pf-sweep { position: absolute; left: 14px; top: 6px; width: 160px; height: 17px; border-radius: 9px; background: radial-gradient(closest-side, rgba(249, 115, 22, 0.55), transparent); opacity: 0; }
+    .node { position: absolute; top: 0; width: 30px; height: 30px; margin-left: -15px; border-radius: 50%; background: #ffffff; border: 3px solid #d1cec7; }
+    .node.on { background: #c2410c; border-color: #c2410c; }
+    .nlab { position: absolute; top: 46px; transform: translateX(-50%); font-size: 20px; letter-spacing: 0.1em; text-transform: uppercase; color: #74747c; white-space: nowrap; }
+
+    #pf-body { position: absolute; left: 48px; right: 48px; top: 360px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .card { height: 488px; border-radius: 24px; border: 1px solid #e5e3dd; padding: 30px 34px; position: relative; overflow: hidden; }
+    .card-k { font-size: 21px; letter-spacing: 0.12em; text-transform: uppercase; color: #6b6b73; display: flex; justify-content: space-between; }
+    .card-t { margin-top: 10px; font-size: 32px; font-weight: 600; letter-spacing: -0.025em; }
+    .row { display: flex; justify-content: space-between; align-items: center; height: 50px; font-size: 25px; color: #3f3f46; border-bottom: 1px solid #f0eee9; }
+    .row .v { font-size: 25px; color: #111317; }
+    .row .v.neg { color: #c2410c; }
+    #ps-rows { margin-top: 22px; }
+    #ps-net { margin-top: 18px; display: flex; justify-content: space-between; align-items: baseline; }
+    #ps-net .l { font-size: 28px; font-weight: 600; }
+    #ps-net .v { font-size: 50px; font-weight: 500; letter-spacing: -0.02em; }
+    #ps-net .v small { font-size: 22px; color: #6b6b73; margin-right: 10px; }
+    #ps-lock { position: absolute; right: 30px; top: 26px; height: 44px; padding: 0 18px; border-radius: 10px; background: #111317; color: #fff; display: flex; align-items: center; gap: 10px; font-size: 21px; letter-spacing: 0.1em; text-transform: uppercase; }
+    #ps-lock i { width: 14px; height: 12px; border-radius: 3px; background: #f97316; position: relative; }
+    #ps-lock i::before { content: ""; position: absolute; left: 2px; top: -8px; width: 6px; height: 7px; border: 2px solid #f97316; border-bottom: 0; border-radius: 5px 5px 0 0; }
+
+    #jr { border-style: dashed; background: #fdfcfa; }
+    #jr-empty { position: absolute; left: 34px; right: 34px; top: 120px; bottom: 120px; border: 1px dashed #d1cec7; border-radius: 16px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 22px; color: #6b6b73; padding: 0 40px; }
+    #jr-rows { margin-top: 16px; }
+    #jr-rows .row { height: 34px; font-size: 20px; }
+    #jr-rows .row .v { font-size: 20px; }
+    #jr-rows .row .dc { width: 36px; color: #c2410c; font-size: 18px; }
+    #jr-rows .row .nm { flex: 1; }
+    #jr-rows .row.cr .nm { padding-left: 22px; }
+    #jr-tot { position: absolute; left: 34px; right: 34px; bottom: 26px; display: flex; justify-content: space-between; align-items: flex-end; }
+    #jr-tot .k { font-size: 16px; letter-spacing: 0.12em; text-transform: uppercase; color: #6b6b73; }
+    #jr-tot .v { font-size: 30px; margin-top: 4px; }
+    #jr-bal { height: 46px; padding: 0 18px; border-radius: 10px; color: #065f46; border: 1px solid #a7e3cc; background: #def7ec; display: flex; align-items: center; gap: 10px; font-size: 22px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2px; }
+    #jr-bal::before { content: "✓"; font-weight: 700; }
+
+    #pf-approve { position: absolute; right: 48px; top: 168px; height: 64px; padding: 0 30px; border-radius: 999px; background: #111317; color: #fff; display: flex; align-items: center; gap: 14px; font-size: 24px; font-weight: 600; }
+    #pf-approve b { width: 26px; height: 2px; background: #fff; position: relative; }
+    #pf-approve b::after { content: ""; position: absolute; right: -5px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: #f97316; }
+    #pf-cursor { position: absolute; left: 0; top: 0; width: 40px; height: 40px; pointer-events: none; }
+    #pf-caption { position: absolute; left: 160px; top: 1006px; font-size: 20px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5f66; }
+  </style>
+  <div id="pf-root" data-composition-id="payflow" data-width="1920" data-height="1080">
+    <div id="pf-win">
+      <div id="pf-top">
+        <div id="pf-brand"><i></i>Payflow</div>
+        <div id="pf-role">Signed in as <b>Approver</b></div>
+      </div>
+      <div id="pf-head">
+        <div>
+          <div id="pf-meta" class="mono">RUN-2026-11 · Monthly · 42 employees</div>
+          <div id="pf-title">November 2026 payroll</div>
+        </div>
+        <div id="pf-state">
+          <div class="st grey mono" id="st-draft">Draft</div>
+          <div class="st amber mono" id="st-calc">Calculating</div>
+          <div class="st amber mono" id="st-review">Review</div>
+          <div class="st amber mono" id="st-appr">Approval</div>
+          <div class="st green mono" id="st-ok">Approved</div>
+          <div class="st green mono" id="st-fin">Finalized</div>
+          <div class="st green mono" id="st-paid">Paid</div>
+        </div>
+      </div>
+      <div id="pf-steps">
+        <div id="pf-rail"></div>
+        <div id="pf-fill"></div>
+        <div id="pf-sweep"></div>
+      </div>
+      <div id="pf-approve">Approve run <b></b></div>
+      <div id="pf-body">
+        <div class="card" id="ps">
+          <div class="card-k mono"><span>Payslip · EMP-0042</span></div>
+          <div class="card-t">Accountant</div>
+          <div id="ps-lock" class="mono"><i></i>Locked</div>
+          <div id="ps-rows">
+            <div class="row"><span>Basic salary</span><span class="v mono">185,000.00</span></div>
+            <div class="row"><span>EPF employee · 8%</span><span class="v neg mono">-14,800.00</span></div>
+            <div class="row"><span>APIT · Table 1</span><span class="v neg mono">-2,100.00</span></div>
+            <div class="row"><span>Stamp duty</span><span class="v neg mono">-25.00</span></div>
+          </div>
+          <div id="ps-net"><span class="l">Net pay</span><span class="v mono"><small>LKR</small><span id="ps-num">168,075.00</span></span></div>
+          <div class="row" id="ps-er" style="margin-top: 18px; border: 0; font-size: 21px; color: #6b6b73"><span>Employer: EPF 12% 22,200.00 · ETF 3% 5,550.00</span></div>
+        </div>
+        <div class="card" id="jr">
+          <div class="card-k mono"><span>Zoho Books · Journal</span><span>Asia/Colombo</span></div>
+          <div class="card-t">Ref RUN-2026-11</div>
+          <div id="jr-empty">Posts to Zoho Books on its own when the run is finalized.</div>
+          <div id="jr-rows">
+            <div class="row"><span class="dc mono">Dr</span><span class="nm">Salaries expense</span><span class="v mono">185,000.00</span></div>
+            <div class="row"><span class="dc mono">Dr</span><span class="nm">EPF expense, employer</span><span class="v mono">22,200.00</span></div>
+            <div class="row"><span class="dc mono">Dr</span><span class="nm">ETF expense</span><span class="v mono">5,550.00</span></div>
+            <div class="row cr"><span class="dc mono">Cr</span><span class="nm">EPF payable</span><span class="v mono">37,000.00</span></div>
+            <div class="row cr"><span class="dc mono">Cr</span><span class="nm">ETF payable</span><span class="v mono">5,550.00</span></div>
+            <div class="row cr"><span class="dc mono">Cr</span><span class="nm">APIT payable</span><span class="v mono">2,100.00</span></div>
+            <div class="row cr"><span class="dc mono">Cr</span><span class="nm">Stamp duty payable</span><span class="v mono">25.00</span></div>
+            <div class="row cr"><span class="dc mono">Cr</span><span class="nm">Net salaries payable</span><span class="v mono">168,075.00</span></div>
+          </div>
+          <div id="jr-tot">
+            <div><div class="k mono">Total Dr</div><div class="v mono">212,750.00</div></div>
+            <div id="jr-bal" class="mono">Balanced</div>
+            <div style="text-align: right"><div class="k mono">Total Cr</div><div class="v mono">212,750.00</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <svg id="pf-cursor" viewBox="0 0 40 40"><path d="M6 4 L6 32 L13.5 25 L19 36 L24 33.5 L18.5 23 L29 23 Z" fill="#111317" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round" /></svg>
+    <div id="pf-caption" class="mono">Example data</div>
+  </div>
+  <script>
+    // The seven tracked states from the site's RUN_STATES.
+    const STATES = ["Draft", "Calculating", "Review", "Approval", "Approved", "Finalized", "Paid"];
+    const steps = document.getElementById("pf-steps");
+    const W = 1600 - 96 - 28; // inner rail width
+    STATES.forEach((s, i) => {
+      const x = 14 + (W * i) / 6;
+      const n = document.createElement("div");
+      n.className = "node";
+      n.id = "node-" + i;
+      n.style.left = x + "px";
+      steps.appendChild(n);
+      const l = document.createElement("div");
+      l.className = "nlab mono";
+      l.id = "nlab-" + i;
+      l.style.left = x + "px";
+      l.textContent = s;
+      steps.appendChild(l);
+    });
+
+    const tl = gsap.timeline({ paused: true });
+    // Window rises in from the module card.
+    tl.fromTo("#pf-win", { opacity: 0, y: 90, scale: 0.94, filter: "blur(12px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.9, ease: "expo.out" }, 0.15);
+    tl.fromTo("#pf-caption", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.9);
+    tl.set(["#jr-rows .row", "#jr-tot", "#ps-rows .row", "#ps-net", "#ps-er", "#ps-lock", "#pf-approve", "#pf-cursor"], { opacity: 0 }, 0);
+    tl.set("#pf-cursor", { x: 1180, y: 900 }, 0);
+
+    const stateIds = ["#st-draft", "#st-calc", "#st-review", "#st-appr", "#st-ok", "#st-fin", "#st-paid"];
+    const W0 = 14, seg = W / 6;
+    const goState = (i, t) => {
+      if (i > 0) tl.to(stateIds[i - 1], { opacity: 0, y: -10, duration: 0.2, ease: "power2.in" }, t);
+      tl.fromTo(stateIds[i], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out", immediateRender: false }, t + 0.1);
+      tl.to("#node-" + i, { backgroundColor: "#c2410c", borderColor: "#c2410c", scale: 1.15, duration: 0.25, ease: "back.out(2)" }, t);
+      tl.to("#node-" + i, { scale: 1, duration: 0.25, ease: "power2.out" }, t + 0.25);
+      tl.to("#nlab-" + i, { color: "#111317", duration: 0.25 }, t);
+      tl.to("#pf-fill", { width: seg * i, duration: 0.45, ease: "power2.inOut" }, t - 0.2);
+    };
+
+    goState(0, 0.8); // Draft
+    goState(1, 1.6); // Calculating
+    // Payslip lines arrive while it calculates; net pay counts up.
+    tl.to("#ps-rows .row", { opacity: 1, duration: 0.35, stagger: 0.32, ease: "power2.out" }, 1.9);
+    tl.to("#ps-net", { opacity: 1, duration: 0.35 }, 3.2);
+    const net = { v: 0 };
+    tl.fromTo(net, { v: 0 }, { v: 168075, duration: 1.1, ease: "power2.out", onUpdate: () => {
+      document.getElementById("ps-num").textContent = net.v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    } }, 3.2);
+    tl.to("#ps-er", { opacity: 1, duration: 0.4 }, 4.1);
+    goState(2, 3.8); // Review
+
+    // "Seven tracked steps, from draft to paid" — a light sweeps the whole rail.
+    tl.fromTo("#pf-sweep", { opacity: 0, x: 0 }, { opacity: 1, x: W - 140, duration: 1.7, ease: "power1.inOut", immediateRender: false }, 5.0);
+    tl.to("#pf-sweep", { opacity: 0, duration: 0.3 }, 6.72);
+    goState(3, 5.6); // Approval
+
+    // "...with a separate approver": cursor goes to Approve run and clicks.
+    tl.to("#pf-approve", { opacity: 1, duration: 0.35, ease: "power2.out" }, 6.8);
+    tl.fromTo("#pf-role b", { backgroundColor: "#f5f4f1" }, { backgroundColor: "#ffedd5", borderColor: "#fed7aa", duration: 0.3, immediateRender: false }, 7.2);
+    tl.to("#pf-cursor", { opacity: 1, duration: 0.2 }, 7.0);
+    tl.to("#pf-cursor", { x: 1612, y: 292, duration: 1.0, ease: "power3.inOut" }, 7.1);
+    tl.to("#pf-approve", { scale: 0.95, duration: 0.08, ease: "power2.in" }, 8.2);
+    tl.to("#pf-approve", { scale: 1, backgroundColor: "#0e9f6e", duration: 0.25, ease: "back.out(2)" }, 8.28);
+    tl.to("#pf-cursor", { opacity: 0, duration: 0.3 }, 8.7);
+    goState(4, 8.3); // Approved
+    goState(5, 9.0); // Finalized
+    tl.fromTo("#ps-lock", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.2)", immediateRender: false }, 9.0);
+    tl.to("#pf-approve", { opacity: 0, duration: 0.3 }, 9.6);
+
+    // "Then one balanced journal lands in Zoho Books."
+    tl.to("#jr-empty", { opacity: 0, scale: 0.96, duration: 0.3, ease: "power2.in" }, 10.0);
+    tl.fromTo("#jr", { borderColor: "#e5e3dd" }, { borderColor: "#111317", duration: 0.3, immediateRender: false }, 10.0);
+    tl.fromTo("#jr-rows .row", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.35, stagger: 0.13, ease: "expo.out", immediateRender: false }, 10.2);
+    tl.fromTo("#jr-tot", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out", immediateRender: false }, 11.4);
+    tl.fromTo("#jr-bal", { scale: 0.6 }, { scale: 1, duration: 0.4, ease: "back.out(2.4)", immediateRender: false }, 12.0);
+    goState(6, 12.4); // Paid
+
+    tl.to("#pf-win", { scale: 1.015, duration: 2.0, ease: "none" }, 12.6);
+    tl.to(["#pf-win", "#pf-caption"], { opacity: 0, y: -50, filter: "blur(12px)", duration: 0.4, ease: "power2.in" }, 14.6);
+    window.__timelines["payflow"] = tl;
+  </script>
+</template>

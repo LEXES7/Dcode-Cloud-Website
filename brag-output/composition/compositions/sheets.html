@@ -1,0 +1,142 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; font-weight: 100 900; src: url("assets/fonts/geist-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Geist Mono"; font-weight: 100 900; src: url("assets/fonts/geist-mono-latin.woff2") format("woff2"); }
+    #sh-root { position: absolute; inset: 0; font-family: "Geist", sans-serif; }
+    .sheet {
+      position: absolute;
+      width: 560px;
+      height: 360px;
+      border-radius: 22px;
+      background: #ffffff;
+      border: 1px solid #e5e3dd;
+      box-shadow: 0 30px 60px -34px rgba(17, 19, 23, 0.35);
+      overflow: hidden;
+    }
+    .sheet-bar {
+      height: 56px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 22px;
+      border-bottom: 1px solid #e5e3dd;
+      background: #fbfaf8;
+      font-family: "Geist Mono", monospace;
+      font-size: 21px;
+      font-weight: 500;
+      color: #111317;
+    }
+    .sheet-bar i { width: 18px; height: 18px; border-radius: 5px; background: #0e9f6e; opacity: 0.85; }
+    .grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; }
+    .cell {
+      height: 50px;
+      border-right: 1px solid #eeece7;
+      border-bottom: 1px solid #eeece7;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      font-family: "Geist Mono", monospace;
+      font-size: 17px;
+      color: #6b6b73;
+      white-space: nowrap;
+    }
+    .cell.h { color: #111317; font-weight: 600; background: #f7f6f3; }
+    #sheet-a { left: 150px; top: 250px; transform: rotate(-3deg); }
+    #sheet-b { left: 680px; top: 380px; transform: rotate(2deg); }
+    #sheet-c { left: 1210px; top: 230px; transform: rotate(-1.5deg); }
+    .gap-mark {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #ffedd5;
+      color: #c2410c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      font-weight: 600;
+      border: 1px solid #fed7aa;
+    }
+    #gap-1 { left: 692px; top: 312px; }
+    #gap-2 { left: 1192px; top: 452px; }
+    #sh-title {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 438px;
+      text-align: center;
+      font-size: 104px;
+      font-weight: 600;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      color: #111317;
+    }
+    #sh-title span { color: #a1a1aa; }
+    #sh-eyebrow {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 360px;
+      text-align: center;
+      font-family: "Geist Mono", monospace;
+      font-size: 26px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #6b6b73;
+    }
+    #sh-eyebrow b { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #c2410c; margin-right: 14px; vertical-align: 2px; }
+  </style>
+  <div id="sh-root" data-composition-id="sheets" data-width="1920" data-height="1080">
+    <div class="sheet" id="sheet-a"><div class="sheet-bar"><i></i>payroll.xlsx</div><div class="grid" data-layout-ignore data-cols="Employee,Basic,EPF 8%,Net"></div></div>
+    <div class="sheet" id="sheet-b"><div class="sheet-bar"><i></i>sales-final-v3.xlsx</div><div class="grid" data-layout-ignore data-cols="Deal,Stage,Value,Owner"></div></div>
+    <div class="sheet" id="sheet-c"><div class="sheet-bar"><i></i>purchases.xlsx</div><div class="grid" data-layout-ignore data-cols="PO,Supplier,Qty,Total"></div></div>
+    <div class="gap-mark" id="gap-1">×</div>
+    <div class="gap-mark" id="gap-2">×</div>
+    <div id="sh-eyebrow"><b></b>What changes</div>
+    <div id="sh-title">From spreadsheets <span>to a system.</span></div>
+  </div>
+  <script>
+    // Placeholder rows only: no real people or companies.
+    const ROWS = {
+      "sheet-a": [["EMP-0041", "150,000", "12,000", "136,375"], ["EMP-0042", "185,000", "14,800", "168,075"], ["EMP-0043", "92,500", "7,400", "85,075"], ["EMP-0044", "#REF!", "—", "??"], ["EMP-0045", "120,000", "9,600", "109,…"]],
+      "sheet-b": [["D-118", "Proposal", "2.4M", "—"], ["D-119", "Won?", "860K", "—"], ["D-120", "Negotiate", "1.1M", "—"], ["D-121", "Lost", "—", "—"], ["D-122", "Proposal", "640K", "—"]],
+      "sheet-c": [["PO-1187", "Supplier A", "40", "98,000"], ["PO-1188", "Supplier B", "6", "113,400"], ["PO-1189", "Supplier A", "12", "93,600"], ["PO-1190", "—", "—", "#N/A"], ["PO-1191", "Supplier C", "3", "…"]],
+    };
+    document.querySelectorAll("#sh-root .sheet").forEach((sheet) => {
+      const grid = sheet.querySelector(".grid");
+      grid.dataset.cols.split(",").forEach((c) => {
+        const d = document.createElement("div");
+        d.className = "cell h";
+        d.textContent = c;
+        grid.appendChild(d);
+      });
+      ROWS[sheet.id].forEach((r) => r.forEach((v) => {
+        const d = document.createElement("div");
+        d.className = "cell";
+        d.textContent = v;
+        grid.appendChild(d);
+      }));
+    });
+
+    const tl = gsap.timeline({ paused: true });
+    // Each file lands with the narration: "Payroll in one spreadsheet. Sales in another. Nothing talks to anything."
+    [["#sheet-a", 0.7, -3], ["#sheet-b", 2.3, 2], ["#sheet-c", 3.2, -1.5]].forEach(([sel, t, r]) => {
+      tl.fromTo(sel, { opacity: 0, y: 70, rotation: r * 2, filter: "blur(10px)" }, { opacity: 1, y: 0, rotation: r, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, t);
+      tl.fromTo(`${sel} .cell`, { opacity: 0 }, { opacity: 1, duration: 0.25, stagger: 0.008, ease: "none" }, t + 0.15);
+    });
+    tl.fromTo(["#gap-1", "#gap-2"], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.08 }, 3.25);
+
+    // Everything folds into the centre, then the site's own heading takes over.
+    tl.to(["#gap-1", "#gap-2"], { opacity: 0, scale: 0.6, duration: 0.2, ease: "power2.in" }, 3.66);
+    tl.to("#sheet-a", { x: 450, y: -40, rotation: 0, scale: 0.55, opacity: 0, filter: "blur(8px)", duration: 0.55, ease: "power3.in" }, 3.7);
+    tl.to("#sheet-b", { x: -20, y: -150, rotation: 0, scale: 0.55, opacity: 0, filter: "blur(8px)", duration: 0.55, ease: "power3.in" }, 3.73);
+    tl.to("#sheet-c", { x: -490, y: 20, rotation: 0, scale: 0.55, opacity: 0, filter: "blur(8px)", duration: 0.55, ease: "power3.in" }, 3.76);
+    tl.fromTo("#sh-eyebrow", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 4.0);
+    tl.fromTo("#sh-title", { opacity: 0, y: 40, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 4.05);
+
+    tl.to(["#sh-title", "#sh-eyebrow"], { opacity: 0, y: -24, filter: "blur(10px)", duration: 0.35, ease: "power2.in" }, 6.0);
+
+    window.__timelines["sheets"] = tl;
+  </script>
+</template>

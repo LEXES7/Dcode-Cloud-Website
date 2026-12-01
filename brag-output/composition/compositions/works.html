@@ -1,0 +1,37 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; font-weight: 100 900; src: url("assets/fonts/geist-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Geist Mono"; font-weight: 100 900; src: url("assets/fonts/geist-mono-latin.woff2") format("woff2"); }
+    #wk-root { position: absolute; inset: 0; font-family: "Geist", sans-serif; color: #111317; }
+    #wk-head { position: absolute; left: 0; right: 0; top: 270px; text-align: center; font-size: 84px; font-weight: 600; letter-spacing: -0.05em; line-height: 1.04; }
+    #wk-head .f { color: #a1a1aa; }
+    #wk-band { position: absolute; left: 0; right: 0; top: 590px; height: 150px; border-top: 1px solid #d1cec7; border-bottom: 1px solid #d1cec7; overflow: hidden; background: rgba(255, 255, 255, 0.55); }
+    #wk-band::before, #wk-band::after { content: ""; position: absolute; top: 0; bottom: 0; width: 260px; z-index: 2; }
+    #wk-band::before { left: 0; background: linear-gradient(to right, #f5f4f1, transparent); }
+    #wk-band::after { right: 0; background: linear-gradient(to left, #f5f4f1, transparent); }
+    #wk-track { position: absolute; left: 0; top: 0; height: 150px; display: flex; align-items: center; white-space: nowrap; }
+    .wk-item { display: flex; align-items: center; gap: 46px; padding-right: 46px; font-family: "Geist Mono", monospace; font-size: 40px; font-weight: 500; color: #111317; }
+    .wk-item i { width: 12px; height: 12px; border-radius: 50%; background: #c2410c; }
+  </style>
+  <div id="wk-root" data-composition-id="works" data-width="1920" data-height="1080">
+    <div id="wk-head">Built for how Sri Lankan<br />companies <span class="f">already work</span></div>
+    <div id="wk-band"><div id="wk-track"></div></div>
+  </div>
+  <script>
+    const ITEMS = ["Zoho Books", "Zoho CRM", "SLIPS bank files", "EPF C-Form", "ETF returns", "IRD APIT tables", "T-10 certificates"];
+    const track = document.getElementById("wk-track");
+    [...ITEMS, ...ITEMS].forEach((t) => {
+      const d = document.createElement("div");
+      d.className = "wk-item";
+      d.innerHTML = `${t}<i></i>`;
+      track.appendChild(d);
+    });
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#wk-head", { opacity: 0, y: 40, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 0.35);
+    tl.fromTo("#wk-band", { opacity: 0, scaleY: 0.4 }, { opacity: 1, scaleY: 1, duration: 0.6, ease: "expo.out" }, 0.55);
+    // A slow, steady marquee (linear, seek-safe).
+    tl.fromTo("#wk-track", { x: 330 }, { x: -1100, duration: 4.0, ease: "none" }, 0);
+    tl.to(["#wk-head", "#wk-band"], { opacity: 0, y: -30, filter: "blur(10px)", duration: 0.35, ease: "power2.in" }, 3.6);
+    window.__timelines["works"] = tl;
+  </script>
+</template>

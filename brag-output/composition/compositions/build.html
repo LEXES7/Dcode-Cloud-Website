@@ -1,0 +1,79 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; font-weight: 100 900; src: url("assets/fonts/geist-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Geist Mono"; font-weight: 100 900; src: url("assets/fonts/geist-mono-latin.woff2") format("woff2"); }
+    #bd-root { position: absolute; inset: 0; font-family: "Geist", sans-serif; color: #111317; }
+    #bd-eyebrow { position: absolute; left: 150px; top: 168px; font-family: "Geist Mono", monospace; font-size: 26px; letter-spacing: 0.16em; text-transform: uppercase; color: #6b6b73; display: flex; align-items: center; gap: 14px; }
+    #bd-eyebrow b { width: 26px; height: 2px; background: #c2410c; position: relative; }
+    #bd-eyebrow b::after { content: ""; position: absolute; right: -6px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: #c2410c; }
+    #bd-head { position: absolute; left: 150px; top: 222px; font-size: 104px; font-weight: 600; letter-spacing: -0.055em; line-height: 1; }
+    .bd-l { overflow: hidden; padding-bottom: 8px; }
+    .bd-l span { display: inline-block; white-space: nowrap; }
+    #bd-l2 span { color: #a1a1aa; }
+    #bd-chips { position: absolute; left: 150px; top: 500px; display: flex; flex-wrap: wrap; gap: 16px; width: 1600px; }
+    .bd-chip { height: 76px; padding: 0 30px; border-radius: 999px; background: #ffffff; border: 1px solid #d1cec7; display: flex; align-items: center; gap: 14px; font-size: 32px; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap; box-shadow: 0 16px 32px -24px rgba(17, 19, 23, 0.35); }
+    .bd-chip i { width: 10px; height: 10px; border-radius: 50%; background: #c2410c; }
+    #bd-track { position: absolute; left: 150px; right: 150px; top: 720px; height: 200px; border-radius: 28px; background: #111317; padding: 0 60px; }
+    #bd-tk { position: absolute; left: 60px; top: 24px; font-family: "Geist Mono", monospace; font-size: 24px; letter-spacing: 0.14em; text-transform: uppercase; color: #c4c4c8; }
+    #bd-tk b { color: #f97316; font-weight: 500; }
+    #bd-rail { position: absolute; left: 110px; right: 110px; top: 112px; height: 3px; background: #2b2f37; }
+    #bd-fill { position: absolute; left: 110px; top: 112px; height: 3px; width: 1400px; background: #f97316; transform-origin: left center; }
+    .bd-st { position: absolute; top: 100px; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%; background: #111317; border: 3px solid #f97316; }
+    .bd-sl { position: absolute; top: 142px; transform: translateX(-50%); font-size: 30px; font-weight: 500; color: #e7e5e0; white-space: nowrap; }
+    .bd-sn { position: absolute; top: 62px; transform: translateX(-50%); font-family: "Geist Mono", monospace; font-size: 20px; color: #8e8e96; }
+  </style>
+  <div id="bd-root" data-composition-id="build" data-width="1920" data-height="1080">
+    <div id="bd-eyebrow"><b></b>&nbsp;Have us build it</div>
+    <div id="bd-head">
+      <div class="bd-l" id="bd-l1"><span>Software, SaaS and websites,</span></div>
+      <div class="bd-l" id="bd-l2"><span>built for you.</span></div>
+    </div>
+    <div id="bd-chips">
+      <div class="bd-chip"><i></i>Custom software and ERP</div>
+      <div class="bd-chip"><i></i>SaaS applications</div>
+      <div class="bd-chip"><i></i>Websites</div>
+      <div class="bd-chip"><i></i>Integrations</div>
+      <div class="bd-chip"><i></i>AI features</div>
+    </div>
+    <div id="bd-track">
+      <div id="bd-tk">How we work · <b>Five stages, demos every two weeks</b></div>
+      <div id="bd-rail"></div>
+      <div id="bd-fill"></div>
+    </div>
+  </div>
+  <script>
+    const STAGES = ["Discovery", "Prototype", "Build", "Launch", "Run"];
+    const track = document.getElementById("bd-track");
+    const span = 1620 - 220; // track inner width minus rail insets
+    STAGES.forEach((s, i) => {
+      const x = 110 + (span * i) / 4;
+      [["bd-st", ""], ["bd-sl", s], ["bd-sn", String(i + 1).padStart(2, "0")]].forEach(([c, t]) => {
+        const d = document.createElement("div");
+        d.className = c;
+        d.id = c + "-" + i;
+        d.style.left = x + "px";
+        d.textContent = t;
+        track.appendChild(d);
+      });
+    });
+    document.getElementById("bd-fill").style.width = span + "px";
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#bd-eyebrow", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 0.25);
+    // beat-locked: heading rises on the 48.02 s strong beat (local 0.72).
+    tl.fromTo("#bd-l1 span", { yPercent: 115 }, { yPercent: 0, duration: 0.9, ease: "expo.out" }, 0.62);
+    tl.fromTo("#bd-l2 span", { yPercent: 115 }, { yPercent: 0, duration: 0.9, ease: "expo.out" }, 0.9);
+    // beat-grid (every other beat, ~0.55 s apart; short labels held to the end):
+    // chips at 49.3 / 49.85 / 50.4 / 50.95 / 51.5 s, in step with "custom software, SaaS applications, and websites".
+    tl.fromTo("#bd-chips .bd-chip", { opacity: 0, y: 30, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.8)", stagger: 0.55 }, 2.0);
+    // "...with a working demo every two weeks": the five-stage track draws in.
+    tl.fromTo("#bd-track", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 5.4);
+    tl.fromTo("#bd-tk", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 5.7);
+    tl.fromTo("#bd-fill", { scaleX: 0 }, { scaleX: 1, duration: 1.6, ease: "power2.inOut" }, 5.8);
+    STAGES.forEach((_, i) => {
+      tl.fromTo(["#bd-st-" + i, "#bd-sl-" + i, "#bd-sn-" + i], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 5.8 + i * 0.38);
+    });
+    tl.to(["#bd-eyebrow", "#bd-head", "#bd-chips", "#bd-track"], { opacity: 0, y: -30, filter: "blur(10px)", duration: 0.35, stagger: 0.03, ease: "power2.in" }, 8.2);
+    window.__timelines["build"] = tl;
+  </script>
+</template>

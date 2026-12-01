@@ -1,0 +1,82 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; font-weight: 100 900; src: url("assets/fonts/geist-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Geist Mono"; font-weight: 100 900; src: url("assets/fonts/geist-mono-latin.woff2") format("woff2"); }
+    #nm-root { position: absolute; inset: 0; font-family: "Geist", sans-serif; }
+    #nm-stack {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    #nm-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      height: 64px;
+      padding: 0 28px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #e5e3dd;
+      font-family: "Geist Mono", monospace;
+      font-size: 28px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #3f3f46;
+    }
+    #nm-eyebrow i { width: 10px; height: 10px; border-radius: 50%; background: #c2410c; }
+    #nm-word {
+      margin-top: 44px;
+      display: flex;
+      align-items: flex-end;
+      font-size: 250px;
+      font-weight: 600;
+      letter-spacing: -0.06em;
+      line-height: 0.9;
+      color: #111317;
+      white-space: nowrap;
+    }
+    #nm-word .soft { color: #111317; }
+    #nm-dot { width: 46px; height: 46px; border-radius: 50%; background: #c2410c; margin: 0 0 22px 22px; flex: none; }
+    #nm-trace {
+      margin-top: 54px;
+      width: 900px;
+      height: 14px;
+      position: relative;
+    }
+    #nm-line { position: absolute; left: 0; right: 14px; top: 6px; height: 2px; background: #111317; transform-origin: left center; }
+    #nm-end { position: absolute; right: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: #c2410c; }
+    #nm-sub {
+      margin-top: 40px;
+      font-size: 46px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #3f3f46;
+      white-space: nowrap;
+    }
+  </style>
+  <div id="nm-root" data-composition-id="name" data-width="1920" data-height="1080">
+    <div id="nm-stack">
+      <div id="nm-eyebrow"><i></i>ERP and SaaS</div>
+      <div id="nm-word"><span>Dcode</span>&nbsp;<span class="soft">Labs</span><span id="nm-dot"></span></div>
+      <div id="nm-trace"><div id="nm-line"></div><div id="nm-end"></div></div>
+      <div id="nm-sub">ERP and custom software company in Sri Lanka</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#nm-eyebrow", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.35);
+    // beat-locked: the name lands on the 6.56 s strong beat (local 0.76).
+    tl.fromTo("#nm-word", { opacity: 0, y: 60, scale: 0.96, filter: "blur(20px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.8, ease: "expo.out" }, 0.66);
+    tl.fromTo("#nm-dot", { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(2.4)" }, 1.15);
+    tl.fromTo("#nm-line", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "expo.inOut" }, 1.3);
+    tl.fromTo("#nm-end", { scale: 0 }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 2.05);
+    tl.fromTo("#nm-sub", { opacity: 0, y: 20, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 1.9);
+    // A slow push while the line is spoken, then a soft lift out.
+    tl.fromTo("#nm-stack", { scale: 1 }, { scale: 1.03, duration: 5.6, ease: "none", immediateRender: false }, 1.1);
+    tl.to("#nm-stack", { opacity: 0, y: -60, filter: "blur(14px)", duration: 0.4, ease: "power2.in" }, 6.7);
+    window.__timelines["name"] = tl;
+  </script>
+</template>

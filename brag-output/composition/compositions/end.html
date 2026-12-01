@@ -1,0 +1,41 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; font-weight: 100 900; src: url("assets/fonts/geist-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Geist Mono"; font-weight: 100 900; src: url("assets/fonts/geist-mono-latin.woff2") format("woff2"); }
+    #en-root { position: absolute; inset: 0; font-family: "Geist", sans-serif; color: #111317; }
+    #en-head { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-size: 116px; font-weight: 600; letter-spacing: -0.055em; line-height: 1; }
+    .en-l { overflow: hidden; padding-bottom: 10px; }
+    .en-l span { display: inline-block; white-space: nowrap; }
+    #en-l2 span { color: #8c8c94; }
+    #en-lock { position: absolute; left: 0; right: 0; top: 640px; display: flex; flex-direction: column; align-items: center; }
+    #en-word { display: flex; align-items: flex-end; font-size: 96px; font-weight: 600; letter-spacing: -0.055em; line-height: 0.9; white-space: nowrap; }
+    #en-dot { width: 20px; height: 20px; border-radius: 50%; background: #c2410c; margin: 0 0 10px 10px; }
+    #en-tag { margin-top: 22px; font-family: "Geist Mono", monospace; font-size: 28px; letter-spacing: 0.14em; text-transform: uppercase; color: #6b6b73; }
+    #en-cta { margin-top: 40px; height: 76px; padding: 0 36px; border-radius: 999px; background: #111317; color: #ffffff; display: flex; align-items: center; gap: 18px; font-size: 30px; font-weight: 600; letter-spacing: -0.01em; }
+    #en-cta b { width: 30px; height: 2px; background: #ffffff; position: relative; }
+    #en-cta b::after { content: ""; position: absolute; right: -6px; top: -5px; width: 12px; height: 12px; border-radius: 50%; background: #f97316; }
+  </style>
+  <div id="en-root" data-composition-id="end" data-width="1920" data-height="1080">
+    <div id="en-head">
+      <div class="en-l" id="en-l1"><span>Tell us what you need</span></div>
+      <div class="en-l" id="en-l2"><span>built or fixed.</span></div>
+    </div>
+    <div id="en-lock">
+      <div id="en-word">Dcode Labs<span id="en-dot"></span></div>
+      <div id="en-tag">ERP and custom software · Sri Lanka</div>
+      <div id="en-cta">Book a Payflow demo <b></b></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#en-l1 span", { yPercent: 115 }, { yPercent: 0, duration: 0.9, ease: "expo.out" }, 0.4);
+    tl.fromTo("#en-l2 span", { yPercent: 115 }, { yPercent: 0, duration: 0.9, ease: "expo.out" }, 0.7);
+    // Heading lifts to make room as "Dcode Labs" is spoken (~57.9 s); the wordmark lands with the bell.
+    tl.to("#en-head", { y: -130, scale: 0.86, duration: 0.8, ease: "expo.inOut" }, 1.7);
+    tl.fromTo("#en-word", { opacity: 0, y: 40, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 1.95);
+    tl.fromTo("#en-dot", { scale: 0 }, { scale: 1, duration: 0.45, ease: "back.out(2.4)" }, 2.3);
+    tl.fromTo("#en-tag", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 2.3);
+    tl.fromTo("#en-cta", { opacity: 0, y: 20, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, 2.38);
+    window.__timelines["end"] = tl;
+  </script>
+</template>

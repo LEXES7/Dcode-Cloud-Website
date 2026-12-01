@@ -1,0 +1,119 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist"; font-weight: 100 900; src: url("assets/fonts/geist-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Geist Mono"; font-weight: 100 900; src: url("assets/fonts/geist-mono-latin.woff2") format("woff2"); }
+    #md-root { position: absolute; inset: 0; font-family: "Geist", sans-serif; color: #111317; }
+    #md-left { position: absolute; left: 150px; top: 290px; width: 880px; }
+    #md-eyebrow {
+      font-family: "Geist Mono", monospace;
+      font-size: 26px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #6b6b73;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    #md-eyebrow b { width: 26px; height: 2px; background: #c2410c; position: relative; }
+    #md-eyebrow b::after { content: ""; position: absolute; right: -6px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: #c2410c; }
+    .md-h { font-size: 98px; font-weight: 600; letter-spacing: -0.055em; line-height: 0.98; white-space: nowrap; overflow: hidden; padding-bottom: 8px; }
+    .md-h span { display: inline-block; }
+    #md-h1 { margin-top: 34px; }
+    #md-h2 { color: #a1a1aa; }
+    #md-lede { margin-top: 40px; font-size: 32px; line-height: 1.45; color: #3f3f46; width: 720px; }
+
+    #md-stack { position: absolute; left: 1080px; top: 196px; width: 690px; }
+    .mod {
+      height: 132px;
+      margin-bottom: 18px;
+      border-radius: 24px;
+      background: #ffffff;
+      border: 1px solid #e5e3dd;
+      box-shadow: 0 24px 48px -30px rgba(17, 19, 23, 0.3);
+      display: flex;
+      align-items: center;
+      padding: 0 34px;
+      gap: 26px;
+    }
+    .mod-ic { width: 64px; height: 64px; border-radius: 18px; background: #111317; display: flex; align-items: center; justify-content: center; flex: none; }
+    .mod-ic i { width: 18px; height: 18px; border-radius: 50%; background: #f97316; }
+    .mod-text { flex: 1; min-width: 0; }
+    .mod-area { font-family: "Geist Mono", monospace; font-size: 21px; letter-spacing: 0.14em; text-transform: uppercase; color: #6b6b73; }
+    .mod-name { margin-top: 6px; font-size: 40px; font-weight: 600; letter-spacing: -0.03em; }
+    .chip {
+      height: 46px;
+      padding: 0 18px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Geist Mono", monospace;
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      border: 1px solid;
+    }
+    .chip::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: currentColor; }
+    .chip.live { color: #065f46; border-color: #a7e3cc; background: #def7ec; }
+    .chip.ea { color: #92400e; border-color: #f3d19e; background: #fcefd9; }
+    .chip.order { color: #3f3f46; border-color: #d1cec7; background: #f5f4f1; }
+    #md-base {
+      height: 92px;
+      border-radius: 24px;
+      background: #111317;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 34px;
+      margin-top: 8px;
+    }
+    #md-base .lab { font-family: "Geist Mono", monospace; font-size: 21px; letter-spacing: 0.14em; text-transform: uppercase; color: #c4c4c8; }
+    #md-base .toks { display: flex; gap: 12px; }
+    .tok { height: 46px; padding: 0 18px; border-radius: 12px; background: #2b2f37; display: flex; align-items: center; font-size: 22px; font-weight: 500; color: #e7e5e0; white-space: nowrap; }
+    .tok.on { background: #c2410c; color: #ffffff; }
+  </style>
+  <div id="md-root" data-composition-id="modules" data-width="1920" data-height="1080">
+    <div id="md-left">
+      <div id="md-eyebrow"><b></b>&nbsp;Products</div>
+      <div class="md-h" id="md-h1"><span>Start with payroll.</span></div>
+      <div class="md-h" id="md-h2"><span>Grow into an ERP.</span></div>
+      <div id="md-lede">Sales and purchasing join the same sign-in, roles and audit log as they launch.</div>
+    </div>
+    <div id="md-stack">
+      <div class="mod" id="mod-1"><div class="mod-ic"><i></i></div><div class="mod-text"><div class="mod-area">Payroll</div><div class="mod-name">Payflow</div></div><div class="chip live">Live</div></div>
+      <div class="mod" id="mod-2"><div class="mod-ic"><i></i></div><div class="mod-text"><div class="mod-area">Sales</div><div class="mod-name">CRM</div></div><div class="chip ea">Early access</div></div>
+      <div class="mod" id="mod-3"><div class="mod-ic"><i></i></div><div class="mod-text"><div class="mod-area">Purchasing</div><div class="mod-name">Procurement</div></div><div class="chip ea">Early access</div></div>
+      <div class="mod" id="mod-4"><div class="mod-ic"><i></i></div><div class="mod-text"><div class="mod-area">Point of sale</div><div class="mod-name">POS</div></div><div class="chip order">Built to order</div></div>
+      <div id="md-base">
+        <div class="lab">Shared</div>
+        <div class="toks"><div class="tok" id="tok-1">One sign-in</div><div class="tok" id="tok-2">Roles</div><div class="tok" id="tok-3">Audit log</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#md-eyebrow", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 0.3);
+    // Words rise out of their line masks, as on the site's hero.
+    tl.fromTo("#md-h1 span", { yPercent: 115 }, { yPercent: 0, duration: 0.9, ease: "expo.out" }, 0.45);
+    tl.fromTo("#md-h2 span", { yPercent: 115 }, { yPercent: 0, duration: 0.9, ease: "expo.out" }, 1.75);
+    tl.fromTo("#md-lede", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 3.9);
+
+    // beat-grid: module cards at 15.00 / 15.55 / 16.10 / 16.65 s (every beat; short labels, held afterwards).
+    ["#mod-1", "#mod-2", "#mod-3", "#mod-4"].forEach((sel, i) => {
+      tl.fromTo(sel, { opacity: 0, x: 120, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 2.4 + i * 0.55);
+    });
+    tl.fromTo("#md-base", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 4.8);
+    // "...the same sign-in, roles, and audit log" — each shared piece lights as it is said.
+    [["#tok-1", 5.75], ["#tok-2", 6.45], ["#tok-3", 6.95]].forEach(([sel, t]) => {
+      tl.fromTo(sel, { backgroundColor: "#2b2f37" }, { backgroundColor: "#c2410c", color: "#ffffff", duration: 0.3, ease: "power2.out", immediateRender: false }, t);
+    });
+
+    // Exit: the other modules fall away, Payflow lifts toward the next shot.
+    tl.to(["#md-left", "#md-base", "#mod-2", "#mod-3", "#mod-4"], { opacity: 0, y: 30, filter: "blur(10px)", duration: 0.4, stagger: 0.04, ease: "power2.in" }, 8.75);
+    tl.to("#mod-1", { scale: 1.12, opacity: 0, y: 140, filter: "blur(8px)", duration: 0.55, ease: "power3.in" }, 8.85);
+    window.__timelines["modules"] = tl;
+  </script>
+</template>
