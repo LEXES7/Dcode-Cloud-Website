@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { announcement } from "@/lib/home";
+import { announcements } from "@/lib/home";
 import { nav, site, type NavItem } from "@/lib/site";
 import { ThemeToggle } from "./theme-toggle";
 import { TraceArrow } from "./trace-arrow";
@@ -49,17 +49,57 @@ export function Logo({ className = "h-9", onDark = false }: { className?: string
 }
 
 /** One line of news above the header. It scrolls away with the page. */
+const ROTATE_MS = 5000;
+
+/*
+ * The strip above the header. Cycles through the announcements in a random order
+ * (shuffled once per visit), one every few seconds, sliding up. It pauses while the
+ * pointer is on it or a link inside has focus. With reduced motion it shows one
+ * message and doesn't rotate.
+ */
 export function AnnouncementBar() {
+  const [order, setOrder] = useState<number[]>(() => announcements.map((_, i) => i));
+  const [pos, setPos] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [still, setStill] = useState(false);
+
+  // Shuffle after the first render (server and browser must agree on the first message).
+  useEffect(() => {
+    const o = announcements.map((_, i) => i);
+    for (let i = o.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [o[i], o[j]] = [o[j], o[i]];
+    }
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    queueMicrotask(() => {
+      setOrder(o);
+      setStill(reduce);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (paused || still) return;
+    const t = window.setTimeout(() => setPos((p) => (p + 1) % announcements.length), ROTATE_MS);
+    return () => window.clearTimeout(t);
+  }, [pos, paused, still]);
+
+  const a = announcements[order[pos]];
   return (
-    <div className="relative z-[60] h-10 bg-graphite-900 text-[0.85rem] text-white/80 dark:border-b dark:border-line">
-      <div className="container-x flex h-full items-center justify-center gap-3">
-        <span className="hidden truncate md:inline">{announcement.text}</span>
-        <span className="truncate md:hidden">{announcement.short}</span>
+    <div
+      className="relative z-[60] h-10 overflow-hidden bg-graphite-900 text-[0.85rem] text-white/80 dark:border-b dark:border-line"
+      onPointerEnter={() => setPaused(true)}
+      onPointerLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      <div key={pos} className="container-x flex h-full items-center justify-center gap-3 motion-safe:animate-[dc-slide-up_.5s_cubic-bezier(.23,1,.32,1)]">
+        <span className="hidden truncate md:inline">{a.text}</span>
+        <span className="truncate md:hidden">{a.short}</span>
         <Link
-          href={announcement.cta.href}
+          href={a.cta.href}
           className="inline-flex h-10 shrink-0 items-center font-semibold text-white underline decoration-signal-bright underline-offset-4 hover:text-signal-bright"
         >
-          {announcement.cta.label} →
+          {a.cta.label} →
         </Link>
       </div>
     </div>

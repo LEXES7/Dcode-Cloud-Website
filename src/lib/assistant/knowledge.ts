@@ -1,6 +1,6 @@
 import "server-only";
 import { ERP_FAQ, PROCESS_FAQ } from "@/lib/faq";
-import { announcement, worksWith } from "@/lib/home";
+import { announcements, worksWith } from "@/lib/home";
 import { ALSO, CHECKS } from "@/lib/platform";
 import { STAGES } from "@/lib/process";
 import { ORG } from "@/lib/seo";
@@ -23,7 +23,7 @@ ${ORG.description}
 - Based in Sri Lanka, working on Asia/Colombo time (UTC+05:30). Teams outside Sri Lanka are welcome.
 - Contact: ${ORG.email ? `${ORG.email}, or ` : ""}the contact form at /contact. Enquiries are read by the team, then a half-hour call, then a demo or a written proposal.
 - Two ways to work with us: use our products (Payflow, CRM, Procurement, custom modules), or have us build software, SaaS applications, websites, integrations and AI features.
-- Current news: ${announcement.text}`);
+- Current news: ${announcements[0].text}`);
 
   parts.push(
     "# Products\n" +

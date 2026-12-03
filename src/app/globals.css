@@ -487,6 +487,7 @@ p { text-wrap: pretty; }
 .stage [data-stage-front] { position: relative; z-index: 30; }
 @keyframes dc-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes dc-marquee { to { transform: translateX(-50%); } }
+@keyframes dc-slide-up { from { opacity: 0; transform: translateY(70%); } to { opacity: 1; transform: none; } }
 @keyframes dc-fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .step-fill { transform-origin: left center; }
 .marquee-track { animation: dc-marquee 45s linear infinite; }

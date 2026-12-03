@@ -16,11 +16,16 @@ export const hero = {
   ],
 };
 
-export const announcement = {
-  text: "New: Dcode POS for shops, restaurants, supermarkets and pharmacies.",
-  short: "New: Dcode POS.",
-  cta: { label: "See POS", href: "/products/pos" },
-};
+/** Messages for the strip above the header. They rotate every few seconds, in a random order per visit. */
+export const announcements = [
+  { text: "New: Dcode POS for shops, restaurants, supermarkets and pharmacies.", short: "Dcode POS for your shop.", cta: { label: "See POS", href: "/products/pos" } },
+  { text: "Dcode Payflow runs payroll with EPF, ETF and APIT, then posts to Zoho Books.", short: "Payroll with Dcode Payflow.", cta: { label: "See Payflow", href: "/products/payflow" } },
+  { text: "An ERP you can start one module at a time.", short: "An ERP, one module at a time.", cta: { label: "See the ERP", href: "/erp" } },
+  { text: "Dcode CRM: a sales pipeline your managers can trust.", short: "Dcode CRM for your sales team.", cta: { label: "See CRM", href: "/products/crm" } },
+  { text: "Dcode Procurement: purchase orders that match before anyone pays.", short: "Dcode Procurement.", cta: { label: "See Procurement", href: "/products/procurement" } },
+  { text: "Fast company websites with motion and illustration, like this one.", short: "Websites like this one.", cta: { label: "See websites", href: "/services#websites" } },
+  { text: "Custom software and SaaS applications, built on the platform we run ourselves.", short: "Custom software and SaaS.", cta: { label: "See services", href: "/services" } },
+];
 
 /** What Dcode already fits into. Plain names, no third-party logos. */
 export const worksWith = ["Zoho Books", "Zoho CRM", "SLIPS bank files", "EPF C-Form", "ETF returns", "IRD APIT tables", "T-10 certificates"];
