@@ -16,7 +16,7 @@ type Plate = { y: number; half: number; grid: number; ink: boolean; delay: numbe
 // World units: y is up, plates are flat squares in the x/z plane.
 const PLATES: Plate[] = [
   { y: -1.42, half: 0.95, grid: 26, ink: true, delay: 0.9, label: "DCODE PLATFORM" },
-  { y: -0.42, half: 0.64, grid: 18, ink: false, delay: 0.15, label: "PAYROLL · LIVE" },
+  { y: -0.42, half: 0.64, grid: 18, ink: false, delay: 0.15, label: "PAYROLL" },
   { y: 0.42, half: 0.64, grid: 18, ink: false, delay: 1.7, label: "SALES" },
   { y: 1.26, half: 0.64, grid: 18, ink: false, delay: 2.4, label: "PURCHASING" },
 ];
@@ -118,9 +118,11 @@ export function ModuleStack({ className = "" }: { className?: string }) {
         cx = w * 0.74;
         cy = h * 0.47 - EYE * unit;
       } else {
-        unit = Math.min(w * 0.8, 380) * 0.22;
+        // Narrow screens: the stack sits above the text, centred in the gap between the header and
+        // the eyebrow (about 130px to 390px from the top), and never taller than that gap allows.
+        unit = Math.min(w * 0.8, 340) * 0.22;
         cx = w * 0.5;
-        cy = Math.min(h * 0.27, 230) - EYE * unit;
+        cy = 260 - 0.66 * unit - EYE * unit;
       }
     };
 

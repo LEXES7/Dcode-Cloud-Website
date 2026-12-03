@@ -487,6 +487,40 @@ p { text-wrap: pretty; }
 .stage [data-stage-front] { position: relative; z-index: 30; }
 @keyframes dc-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes dc-marquee { to { transform: translateX(-50%); } }
+/* Hero headline: a colourful stream snaking through the words themselves.
+   Each split word paints the headline's own colour (--base) with a slice of one continuous stream on
+   top, offset by its position in the headline (--wx/--wy, set by the hero script), so the stream runs
+   across words as if it were one piece. Off until the script adds .flow-on, so without JavaScript or
+   with reduced motion the headline is plain. The stream starts below the words and rises in
+   (.flow-in), then drifts sideways forever; the tile repeats every --stream-w, so the loop is seamless. */
+@property --flow { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --stream-in { syntax: "<length>"; inherits: true; initial-value: 420px; }
+/* Selector outranks ".js .hero-pre" (the reveal fallback), which would otherwise replace this animation.
+   The hero script has already revealed the headline by the time .flow-on is added. */
+.js h1.hero-pre.flow-on,
+h1.flow-on {
+  --stream-w: 900px;
+  animation: dc-flow 15s linear infinite;
+  transition: --stream-in 2.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+h1.flow-in { --stream-in: 0px; }
+.flow-on .flow-word {
+  color: transparent;
+  background-image: url("/fx/stream-light.svg"), linear-gradient(var(--base), var(--base));
+  background-size: var(--stream-w) var(--flow-h, 100%), 100% 100%;
+  background-repeat: repeat-x, no-repeat;
+  background-position: calc(var(--flow) - var(--wx, 0px)) calc(var(--stream-in) - var(--wy, 0px)), 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+:root[data-theme="dark"] .flow-on .flow-word {
+  background-image: url("/fx/stream-dark.svg"), linear-gradient(var(--base), var(--base));
+}
+@media (max-width: 767px) { .js h1.hero-pre.flow-on, h1.flow-on { --stream-w: 520px; animation-duration: 11s; } }
+@keyframes dc-flow {
+  from { --flow: 0px; }
+  to { --flow: calc(-1 * var(--stream-w)); }
+}
 @keyframes dc-slide-up { from { opacity: 0; transform: translateY(70%); } to { opacity: 1; transform: none; } }
 @keyframes dc-fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .step-fill { transform-origin: left center; }
