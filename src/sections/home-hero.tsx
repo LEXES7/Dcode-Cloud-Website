@@ -39,11 +39,11 @@ export function HomeHero() {
       if (!el) return;
       const q = gsap.utils.selector(el);
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", (ctx) => {
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.set(q(".hero-pre"), { visibility: "visible" });
         const h1 = q("h1")[0] as HTMLElement;
-        // Words rise out of their own line masks; autoSplit re-splits (and re-places the colour
-        // stream) when the web font lands or the width changes.
+        // Words rise out of their own line masks, carrying their slice of the colour stream with them.
+        // autoSplit re-splits (and re-places the stream) when the web font lands or the width changes.
         SplitText.create(h1, {
           type: "lines,words",
           mask: "lines",
@@ -55,13 +55,7 @@ export function HomeHero() {
             return gsap.from(self.words, { yPercent: 115, duration: 1.15, ease: "dc-out", stagger: 0.06, delay: 0.1 });
           },
         });
-        // The colour stream rises into the words once they have settled and the web font is in.
-        const started = performance.now();
-        document.fonts.ready.then(() => {
-          const wait = Math.max(0, 1.2 - (performance.now() - started) / 1000);
-          ctx.add(() => gsap.delayedCall(wait, () => h1.classList.add("flow-in")));
-        });
-        return () => h1.classList.remove("flow-on", "flow-in");
+        return () => h1.classList.remove("flow-on");
         gsap
           .timeline({ defaults: { ease: "dc-out" } })
           .from(q("[data-hero='eyebrow']"), { autoAlpha: 0, y: 10, duration: 0.7 }, 0)
