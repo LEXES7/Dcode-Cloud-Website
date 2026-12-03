@@ -1,5 +1,21 @@
 /* Homepage content for the 2026-11 redesign. Facts must match ../company/products.md. */
 
+/** Homepage hero: both ways to work with Dcode, every product and every service. */
+export const hero = {
+  eyebrow: "ERP, POS and custom software",
+  lines: ["Everything your business runs on.", "In one place."],
+  sub: "Start with the modules you need today and add more as you grow. When no product fits, we build it on the same platform, with the same care.",
+  primary: { label: "Explore products", href: "/#products" },
+  secondary: { label: "Have us build it", href: "/services" },
+  services: [
+    { label: "Custom software", href: "/services#software" },
+    { label: "SaaS applications", href: "/services#saas" },
+    { label: "Websites", href: "/services#websites" },
+    { label: "Integrations", href: "/services#integrations" },
+    { label: "AI features", href: "/services#ai" },
+  ],
+};
+
 export const announcement = {
   text: "Dcode Payflow is live for Sri Lankan payroll. CRM and Procurement early access is open.",
   short: "Payflow is live.",

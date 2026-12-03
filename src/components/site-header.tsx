@@ -42,7 +42,7 @@ export function Logo({ className = "h-9", onDark = false }: { className?: string
         </>
       )}
       <span className={`whitespace-nowrap text-[1.4rem] font-semibold tracking-[-0.035em] ${onDark ? "text-white" : "text-ink"}`}>
-        Dcode <span className={onDark ? "text-signal-bright" : "text-signal"}>Labs</span>
+        Dcode <span className={onDark ? "text-brand-red-bright" : "text-brand-red"}>Labs</span>
       </span>
     </span>
   );

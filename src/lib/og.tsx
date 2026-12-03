@@ -88,7 +88,7 @@ export async function ogImage({
             color: "#111317",
           }}
         >
-          Dcode<span style={{ color: "#C2410C", marginLeft: 10 }}>Labs</span>
+          Dcode<span style={{ color: "#CC2020", marginLeft: 10 }}>Labs</span>
         </div>
       </div>
 

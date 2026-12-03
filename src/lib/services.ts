@@ -36,13 +36,14 @@ export const services: Service[] = [
   {
     key: "saas",
     name: "SaaS applications",
-    body: "Turn a product idea into a multi-tenant SaaS application with sign-up, company accounts, roles, billing and an admin console, on the architecture we run ourselves.",
-    tags: ["Multi-tenant", "Billing", "Roles"],
+    body: "Turn a product idea into a multi-tenant SaaS application with sign-up, company accounts, roles, billing and an admin console, on the architecture we run ourselves. We also customize the SaaS applications you already use, such as Odoo and ClickUp, to fit how your team works.",
+    tags: ["Multi-tenant", "Billing", "Odoo and ClickUp"],
     deliverables: [
       "Company separation enforced in the database",
       "Sign-in with rotating sessions",
       "Subscription billing and plans",
       "An admin console for your support team",
+      "Customization of Odoo, ClickUp and similar SaaS applications",
     ],
   },
   {

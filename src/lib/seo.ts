@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { Product } from "./site";
+import { site, type Product } from "./site";
 
 /**
  * The public address of the site. Set NEXT_PUBLIC_SITE_URL per environment.
@@ -100,6 +100,7 @@ export const organizationLd = (): Ld => ({
     "Software integrations",
   ],
   logo: { "@type": "ImageObject", url: abs("/brand/logo-mark.png"), width: 559, height: 348 },
+  ...(site.social.length ? { sameAs: site.social.map((s) => s.href) } : {}),
   ...(ORG.email ? { email: ORG.email } : {}),
   address: { "@type": "PostalAddress", addressCountry: ORG.country },
   areaServed: [{ "@type": "Country", name: "Sri Lanka" }],

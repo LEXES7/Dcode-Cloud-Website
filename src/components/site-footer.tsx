@@ -41,6 +41,29 @@ const columns: { title: string; links: { href: string; label: string }[] }[] = [
   },
 ];
 
+function SocialIcon({ name }: { name: "LinkedIn" | "Facebook" | "Instagram" }) {
+  const common = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": true } as const;
+  if (name === "LinkedIn")
+    return (
+      <svg {...common}>
+        <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.06c.53-1 1.83-2.06 3.77-2.06C21.6 8.64 22 11.2 22 14.1V21h-4v-6.1c0-1.46-.03-3.33-2.03-3.33-2.03 0-2.34 1.59-2.34 3.23V21h-4V9Z" />
+      </svg>
+    );
+  if (name === "Facebook")
+    return (
+      <svg {...common}>
+        <path d="M13.5 21v-7.7h2.6l.4-3h-3V8.4c0-.87.24-1.46 1.49-1.46H16.6V4.25A21 21 0 0 0 14.3 4.1c-2.28 0-3.84 1.39-3.84 3.95v2.25H7.9v3h2.56V21h3.04Z" />
+      </svg>
+    );
+  return (
+    <svg {...common} fill="none" stroke="currentColor" strokeWidth="1.8">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 export function SiteFooter() {
   return (
     <footer className="on-dark bg-graphite-950 text-graphite-200">
@@ -51,6 +74,23 @@ export function SiteFooter() {
             An IT company in Sri Lanka. We build and run our own ERP and SaaS products, and we build custom software, SaaS
             applications and websites for other companies.
           </p>
+          {site.social.length > 0 && (
+            <ul className="mt-6 flex gap-2" aria-label="Dcode Labs on social media">
+              {site.social.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Dcode Labs on ${s.label}`}
+                    className="grid h-11 w-11 place-items-center rounded-full border border-graphite-800 text-graphite-200 transition-colors hover:border-graphite-400 hover:text-white"
+                  >
+                    <SocialIcon name={s.label} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
           {ORG.email && (
             <a
               href={`mailto:${ORG.email}`}

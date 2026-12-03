@@ -4,6 +4,12 @@ export const site = {
   // Where existing customers sign in (the Payflow app). Empty = every "Sign in" link is hidden,
   // which is the case until the app has a public address.
   appUrl: process.env.NEXT_PUBLIC_APP_URL || "",
+  // Official social profiles: shown in the footer and listed in the structured data (sameAs).
+  social: [
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/dcode-labs-22593443b/" },
+    { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61597275923482" },
+    { label: "Instagram", href: "https://www.instagram.com/dcode.labs/" },
+  ] as { label: "LinkedIn" | "Facebook" | "Instagram"; href: string }[],
 };
 
 export type MenuLink = { href: string; label: string; note?: string; tag?: string };
@@ -41,11 +47,10 @@ export const nav: NavItem[] = [
     },
     links: [
       { href: "/services#software", label: "Custom software and ERP", note: "Internal systems, portals, workflows" },
-      { href: "/services#saas", label: "SaaS applications", note: "Multi-tenant, billing, roles" },
+      { href: "/services#saas", label: "SaaS applications", note: "Build your own, or customize Odoo and ClickUp" },
       { href: "/services#websites", label: "Websites", note: "Fast, animated, easy to edit" },
       { href: "/services#integrations", label: "Integrations", note: "Zoho, banks, payment gateways" },
       { href: "/services#ai", label: "AI features", note: "Extraction, assistants, search" },
-      { href: "/how-we-work", label: "How we work", note: "Five stages, demos every two weeks" },
     ],
   },
   { kind: "link", href: "/#platform", label: "Platform" },
