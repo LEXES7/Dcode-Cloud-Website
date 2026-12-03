@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { TraceArrow } from "@/components/trace-arrow";
-import { products, statusChip } from "@/lib/site";
+import { products } from "@/lib/site";
 
 export function ProductGrid() {
   return (
@@ -26,12 +26,11 @@ export function ProductGrid() {
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="mono text-[0.7rem] uppercase tracking-[0.12em] text-muted">{p.area}</span>
-                <span className={`chip chip-dot ${statusChip(p.status)}`}>{p.statusLabel}</span>
               </div>
               <p className="text-[1.6rem] font-semibold tracking-[-0.03em] text-ink">{p.name}</p>
               <p className="text-[1rem] leading-relaxed text-body">{p.summary}</p>
               <span className="link-trace mt-auto text-[0.95rem] group-hover:text-signal">
-                <span>{p.status === "live" ? `Explore ${p.name.replace("Dcode ", "")}` : p.status === "order" ? "See what we build" : "See what is coming"}</span> <TraceArrow />
+                <span>{`Explore ${p.name.replace("Dcode ", "")}`}</span> <TraceArrow />
               </span>
             </Link>
           ))}
@@ -42,9 +41,6 @@ export function ProductGrid() {
           >
             <div className="flex items-center justify-between gap-3">
               <span className="mono text-[0.7rem] uppercase tracking-[0.12em] text-graphite-200">Your process</span>
-              <span className="mono rounded-md border border-graphite-700 px-2 py-1 text-[0.62rem] uppercase tracking-[0.1em] text-graphite-200">
-                Built to order
-              </span>
             </div>
             <p className="text-[1.6rem] font-semibold tracking-[-0.03em]">Custom modules</p>
             <p className="text-[1rem] leading-relaxed text-graphite-200">

@@ -126,7 +126,6 @@ export function ErpRack() {
                       <span>
                         <span className="text-signal">{m.n}</span> · {m.area}
                       </span>
-                      <span>{m.state}</span>
                     </span>
                     <span className="mt-1 block font-display text-[1.08rem] font-semibold tracking-tight text-ink transition-colors group-hover:text-signal">
                       {m.name}

@@ -8,9 +8,6 @@ import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { hero } from "@/lib/home";
 import { products } from "@/lib/site";
 
-// Status dot colour for each product chip.
-const DOT = { live: "bg-green", building: "bg-amber", order: "bg-faint" } as const;
-
 export function HomeHero() {
   const root = useRef<HTMLElement>(null);
 
@@ -72,11 +69,9 @@ export function HomeHero() {
                 <li key={p.slug}>
                   <Link
                     href={`/products/${p.slug}`}
-                    className="inline-flex h-10 items-center gap-2 rounded-full border border-line-2 bg-paper/80 px-4 text-[0.88rem] font-medium text-ink transition-colors hover:border-ink"
+                    className="inline-flex h-10 items-center rounded-full border border-line-2 bg-paper/80 px-4 text-[0.88rem] font-medium text-ink transition-colors hover:border-ink"
                   >
-                    <span className={`h-1.5 w-1.5 rounded-full ${DOT[p.status]}`} aria-hidden="true" />
                     {p.name.replace("Dcode ", "")}
-                    <span className="text-[0.75rem] text-muted">{p.statusLabel}</span>
                   </Link>
                 </li>
               ))}

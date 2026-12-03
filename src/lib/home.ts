@@ -17,9 +17,9 @@ export const hero = {
 };
 
 export const announcement = {
-  text: "Dcode Payflow is live for Sri Lankan payroll. CRM and Procurement early access is open.",
-  short: "Payflow is live.",
-  cta: { label: "Join early access", href: "/contact?interest=crm" },
+  text: "New: Dcode POS for shops, restaurants, supermarkets and pharmacies.",
+  short: "New: Dcode POS.",
+  cta: { label: "See POS", href: "/products/pos" },
 };
 
 /** What Dcode already fits into. Plain names, no third-party logos. */

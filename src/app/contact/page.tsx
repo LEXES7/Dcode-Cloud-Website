@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 export const metadata = pageMeta({
   title: "Contact us for a demo or a custom project",
   description:
-    "Book a Payflow demo, get a POS system built, join early access for CRM or Procurement, or start a custom software or website project with Dcode Labs.",
+    "Book a Payflow demo, get a POS system built, ask about CRM or Procurement, or start a custom software or website project with Dcode Labs.",
   path: "/contact",
 });
 
@@ -36,7 +36,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           </p>
           <h1 className="hero-pre h-display mt-7 text-[clamp(2.6rem,5vw,4.6rem)]">Tell us what you need.</h1>
           <p data-rise className="hero-pre lede mt-7 max-w-md">
-            A demo, early access or a custom build. Send a few lines and the right person replies by email.
+            A demo or a custom build. Send a few lines and the right person replies by email.
           </p>
           <ol data-rise className="hero-pre mt-12 space-y-6">
             {NEXT.map(([title, body], i) => (

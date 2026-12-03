@@ -28,7 +28,7 @@ const SHARED = [
 ] as const;
 
 const STEPS = [
-  ["Start with payroll", "Payflow is live today. Set up employees, pay components and approvers, and run your first month."],
+  ["Start with payroll", "Set up employees, pay components and approvers in Payflow, and run your first month."],
   ["Add modules as they land", "CRM and Procurement switch on for the same company, with the same people and roles. Nothing is entered twice."],
   ["Build what is yours", "When a process is unique to your business, we build it as a custom module on the same platform, sharing sign-in, roles and audit."],
 ] as const;
@@ -84,8 +84,8 @@ export default function ErpPage() {
               </h2>
             </div>
             <p data-reveal className="lede md:col-span-5 md:pb-2">
-              Every module does one job properly and shares the rest. Payroll is in use today; sales and purchasing are
-              in development with early access open.
+              Every module does one job properly and shares the rest: payroll, sales, purchasing and point of sale,
+              with one sign-in and one set of roles.
             </p>
           </Reveal>
 
@@ -94,7 +94,6 @@ export default function ErpPage() {
               <article key={p.slug} className="board flex flex-col p-7 md:p-8">
                 <div className="flex items-center justify-between gap-4">
                   <p className="mono text-[0.7rem] uppercase tracking-[0.14em] text-muted">{p.area}</p>
-                  <span className={`chip chip-dot ${p.status === "live" ? "chip-live" : "chip-build"}`}>{p.statusLabel}</span>
                 </div>
                 <h3 className="mt-5 text-[1.6rem] font-semibold tracking-tight">{p.name}</h3>
                 <p className="mt-3 text-body">{p.summary}</p>
@@ -117,7 +116,6 @@ export default function ErpPage() {
             <article className="flex flex-col rounded-[22px] border border-dashed border-line-2 p-7 md:p-8">
               <div className="flex items-center justify-between gap-4">
                 <p className="mono text-[0.7rem] uppercase tracking-[0.14em] text-muted">Your process</p>
-                <span className="chip">Built to order</span>
               </div>
               <h3 className="mt-5 text-[1.6rem] font-semibold tracking-tight">Custom modules</h3>
               <p className="mt-3 text-body">

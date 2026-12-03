@@ -65,7 +65,7 @@ export const PRODUCT_SEO: Record<Product["slug"], { title: string; description: 
   crm: {
     title: "Dcode CRM: sales pipeline for Sri Lankan teams",
     description:
-      "A sales CRM on the Dcode platform: a weighted pipeline, stage gates your managers set, and one sign-in with Payflow. In development, early access open.",
+      "A sales CRM on the Dcode platform: a weighted pipeline, stage gates your managers set, and one sign-in with Payflow.",
   },
   pos: {
     title: "POS systems built for your business",
@@ -75,7 +75,7 @@ export const PRODUCT_SEO: Record<Product["slug"], { title: string; description: 
   procurement: {
     title: "Procurement software with three-way matching",
     description:
-      "Requests, approvals and purchase orders matched against goods received and the supplier invoice before anyone pays. In development, early access open.",
+      "Requests, approvals and purchase orders matched against goods received and the supplier invoice before anyone pays.",
   },
 };
 
@@ -144,7 +144,6 @@ export const softwareLd = (p: Product): Ld => ({
   operatingSystem: "Web browser",
   featureList: p.bullets,
   publisher: { "@id": `${SITE_URL}/#organization` },
-  ...(p.status === "building" ? { releaseNotes: "In development. Early access is open." } : {}),
 });
 
 export const faqLd = (faq: { q: string; a: string }[]): Ld => ({

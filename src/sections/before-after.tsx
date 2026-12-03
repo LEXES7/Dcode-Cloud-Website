@@ -80,7 +80,7 @@ export function BeforeAfter() {
           </div>
           <div className="flex flex-col rounded-[22px] border border-ink bg-card p-8 md:p-10">
             <p className="mono text-[0.75rem] uppercase tracking-[0.12em] text-signal">
-              With Dcode · {current.status === "live" ? "Live today" : "In development"}
+              With Dcode
             </p>
             <ul className="mt-6 space-y-4">
               {current.after.map((a) => (

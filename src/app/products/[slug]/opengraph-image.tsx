@@ -15,6 +15,6 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   return ogImage({
     eyebrow: `${p.name} · ${p.area}`,
     title: p.headline,
-    note: p.status === "live" ? "Live now" : p.status === "order" ? "Built to order" : "In development · early access",
+    note: p.area,
   });
 }

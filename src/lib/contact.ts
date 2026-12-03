@@ -2,8 +2,8 @@ import { z } from "zod";
 
 export const INTERESTS = [
   { value: "payflow", label: "Payflow demo" },
-  { value: "crm", label: "CRM early access" },
-  { value: "procurement", label: "Procurement early access" },
+  { value: "crm", label: "CRM" },
+  { value: "procurement", label: "Procurement" },
   { value: "pos", label: "A POS system" },
   { value: "erp", label: "An ERP system" },
   { value: "custom", label: "Custom software or SaaS" },
